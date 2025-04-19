@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeScript cheat sheet</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="block">
+      <h2 class="title">Type assignment</h2>
+
+      <p class="code">let firstName: string = "Dylan";</p>
+      <p class="comment">Explicit type assignments are easier to read and more intentional.</p>
+      
+      <p class="code">let firstName = "Dylan"; </p>
+      <p class="comment">With implicit type assignment TypeScript will "guess" the type, based on the assigned value.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Simple types</h2>
+
+      <p class="code">let firstName: string = "Alice";</p>
+
+      <p class="code">
+        let age: number = 25;
+        <br />
+        let price: number = 99.99;
+        <br />
+        let hex: number = 0xff; // Hexadecimal
+        <br />
+        let binary: number = 0b1010; // Binary
+        <br />
+        let octal: number = 0o744; // Octal
+      </p>
+
+      <p class="code">
+        let isDone: boolean = true;
+      </p>
+      
+      <p class="code">
+        let bigNumber: bigint = 9007199254740991n; // Adding 'n' makes it a bigint
+        <br />
+        let anotherBigInt: bigint = BigInt(12345678901234567890);
+      </p>
+      
+      <p class="code">
+        let uniqueKey: symbol = Symbol("key");
+      </p>
+
+      <p class="code">
+        let emptyValue: null = null;
+      </p>
+
+      <p class="code">
+        let notAssigned: undefined;
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Object types</h2>
+
+      <p class="code">
+        let person: { name: string; age: number } = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: "Alice",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: 25,
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        An object type defines the shape of an object, specifying its properties and their types.
+      </p>
+
+      <p class="code">
+        type Person = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        let user: Person = { name: "Bob", age: 30 };
+      </p>
+      <p class="comment">
+        Instead of defining the object inline, you can create a type alias for reuse.
+      </p>
+
+      <p class="code">
+        interface Car {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;brand: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;year: number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let myCar: Car = { brand: "Toyota", year: 2022 };
+      </p>
+      <p class="comment">
+        An interface is similar to a type, but it can be extended and implemented in classes.
+        Interfaces are preferred for defining object shapes, especially in OOP.
+      </p>
+
+      <p class="code">
+        interface User {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly id: number; // Cannot be changed
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age?: number; // Optional
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let user1: User = { id: 1, name: "Charlie" };
+        <br />
+        user1.id = 2; // Error: Cannot assign to 'id' because it is a read-only property.
+      </p>
+      <p class="comment">
+        Optional properties (?) make a property optional.
+        Readonly properties (readonly) prevent modification.
+      </p>
+
+      <p class="code">
+        interface Address {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;city: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;country: string;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        interface Employee {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;address: Address; // Nested object
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let emp: Employee = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: "David",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;address: {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;city: "New York",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;country: "USA",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;},
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        console.log(emp.address.city); // Output: New York        
+      </p>
+      <p class="comment">
+        Objects can have other objects inside them.
+      </p>
+
+      <p class="code">
+        interface Calculator {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;add(a: number, b: number): number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let myCalc: Calculator = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;add: (x, y) => x + y,
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        console.log(myCalc.add(5, 10)); // Output: 15        
+      </p>
+      <p class="comment">
+        Objects can have methods as properties.
+      </p>
+
+      <p class="code">
+        interface Animal {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;species: string;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        interface Dog extends Animal {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;breed: string;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let myDog: Dog = { species: "Canine", breed: "Labrador" };
+      </p>
+      <p class="comment">
+        You can extend an interface to create a new one.
+      </p>
+
+      <p class="code">
+        type A = { x: number };
+        <br />
+        type B = { y: number };
+        <br />
+        <br />
+        type AB = A & B; // Combined type
+        <br />
+        <br />
+        let point: AB = { x: 10, y: 20 };
+      </p>
+      <p class="comment">
+        Instead of extending, you can combine types using &.
+      </p>
+
+      <p class="code">
+        type StudentGrades = Record&lt;string, number&gt;;
+        <br />
+        let grades: StudentGrades = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Alice: 90,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Bob: 85,
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        Record&lt;K, V&gt; utility type defines an object type where keys (K) map to values (V).
+      </p>
+
+      <p class="code">
+        type Person = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;email: string;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type Employee = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;id: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department: string;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+     // Combine Person and Employee but remove `email`
+        <br />
+        type EmployeeWithoutEmail = Omit&lt;Person, "email"&gt; & Employee;
+        <br />
+        <br />
+        let employee: EmployeeWithoutEmail = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: "Alice",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: 30,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;id: 101,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department: "Engineering",
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        Omit<T, K> removes a property K from type T while keeping the rest of the properties.
+        In the example above the email property is removed from Person before merging.
+      </p>
+
+      <p class="code">
+        type EmployeeWithoutEmail = Pick&lt;Person, "name" | "age"&gt; & Employee;
+      </p>
+      <p class="comment">
+        This method is useful when you want to be explicit about the properties you keep.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Array & Tuple types</h2>
+
+      <p class="code">
+        let numbers: number[] = [1, 2, 3, 4, 5]; // Using []
+        <br />
+        let names: Array&lt;string&gt; = ["Alice", "Bob", "Charlie"]; // Using Array&lt;T&gt;
+      </p>
+      <p class="comment">
+        Both approaches are valid, but number[] is more commonly used.
+      </p>
+
+      <p class="code">
+        const colors: readonly string[] = ["red", "green", "blue"];
+        <br />
+        colors.push("yellow"); // Error: Cannot modify a readonly array.
+      </p>
+      <p class="comment">
+        Use readonly to prevent modification
+      </p>
+
+      <p class="code">
+        let nums: number[] = [10, 20, 30];
+        <br />
+        <br />
+        nums.push(40); // Allowed
+        <br />
+        nums.push("50"); // Error: Argument of type 'string' is not assignable to parameter of type 'number'.
+      </p>
+      <p class="comment">
+        TypeScript enforces type safety on array methods.
+      </p>
+
+      <p class="code">
+        let person: [string, number] = ["Alice", 25];
+        <br />
+        <br />
+        console.log(person[0]); // Output: Alice
+        <br />
+        console.log(person[1]); // Output: 25
+      </p>
+      <p class="comment">
+        A tuple is an array with a fixed length and specific types for each position.
+      </p>
+
+      <p class="code">
+        let user: [string, number?] = ["Bob"];
+        <br />
+        console.log(user[1]); // Output: undefined
+      </p>
+      <p class="comment">
+        You can make tuple elements optional.
+      </p>
+
+      <p class="code">
+        const coordinates: readonly [number, number] = [10, 20];
+        <br />
+        coordinates[0] = 30; // Error: Cannot assign to index of a readonly tuple.
+      </p>
+      <p class="comment">
+        Tuples can also be readonly.
+      </p>
+
+      <p class="code">
+        type StringNumberPair = [string, ...number[]];
+        <br />
+        <br />
+        let data: StringNumberPair = ["scores", 85, 90, 78];
+        <br />
+        console.log(data); // Output: ["scores", 85, 90, 78]
+      </p>
+      <p class="comment">
+        Tuples can include rest parameters to allow variable-length data.
+        First element must be a string, but remaining elements can be number[].
+      </p>
+
+      <p class="code">
+        let userInfo: [name: string, age: number] = ["Eve", 29];
+        <br />
+        <br />
+        console.log(userInfo[0]); // Output: Eve
+        <br />
+        console.log(userInfo[1]); // Output: 29
+      </p>
+      <p class="comment">
+        Named elements in tuples improve readability but don't change functionality.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Union & Intersection types</h2>
+
+      <p class="code">
+        let value: string | number;
+        <br />
+        <br />
+        value = "Hello"; // Allowed
+        <br />
+        value = 42; // Allowed
+        <br />
+        value = true; // Error: Type 'boolean' is not assignable to 'string | number'.
+      </p>
+      <p class="comment">
+        A union type allows a variable to hold one of multiple types.
+        This is useful when a variable can have different types in different situations.
+      </p>
+
+      <p class="code">
+        type Dog = { bark: () => void };
+        <br />
+        type Cat = { meow: () => void };
+        <br />
+        <br />
+        let pet: Dog | Cat;
+        <br />
+        <br />
+        pet = { bark: () => console.log("Woof!") }; // Allowed
+        <br />
+        pet = { meow: () => console.log("Meow!") }; // Allowed
+      </p>
+      <p class="comment">
+        You can define a union of object types.
+      </p>
+
+      <p class="code">
+        function makeSound(animal: Dog | Cat) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if ("bark" in animal) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;animal.bark(); // TypeScript knows it's a Dog
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;animal.meow(); // TypeScript knows it's a Cat
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        makeSound({ bark: () => console.log("Woof!") }); // Output: Woof!
+        <br />
+        makeSound({ meow: () => console.log("Meow!") }); // Output: Meow!        
+      </p>
+      <p class="comment">
+        To narrow down a union type, you can use type guards.
+        Using in ensures we call the right method.
+      </p>
+
+      <p class="code">
+        type Person = { name: string };
+        <br />
+        type Employee = { company: string };
+        <br />
+        <br />
+        type Worker = Person & Employee; // Must have both properties
+        <br />
+        <br />
+        let worker: Worker = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: "Alice",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;company: "Tech Corp",
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        An intersection type combines multiple types into one, meaning an object must satisfy all combined types.
+        Worker has properties from both Person and Employee.
+      </p>
+
+      <p class="code">
+        type A = { id: string };
+        <br />
+        type B = { id: number };
+        <br />
+        <br />
+        type C = A & B; // Error: Type 'string' and 'number' are incompatible.
+      </p>
+      <p class="comment">
+        If the same property exists in multiple types with different types, TypeScript will throw an error.
+        Solution: Ensure the types are compatible or use union (|) instead.
+      </p>
+
+      <p class="code">
+        interface HasName {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        interface HasAge {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        type PersonDetails = HasName & HasAge;
+        <br />
+        <br />
+        let user: PersonDetails = { name: "Bob", age: 30 };
+      </p>
+      <p class="comment">
+        Intersections are useful for merging multiple interfaces.
+        Works like multiple inheritance in object-oriented programming.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Enum types</h2>
+
+      <p class="code">
+        enum Direction {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Up,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Down,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Left,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Right,
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let move: Direction = Direction.Up;
+        <br />
+        console.log(move); // Output: 0
+      </p>
+      <p class="comment">
+        An enum (enumeration) is a way to give names to a set of related values (usually numbers or strings).
+        This makes the code more meaningful and maintainable.
+        In the example above Direction.Up is 0, Direction.Down is 1, and so on.
+      </p>
+
+      <p class="code">
+        enum Status {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Pending, // 0
+        <br />
+        &nbsp;&nbsp;Approved, // 1
+        <br />
+        &nbsp;&nbsp;Rejected, // 2
+        <br />
+        }
+        <br />
+        <br />
+        console.log(Status.Pending); // Output: 0
+        <br />
+        console.log(Status.Approved); // Output: 1        
+      </p>
+      <p class="comment">
+        Numeric enums automatically assign values starting from 0.
+      </p>
+
+      <p class="code">
+        enum Status {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Pending = 1,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Approved = 5,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Rejected = 10,
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(Status.Pending); // Output: 1
+        <br />
+        console.log(Status.Approved); // Output: 2
+        <br />
+        console.log(Status.Rejected); // Output: 3        
+      </p>
+      <p class="comment">
+        It is possible to assign custom values.
+        If the first value is assigned, the rest auto-increments.
+      </p>
+
+      <p class="code">
+        enum Role {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Admin = "ADMIN",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;User = "USER",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Guest = "GUEST",
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let userRole: Role = Role.Admin;
+        <br />
+        console.log(userRole); // Output: "ADMIN"        
+      </p>
+      <p class="comment">
+        String enums allow you to assign string values instead of numbers.
+      </p>
+
+      <p class="code">
+        enum Sizes {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Small = 10,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Medium = Small * 2, // 20
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Large = Medium * 2, // 40
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(Sizes.Large); // Output: 40        
+      </p>
+      <p class="comment">
+        With computed enums you can use expressions to set values.
+        The values auto-increment when not explicitly defined.
+      </p>
+
+      <p class="code">
+        enum Status {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Active = "ACTIVE",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Inactive = 0,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Pending = 1,
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(Status.Active); // Output: "ACTIVE"
+        <br />
+        console.log(Status.Pending); // Output: 1        
+      </p>
+      <p class="comment">
+        Enums can mix string and number values and form a heterogeneous enum, though it's not common.
+      </p>
+
+      <p class="code">
+        enum Color {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Red = 1,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Green,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Blue,
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(Color.Green); // Output: 2
+        <br />
+        console.log(Color[2]); // Output: Green        
+      </p>
+      <p class="comment">
+        With numeric enums, TypeScript supports reverse mapping, meaning you can access both the name and value.
+        This allows accessing both value by name (Color.Green) and name by value (Color[2]).
+      </p>
+
+      <p class="code">
+        const enum Size {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Small = "S",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Medium = "M",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Large = "L",
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let tshirtSize: Size = Size.Medium;
+        <br />
+        console.log(tShirt); // Output: "M"        
+      </p>
+      <p class="comment">
+        const enum provides a more optimized version that does not generate extra JavaScript code.
+        This way no extra object is created in the compiled JavaScript, making the code more efficient.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Function types</h2>
+
+      <p class="code">
+        function add(x: number, y: number): number {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return x + y;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(add(5, 10)); // Output: 15        
+      </p>
+      <p class="comment">
+        You can specify types for function parameters and return values.
+        The parameters x and y must be numbers and the function must return a number.
+      </p>
+
+      <p class="code">
+        function greet(name: string, message?: string): string {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return `Hello, ${name}! ${message || "How are you?"}`;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(greet("Alice")); // Hello, Alice! How are you?
+        <br />
+        console.log(greet("Bob", "Welcome!")); // Hello, Bob! Welcome!        
+      </p>
+      <p class="comment">
+        In TypeScript, function parameters are required by default.
+        You can make parameters optional using ? or provide default values.
+        The message? makes it optional, so if it's not provided, a default value can be used.
+      </p>
+      
+      <p class="code">
+        function sum(...numbers: number[]): number {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return numbers.reduce((total, num) => total + num, 0);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(sum(1, 2, 3, 4)); // Output: 10
+        <br />
+        console.log(sum(5, 10));   // Output: 15        
+      </p>
+      <p class="comment">
+        Rest parameters allow a function to accept any number of arguments and treat them as an array.
+        The ...numbers parameter allows passing multiple values.
+      </p>
+
+      <p class="code">
+        function formatInput(input: number): number;
+        <br />
+        function format(input: string): string;
+        <br />
+        <br />
+        function format(input: string | number): string | number {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (typeof input === "string") {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return input.toUpperCase();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return input * 2;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(format("hello")); // Output: "HELLO"
+        <br />
+        console.log(format(10)); // Output: 20
+        <br />
+        console.log(format(true)); // Error: Argument of type 'boolean' is not assignable to 'string | number'
+      </p>
+      <p class="comment">
+        Function overloading allows you to define multiple function signatures for different argument types.
+        TypeScript allows overloaded signatures to describe different ways a function can be called.
+      </p>
+
+      <p class="code">
+        let multiply: (x: number, y: number) => number;
+        <br />
+        multiply = (a, b) => a * b;
+        <br />
+        console.log(multiply(4, 5)); // Output: 20
+      </p>
+      <p class="comment">
+        You can store functions in variables with explicit type definitions.
+        This ensures the function always accepts two number arguments and returns a number.
+      </p>
+
+      <p class="code">
+        interface MathOperation {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;(x: number, y: number): number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let multiply: MathFunction = (a, b) => a * b;
+        <br />
+        console.log(multiply(3, 4)); // Output: 12        
+      </p>
+      <p class="comment">
+        Instead of using function types directly, you can define an interface.
+        This makes the function signature reusable.
+      </p>
+
+      <p class="code">
+        function logMessage(message: string): void {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(message);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        logMessage("Hello!"); // Works fine        
+      </p>
+      <p class="comment">
+        If a function does not return a value, use void.
+      </p>
+
+      <p class="code">
+        function throwError(message: string): never {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;throw new Error(message);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+      </p>
+      <p class="comment">
+        The never type is used when a function never returns (e.g., throws an error or has an infinite loop).
+      </p>
+
+      <p class="code">
+        type GreetFunction = (name: string) => string;
+        <br />
+        const sayHello: GreetFunction = (name) => `Hello, ${name}!`;
+        <br />
+        console.log(sayHello("Alice")); // Output: "Hello, Alice!"
+      </p>
+      <p class="comment">
+        You can define function types using the type keyword:
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Any, Unknown, Void, Undefined and Never types</h2>
+
+      <p class="code">
+        let value: any;
+        <br />
+        <br />
+        value = 10;     // Number
+        <br />
+        value = "Hello"; // String
+        <br />
+        value = true;   // Boolean
+      </p>
+      <p class="comment">
+        The any type disables type checking, allowing a variable to hold any value.
+        Useful when migrating JavaScript code to TypeScript. While using this you lose type safety, which can lead to runtime errors.
+      </p>
+
+      <p class="code">
+        let userInput: any;
+        <br />
+        userInput = 5;
+        <br />
+        userInput.toUpperCase(); // No error in TypeScript, but will fail at runtime!
+      </p>
+      <p class="comment">
+        Using any can be problematic, therefore it's a better alternative to use unknown instead of any if you need type safety.
+      </p>
+
+      <p class="code">
+        let data: unknown;
+        <br />
+        data = "TypeScript";
+        <br />
+        <br />
+        if (typeof data === "string") {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(data.toUpperCase()); // Safe operation
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        data.toUpperCase(); // Error: Property 'toUpperCase' does not exist on type 'unknown'.
+      </p>
+      <p class="comment">
+        The unknown type is similar to any, but you must check the type before using it.
+        Useful when dealing with dynamic values (e.g., user input, API responses).
+        It forces type checking before usage, preventing runtime errors.
+      </p>
+
+      <p class="code">
+        function logMessage(message: string): void {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(message);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        logMessage("Hello!"); // Works fine        
+      </p>
+      <p class="comment">
+        A function that does not return a value should have a return type of void.
+        Useful when a function performs an action but doesn't return anything.
+      </p>
+
+      <p class="code">
+        function example(): undefined {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return undefined;
+        &nbsp;&nbsp;<br />
+        }
+      </p>
+      <p class="comment">
+        A function with return type undefined must explicitly return undefined.
+      </p>
+
+      <p class="code">
+        function throwError(message: string): never {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;throw new Error(message);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        function infiniteLoop(): never {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;while (true) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Running forever...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+      </p>
+      <p class="comment">
+        The never type represents functions that never complete.
+        Used by functions that always throw errors and functions that never return (e.g., infinite loops, server listeners).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Type assertions</h2>
+
+      <p class="code">
+        let someValue: unknown = "Hello, TypeScript!";
+        <br />
+        <br />
+     // Method 1: Using 'as' syntax (Recommended)
+        <br />
+        let strLength: number = (someValue as string).length;
+        <br />
+        <br />
+     // Method 2: Using angle-bracket syntax
+        <br />
+        let strLength2: number = (&lt;string&gt;someValue).length;
+      </p>
+      <p class="comment">
+        Type assertion is a way to manually override TypeScript's type inference.
+        It does not change the runtime value, only the TypeScript type checking.
+        The as syntax is preferred because angle brackets (&lt;&gt;) can cause issues in JSX/React.
+      </p>
+
+      <p class="code">
+        function getUserInput(): unknown {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return "Hello World";
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        let input = getUserInput();
+        <br />
+        <br />
+        console.log(input.toUpperCase()); // TypeScript Error: Property 'toUpperCase' does not exist on type 'unknown'.
+        <br />
+        console.log((input as string).toUpperCase()); // Works fine
+      </p>
+      <p class="comment">
+        When receiving dynamic data (e.g., from an API), TypeScript treats it as unknown. To access properties safely, you must assert the type.
+        Without type assertion, TypeScript won't allow accessing string methods on unknown.
+      </p>
+
+      <p class="code">
+        let inputElement = document.getElementById("username") as HTMLInputElement;
+        <br />
+        <br />
+        inputElement.value = "TypeScript is awesome!";
+      </p>
+      <p class="comment">
+        When working with the DOM, TypeScript may return a HTMLElement | null.
+        You can assert a more specific type (e.g., HTMLInputElement).
+        In the above example we tell TypeScript that inputElement is an &lt;input&gt; and has a value property.
+      </p>
+
+      <p class="code">
+        let myCanvas = document.getElementById("canvas")!;
+      </p>
+      <p class="comment">
+        We can also use ! (Non-null assertion operator) to tell TypeScript "this value will never be null".
+      </p>
+
+      <p class="code">
+        function getFormattedValue(value: string | number) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if ((value as string).toUpperCase) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return (value as string).toUpperCase();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return value;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(getFormattedValue("hello")); // Output: HELLO
+        <br />
+        console.log(getFormattedValue(42)); // Output: 42
+      </p>
+      <p class="comment">
+        If a variable has multiple possible types, TypeScript doesn't know which one to use.
+        Type assertions can help narrow it down.
+        In the above example TypeScript assumes value is string within the if block.
+      </p>
+
+      <p class="code">
+        let num = "123" as number; // TypeScript Error! Can't convert string to number
+        <br />
+        let num: number = Number("123"); // Works fine
+      </p>
+      <p class="comment">
+        Type assertion only exists in TypeScript, not JavaScript.
+        It does not change the actual value—just how TypeScript treats it.
+      </p>
+
+      <p class="code">
+        let value: unknown = "Hello";
+        <br />
+        console.log((value as any) as number); // No error, but incorrect!
+      </p>
+      <p class="comment">
+        In some cases, TypeScript may not allow a type assertion.
+        You can force it using any, but this is risky.
+        This can lead to unexpected behavior at runtime.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Literal types</h2>
+
+      <p class="code">
+        let status: "success" | "error" | "pending";
+        <br />
+        <br />
+        status = "success"; // Valid
+        <br />
+        status = "error"; // Valid
+        <br />
+        status = "failed"; // Error: Type '"failed"' is not assignable to type '"success" | "error" | "pending"'.
+      </p>
+      <p class="comment">
+        With string literals, a variable can only hold specific string values.
+        This is useful for API responses, configuration settings, or state management.
+      </p>
+
+      <p class="code">
+        let diceRoll: 1 | 2 | 3 | 4 | 5 | 6;
+        <br />
+        <br />
+        diceRoll = 3; // Valid
+        <br />
+        diceRoll = 7; // Error: Type '7' is not assignable to type '1 | 2 | 3 | 4 | 5 | 6'.
+      </p>
+      <p class="comment">
+        You can restrict variables to specific numeric values.
+        It's useful for limiting numeric values to predefined constants (e.g., dice rolls, user roles, response codes).
+      </p>
+
+      <p class="code">
+        let isEnabled: true | false;
+        <br />
+        <br />
+        isEnabled = true; // Valid
+        <br />
+        isEnabled = false; // Valid
+        <br />
+        isEnabled = "yes"; // Error: Type '"yes"' is not assignable to type 'true | false'.
+      </p>
+      <p class="comment">
+        Boolean literals allow values to be strictly true or false.
+        It helps enforce strict boolean checks in function parameters or conditions.
+      </p>
+
+      <p class="code">
+        function setStatus(status: "success" | "error" | "pending") {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(`Status set to: ${status}`);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        setStatus("success"); // Works
+        <br />
+        setStatus("error"); // Works
+        <br />
+        setStatus("failed"); // Error: Argument of type '"failed"' is not assignable to parameter type.        
+      </p>
+      <p class="comment">
+        Literal types can be used as function parameters to enforce specific values.
+        It's useful in APIs where you want to restrict inputs to predefined values.
+      </p>
+
+      <p class="code">
+        type Status = "success" | "error" | "pending";
+        <br />
+        <br />
+        let apiStatus: Status;
+        <br />
+        apiStatus = "success"; // Valid
+        <br />
+        apiStatus = "failed"; // Error
+      </p>
+      <p class="comment">
+        You can combine literal types into unions and use type aliases for better readability.
+        Type aliases improve code readability and reusability.
+      </p>
+
+      <p class="code">
+        type Shape =
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;{ kind: "circle"; radius: number }
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;| { kind: "square"; side: number };
+        <br />
+        <br />
+        function getArea(shape: Shape): number {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (shape.kind === "circle") {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return Math.PI * shape.radius * shape.radius;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return shape.side * shape.side;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(getArea({ kind: "circle", radius: 10 })); // Works
+        <br />
+        console.log(getArea({ kind: "triangle", base: 5, height: 10 })); // Error
+      </p>
+      <p class="comment">
+        Literal types are great for object-based type safety.
+        It helps create type-safe discriminated unions for structured data.
+      </p>
+
+      <p class="code">
+        const color = "red"; // Type is "red" (literal)
+      </p>
+      <p class="comment">
+        If you use const, TypeScript infers a literal type automatically.
+      </p>
+
+      <p class="code">
+        let color = "red"; // Type is string, not "red"
+        <br />
+        <br />
+        const color = "red" as const; // Now color is strictly "red"
+      </p>
+      <p class="comment">
+        If you use let, TypeScript assumes the broader string type, which can be fixed by using as const to keep literals.
+      </p>
+
+      <p class="code">
+        const config = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;theme: "dark",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;language: "en"
+        &nbsp;&nbsp;<br />
+        } as const;
+        <br />
+        <br />
+        config.theme = "light"; // Error: Cannot assign to 'theme' because it is a read-only property.        
+      </p>
+      <p class="comment">
+        Using as const makes an object's values immutable and inferred as literals.
+        It ensures values in configurations, API responses, and enums are not accidentally changed.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Mapped & Conditional types</h2>
+
+      <p class="code">
+        type NewType&lt;T&gt; = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[Key in keyof T]: TypeTransformation;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+      </p>
+      <p class="comment">
+        Mapped Types allow you to transform an existing type into a new type by iterating over its keys.
+        In the above example keyof T gets all the keys of T, and [Key in keyof T] iterates over them.
+      </p>
+
+      <p class="code">
+        type User = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type ReadonlyUser = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[K in keyof User]: Readonly&lt;User[K]&gt;;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type ReadonlyUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly age: number;
+        &nbsp;&nbsp;<br />
+        }        
+      </p>
+      <p class="comment">
+        Let's take an object type and make all its properties readonly.
+        All properties of User are now readonly in ReadonlyUser.
+      </p>
+
+      <p class="code">
+        type ReadonlyUser = Readonly&lt;User&gt;; // Same as the mapped type above
+      </p>
+      <p class="comment">
+        TypeScript provides built-in utility types like Readonly&lt;T&gt; which can be used as a shortcut.
+      </p>
+
+      <p class="code">
+        type OptionalUser = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[K in keyof User]?: User[K];
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type OptionalUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age?: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+     // Shortcut:
+        <br />
+        type OptionalUser3 = Partial&lt;User&gt;; // Same as above
+      </p>
+      <p class="comment">
+        This makes all properties optional.
+      </p>
+
+      <p class="code">
+        type Mutable&lt;T&gt; = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-readonly [K in keyof T]: T[K]; // `-readonly` removes readonly
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type MutableUser = Mutable&lt;ReadonlyUser&gt;; // Now it's mutable
+      </p>
+      <p class="comment">
+        In this exampple we are creating a Mutable Type (Removing readonly)
+      </p>
+
+      <p class="code">
+        type Fruit = "apple" | "banana" | "orange";
+        <br />
+        type FruitStock = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[F in Fruit]: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type FruitStock2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;apple: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;banana: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;orange: number;
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        This dynamically creates a type with keys "apple" | "banana" | "orange".
+      </p>
+
+      <p class="code">
+        type Flexible&lt;T&gt; = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly [K in keyof T]?: T[K]; // Adds `readonly` and `?`
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type FlexibleUser = Flexible&lt;User&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type FlexibleUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly name?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly age?: number;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        You can mix and match readonly, ?, or even change the property type.
+      </p>
+
+      <p class="code">
+        type RenameKeys<T> = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[K in keyof T as `new_${string & K}`]: T[K];
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type NewUser = RenameKeys&lt;User&gt;;
+        <br />
+     // Equivalent to:
+        <br />
+        type NewUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;new_name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;new_age: number;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        You can rename keys inside a mapped type.
+        This renames each key by prefixing it with "new_".
+      </p>
+
+      <p class="code">
+        T extends U ? TrueType : FalseType;
+      </p>
+      <p class="comment">
+        Conditional types allow you to dynamically determine a type based on a condition.
+        If T extends U, return TrueType, otherwise return FalseType.
+      </p>
+
+      <p class="code">
+        type IsString&lt;T&gt; = T extends string ? "Yes, it's a string" : "No, not a string";
+        <br />
+        <br />
+        type A = IsString&lt;string&gt;; // "Yes, it's a string"
+        <br />
+        type B = IsString&lt;number&gt;; // "No, not a string"          
+      </p>
+      <p class="comment">
+        This checks if T is a string.
+      </p>
+
+      <p class="code">
+        type GetReturnType&lt;T&gt; = T extends (...args: any[]) => infer R ? R : never;
+        <br />
+        <br />
+        type ExampleFunction = () => string;
+        <br />
+        type ExampleReturnType = GetReturnType&lt;ExampleFunction&gt;; // string          
+      </p>
+      <p class="comment">
+        You can pass any type and apply conditions.
+        Here, infer R extracts the return type from a function.
+      </p>
+
+      <p class="code">
+        type NonNullable&lt;T&gt; = T extends null | undefined ? never : T;
+        <br />
+        <br />
+        type A = NonNullable&lt;string | null | undefined&gt;; // string          
+      </p>
+      <p class="comment">
+        This filters out null and undefined from a type.
+      </p>
+
+      <p class="code">
+        type FilterNumbers&lt;T&gt; = T extends number ? T : never;
+        <br />
+        <br />
+        type Result = FilterNumbers&lt;string | number | boolean&gt;; // number
+      </p>
+      <p class="comment">
+        If T is a union, TypeScript distributes the conditional type.
+        This removes string and boolean, keeping only number.
+      </p>
+
+      <p class="code">
+        type Nullable&lt;T&gt; = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;[K in keyof T]: T[K] extends string | number ? T[K] | null : T[K];
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type UserWithNullable = Nullable&lt;User&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type UserWithNullable2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string | null;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number | null;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        You can combine both to create powerful types.
+        The above example makes string and number properties nullable.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Utility types</h2>
+
+      <p class="code">
+        type User = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type PartialUser = Partial&lt;User&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type PartialUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age?: number;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        The Partial&lt;T&gt; utility makes all properties of a type optional.
+      </p>
+
+      <p class="code">
+        type UserOptional = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age?: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        type RequiredUser = Required&lt;UserOptional&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type RequiredUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        The Required&lt;T&gt; utility makes all properties required, even if they were optional.
+        It ensures objects always have complete data.
+      </p>
+
+      <p class="code">
+        type ReadonlyUser = Readonly&lt;User&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type ReadonlyUser2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;readonly age: number;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        const user: ReadonlyUser = { name: "John", age: 30 };
+        <br />
+        user.age = 31; // Error: Cannot assign to 'age' because it is a read-only property.
+      </p>
+      <p class="comment">
+        The Readonly&lt;T&gt; utility makes all properties immutable.
+        It prevents accidental modifications to objects.
+      </p>
+
+      <p class="code">
+        type UserBasicInfo = Pick&lt;User, "name"&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type UserBasicInfo2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        function getUserInfo(user: Pick&lt;User, "name"&gt;) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(`User name: ${user.name}`);
+        &nbsp;&nbsp;<br />
+        }
+      </p>
+      <p class="comment">
+        The Pick&lt;T, K&gt; utility extracts specific properties from a type.
+        Useful when working with APIs or displaying only selected data.
+      </p>
+
+      <p class="code">
+        type UserWithoutAge = Omit&lt;User, "age"&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type UserWithoutAge2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        };
+      </p>
+      <p class="comment">
+        The Omit&lt;T, K&gt; utility removes specific properties from a type.
+        It helps remove sensitive or unnecessary fields.
+      </p>
+
+      <p class="code">
+        type Role = "admin" | "user" | "guest";
+        <br />
+        type Permissions = "read" | "write" | "delete";
+        <br />
+        <br />
+        type RolePermissions = Record&lt;Role, Permissions[]&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type RolePermissions2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;admin: Permissions[];
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;user: Permissions[];
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;guest: Permissions[];
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        const permissions: RolePermissions = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;admin: ["read", "write", "delete"],
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;user: ["read"],
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;guest: ["read"],
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        The Record&lt;K, T&gt; utility creates an object type where the keys are K and values are T.
+        It helps define object maps with predefined keys.
+      </p>
+
+      <p class="code">
+        type Status = "success" | "error" | "pending";
+        <br />
+        <br />
+        type ExcludedStatus = Exclude&lt;Status, "pending"&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type ExcludedStatus2 = "success" | "error";
+      </p>
+      <p class="comment">
+        The Exclude&lt;T, U&gt; utility removes types from a union.
+        It helps remove unwanted values from a union type.
+      </p>
+
+      <p class="code">
+        type NullableString = string | null | undefined;
+        <br />
+        type NonNullString = NonNullable&lt;NullableString&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type NonNullString2 = string;
+      </p>
+      <p class="comment">
+        The NonNullable&lt;T&gt; utility removes null and undefined from a type.
+        It ensures values are always defined.
+      </p>
+
+      <p class="code">
+        function getUser(): User {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return { name: "Alice", age: 25 };
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        type UserReturnType = ReturnType&lt;typeof getUser&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type UserReturnType2 = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: number;
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        The ReturnType&lt;T&gt; utility extracts the return type of a function.
+        It helps when inferring return types dynamically.
+      </p>
+
+      <p class="code">
+        function logMessage(message: string, count: number) {}
+        <br />
+        <br />
+        type LogParams = Parameters&lt;typeof logMessage&gt;;
+        <br />
+        <br />
+     // Equivalent to:
+        <br />
+        type LogParams2 = [string, number];
+      </p>
+      <p class="comment">
+        The Parameters&lt;T&gt; utility extracts the parameter types of a function as a tuple.
+        It helps when reusing function parameter types.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Generics</h2>
+
+      <p class="code">
+        function identity&lt;T&gt;(value: T): T {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return value;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(identity&lt;string&gt;("Hello")); // "Hello"
+        <br />
+        console.log(identity&lt;number&gt;(42)); // 42
+        <br />
+        console.log(identity&lt;boolean&gt;(true)); // TrueType
+        <br />
+        <br />
+        console.log(identity("Auto Type")); // No need to specify &lt;string&gt;
+      </p>
+      <p class="comment">
+        Generics act as placeholders for types that will be determined later.
+        <ul>
+          <li>&lt;T&gt; declares a generic type T.</li>
+          <li>value: T means the function takes an argument of type T.</li>
+          <li>: T ensures the function returns the same type as the input.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        function pair&lt;T, U&gt;(first: T, second: U): [T, U] {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return [first, second];
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const result = pair("Alice", 25); // result: [string, number]        
+      </p>
+      <p class="comment">
+        You can use generics in functions to ensure type safety.
+        Works with multiple generic types &lt;T, U&gt;.
+      </p>
+
+      <p class="code">
+        interface Box&lt;T&gt; {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;content: T;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const stringBox: Box&lt;string&gt; = { content: "Hello" };
+        <br />
+        const numberBox: Box&lt;number&gt; = { content: 100 };        
+      </p>
+      <p class="comment">
+        You can use generics in interfaces for flexible structures.
+        In the above example the Box&lt;T&gt; interface can hold any type.
+      </p>
+
+      <p class="code">
+        class Storage&lt;T&gt; {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private items: T[] = [];
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;add(item: T) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.items.push(item);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;getAll(): T[] {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this.items;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const numberStorage = new Storage&lt;number&gt;();
+        <br />
+        numberStorage.add(42);
+        <br />
+        console.log(numberStorage.getAll()); // [42]
+        <br />
+        <br />
+        const stringStorage = new Storage&lt;string&gt;();
+        <br />
+        stringStorage.add("TypeScript");
+        <br />
+        console.log(stringStorage.getAll()); // ["TypeScript"]        
+      </p>
+      <p class="comment">
+        Classes can also use generics.
+        In this example the class works for any type, ensuring type safety.
+      </p>
+
+      <p class="code">
+        function getLength&lt;T extends { length: number }&gt;(item: T): number {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return item.length;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(getLength("Hello")); // Works (string has .length)
+        <br />
+        console.log(getLength([1, 2, 3])); // Works (array has .length)
+        <br />
+        console.log(getLength(42)); // Error: number doesn't have .length        
+      </p>
+      <p class="comment">
+        Sometimes, you need to restrict the types that can be used.
+        In this example T extends { length: number } ensures only types with a .length property can be used.
+      </p>
+
+      <p class="code">
+        function getProperty&lt;T, K extends keyof T&gt;(obj: T, key: K) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return obj[key];
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const user = { name: "Alice", age: 25 };
+        <br />
+        <br />
+        console.log(getProperty(user, "name")); // "Alice"
+        <br />
+        console.log(getProperty(user, "age")); // 25
+        <br />
+        console.log(getProperty(user, "email")); // Error: "email" is not a valid key        
+      </p>
+      <p class="comment">
+        You can access object properties dynamically.
+        In the example above K extends keyof T ensures only valid object keys can be accessed.
+      </p>
+
+      <p class="code">
+        interface Response&lt;T = string&gt; {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;data: T;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const success: Response = { data: "Success" }; // Defaults to string
+        <br />
+        const numbers: Response&lt;number[]&gt; = { data: [1, 2, 3] }; // Uses number[]        
+      </p>
+      <p class="comment">
+        You can provide default types for generics.
+        In this example the T = string sets string as the default type.
+      </p>
+
+      <p class="code">
+        function swap&lt;T, U&gt;(a: T, b: U): [U, T] {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return [b, a];
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log(swap("Hello", 42)); // [42, "Hello"]        
+      </p>
+      <p class="comment">
+        Generics make utility functions more powerful.
+        In this example the function swaps two different types.
+      </p>
+
+      <p class="code">
+        interface ApiResponse&lt;T&gt; {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;status: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;data: T;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const userResponse: ApiResponse&lt;{ name: string; age: number }&gt; = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;status: 200,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;data: { name: "Alice", age: 25 },
+        &nbsp;&nbsp;<br />
+        };        
+      </p>
+      <p class="comment">
+        Generics work well in complex structures.
+        It helps with type-safe API responses.
+      </p>
+
+      <p class="code">
+        type Pair&lt;T, U&gt; = [T, U];
+        <br />
+        <br />
+        const example: Pair&lt;string, number&gt; = ["Alice", 25];
+      </p>
+      <p class="comment">
+        You can define generic types using type.
+        It works similarly to generic interfaces.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Dealing with errors</h2>
+
+      <p class="code">
+     // @ts-ignore
+        <br />
+        const value: number = "Hello"; // No TypeScript error
+      </p>
+      <p class="comment">
+        This tells TypeScript to ignore errors on the next line.
+        Use sparingly, as it can hide genuine issues.
+      </p>
+
+      <p class="code">
+     // @ts-nocheck
+        <br />
+        const x = "hello";
+        <br />
+        x.toFixed(2); // No error, even though x is a string
+      </p>
+      <p class="comment">
+        Place this at the top of a file to disable TypeScript type checking for the whole file.
+        Useful for large third-party scripts or when migrating JavaScript to TypeScript.
+      </p>
+
+      <p class="code">
+     // @ts-expect-error
+        <br />
+        const num: number = "Hello"; // This is expected to be an error
+      </p>
+      <p class="comment">
+        Unlike @ts-ignore, this will cause an error if TypeScript doesn't find an issue.
+        Helps prevent unnecessary ignores.
+      </p>
+
+      <p class="code">
+        const value: any = "Hello";
+        <br />
+        console.log((value as any).toFixed(2)); // No TypeScript error
+        <br />
+        <br />
+        const data: unknown = "Some string";
+        <br />
+        console.log((data as any).toFixed(2)); // Works, but risky
+      </p>
+      <p class="comment">
+        Casting to any disables type checking.
+        Casting to unknown retains some safety.
+      </p>
+
+      <p class="comment">
+        The declare keyword in TypeScript is used to tell the compiler about the existence of variables, functions, classes, or modules that TypeScript doesn't have type information for. It helps when dealing with global variables, third-party JavaScript libraries, or ambient declarations without modifying existing code
+      </p>
+
+      <p class="code">
+     // Declare a global variable that TypeScript doesn't know about
+        <br />
+        declare const API_BASE_URL: string;
+        <br />
+        <br />
+        console.log(API_BASE_URL); // No TypeScript error
+      </p>
+      <p class="comment">
+        When working with JavaScript code that defines a global variable but has no TypeScript definitions, you can use declare to inform TypeScript that the variable exists.
+        declare does not generate actual JavaScript code; it just informs the TypeScript compiler.
+      </p>
+
+      <p class="code">
+     // Assume this function exists in an external JS file but isn't defined in TypeScript
+        <br />
+        declare function fetchData(url: string): Promise<any>;
+        <br />
+        <br />
+        fetchData("https://api.example.com").then(console.log); // No TypeScript error
+      </p>
+      <p class="comment">
+        If you are using a JavaScript file with functions that TypeScript doesn't recognize, you can declare them.
+      </p>
+
+      <p class="code">
+     // tax-lib.d.ts:
+        <br />
+        declare module "tax-lib" {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;export function calculateTax(amount: number, rate: number): number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+     // main.ts:
+        <br />
+        import { calculateTax } from "tax-lib";
+        <br />
+        <br />
+        const tax = calculateTax(100, 0.2);
+        <br />
+        console.log(tax); // 20
+      </p>
+      <p class="comment">
+        A TypeScript Declaration File (.d.ts) provides type definitions for existing JavaScript code.
+        In this example a JavaScript library exposes a function called calculateTax, which has no TypeScript support, so we create a declaration file (tax-lib.d.ts) for it where we can provide our own types for the module's variables, functions, methods etc.
+      </p>
+
+      <p class="code">
+     // Extend the global Window object
+        <br />
+        declare global {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;interface Window {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;appVersion: string;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+     // Now you can safely use window.appVersion
+        <br />
+        window.appVersion = "1.0.0";
+        <br />
+        console.log(window.appVersion);
+      </p>
+      <p class="comment">
+        If you need to add additional properties to an existing type (e.g., adding properties to Window in the browser), use declare.
+      </p>
+
+      <p class="code">
+        {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"compilerOptions": {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"strict": false
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }        
+      </p>
+      <p class="comment">
+        You can disable strict type checking in tsconfig.json, but this is not recommended as it reduces TypeScript's benefits.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Setting up TypeScript (Node.js)</h2>
+
+      <p class="code">
+     // Initialize a Node.js project
+        <br />
+        npm init -y
+        <br />
+        <br />
+     // Install TypeScript and required packages
+        <br />
+        npm install --save-dev typescript ts-node @types/node
+        <br />
+        <br />
+     // Initialize TypeScript - generate a tsconfig.json file
+        <br />
+        npx tsc --init
+      </p>
+      <p class="comment">
+        Setup TypeScript in a Node.js project
+      </p>
+
+      <p class="code">
+        {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"compilerOptions": {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"target": "ES2022",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"module": "CommonJS",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"strict": true,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"outDir": "./dist",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"rootDir": "./src",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"esModuleInterop": true,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"resolveJsonModule": true,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;"skipLibCheck": true
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;},
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"include": ["src"],                   
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"exclude": ["node_modules", "dist"]   
+        &nbsp;&nbsp;<br />
+        }        
+      </p>
+      <p class="comment">
+        Modify the generated tsconfig.json for best TypeScript support.
+        <ul>
+          <li>target: "ES2022" - Use modern JavaScript features.</li>
+          <li>module: "CommonJS" - Keep compatibility with Node.js.</li>
+          <li>strict: true - Enable strict type checking (recommended).</li>
+          <li>outDir: "./dist" - Output compiled JS files to dist/.</li>
+          <li>rootDir: "./src" - Keep source files in src/.</li>
+          <li>esModuleInterop: true - Allow import/require interoperability.</li>
+          <li>resolveJsonModule: true - Enables importing JSON files.</li>
+          <li>include: ["src"] - Ensure only src/ is compiled.</li>
+          <li>exclude: ["node_modules", "dist"] - Ignore unnecessary files.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+     // Install dotenv
+        <br />
+        npm install dotenv
+        <br />
+        <br />
+     // Create a .env file
+        <br />
+        PORT=5000
+        <br />
+        API_KEY=abcdef
+        <br />
+        <br />
+     // Create an src/config.ts files
+        <br />
+        import dotenv from "dotenv";
+        <br />
+        dotenv.config();
+        <br />
+        export const PORT = process.env.PORT || 3000;
+        <br />
+        export const API_KEY = process.env.API_KEY || "";
+        <br />
+        <br />
+     // Use in src/index.ts
+        <br />
+        import { PORT, API_KEY } from "./config";
+        <br />
+        console.log(`Server running on port ${PORT}`);
+        <br />
+        console.log(`API Key: ${API_KEY}`);
+      </p>
+      <p class="comment">
+        Handles environment variables in TypeScript.
+        Avoids hardcoding secrets & makes configuration flexible.
+        Make sure .env is in .gitignore to prevent leaks.
+      </p>
+
+      <p class="code">
+        "scripts": {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"dev": "ts-node src/index.ts",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"build": "tsc",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;"start": "node dist/index.js"
+        &nbsp;&nbsp;<br />
+        }        
+      </p>
+      <p class="comment">
+        To automate tasks, update package.json.
+        You can run scripts:
+
+        <ul>
+          <li>npm run dev   # Runs TypeScript without compilation</li>
+          <li>npm run build # Compiles to JavaScript</li>
+          <li>npm run start # Runs compiled JavaScript</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        // Install nodemon
+        <br />
+        npm install --save-dev nodemon
+        <br />
+        <br />
+        // Run script and restart if changes occur
+        <br />
+        nodemon src/index.ts
+      </p>
+      <p class="comment">
+        The script can be rerun if changes occur using nodemon.
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br />
+        <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
