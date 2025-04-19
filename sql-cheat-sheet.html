@@ -1,0 +1,4875 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL cheat sheet</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="block">
+      <h2 class="title">SELECT</h2>
+
+      <p class="code">
+        SELECT *
+        <br />
+        FROM employees;
+      </p>
+      <p class="comment">
+        This fetches all rows and columns from the employees table.
+      </p>
+
+      <p class="code">
+        SELECT first_name, last_name, salary
+        <br />
+        FROM employees;
+      </p>
+      <p class="comment">
+        Instead of selecting all columns, you can specify which ones you want.
+        This retrieves only first_name, last_name, and salary from the employees table.
+      </p>
+
+      <p class="code">
+        SELECT *
+        <br />
+        FROM employees
+        <br />
+        WHERE department = 'IT';
+      </p>
+      <p class="comment">
+        The WHERE clause filters records based on conditions.
+        This retrieves all employees in the IT department.
+      </p>
+
+      <p class="code">
+        SELECT first_name, salary
+        <br />
+        FROM employees
+        <br />
+        ORDER BY salary DESC;
+      </p>
+      <p class="comment">
+        ORDER BY sorts the output in ascending (ASC) or descending (DESC) order.
+        This sorts employees by salary in descending order.
+      </p>
+
+      <p class="code">
+        SELECT *
+        <br />
+        FROM employees
+        <br />
+        LIMIT 5;
+      </p>
+      <p class="comment">
+        Limits the number of rows returned.
+        This returns only the first five employees.
+      </p>
+
+      <p class="code">
+        SELECT DISTINCT department
+        <br />
+        FROM employees;
+      </p>
+      <p class="comment">
+        Retrieves unique values from a column.
+        This lists all unique department names.
+      </p>
+
+      <p class="code">
+        SELECT department, COUNT(*)
+        <br />
+        FROM employees
+        <br />
+        GROUP BY department;
+      </p>
+      <p class="comment">
+        Groups rows (aggregating data) that have the same values in specified columns.
+        This counts the number of employees in each department.
+      </p>
+
+      <p class="code">
+        SELECT department, COUNT(*)
+        <br />
+        FROM employees
+        <br />
+        GROUP BY department
+        <br />
+        HAVING COUNT(*) > 10;
+      </p>
+      <p class="comment">
+        Filters results after GROUP BY using conditions.
+        This returns departments that have more than 10 employees.
+      </p>
+
+      <p class="code">
+        SELECT employees.first_name, departments.department_name
+        <br />
+        FROM employees
+        <br />
+        JOIN departments ON employees.department_id = departments.id;
+      </p>
+      <p class="comment">
+        Retrieves data from multiple related tables.
+        This combines employees and departments tables to show each employee's department.
+      </p>
+
+      <p class="code">
+        SELECT first_name, salary
+        <br />
+        FROM employees
+        <br />
+        WHERE salary > (SELECT AVG(salary) FROM employees);
+      </p>
+      <p class="comment">
+        A query inside another query.
+        This finds employees earning more than the average salary.
+      </p>
+
+      <p class="code">
+        SELECT first_name, salary,
+        <br />
+        &nbsp;&nbsp;CASE
+        &nbsp;&nbsp;<br /> 
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN salary > 50000 THEN 'High Salary'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'Low Salary'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END AS salary_category
+        &nbsp;&nbsp;<br />
+        FROM employees;
+      </p>
+      <p class="comment">
+        Adds conditional logic within a query.
+        This labels employees based on their salary.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">INSERT</h2>
+
+      <p class="code">
+        INSERT INTO employees (first_name, last_name, department, salary)
+        <br />
+        VALUES ('John', 'Doe', 'IT', 60000);
+      </p>
+      <p class="comment">
+        You can insert a new row by specifying values for each column.
+        This inserts a new employee with the given values.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees (first_name, last_name, department, salary)
+        <br />
+        VALUES
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;('Alice', 'Smith', 'HR', 50000),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;('Bob', 'Johnson', 'Finance', 55000),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;('Charlie', 'Brown', 'IT', 62000);
+      </p>
+      <p class="comment">
+        You can insert multiple rows at once by separating values with commas.
+        This adds three employees in a single query.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees
+        <br />
+        VALUES (101, 'Emma', 'Wilson', 'Marketing', 70000);
+      </p>
+      <p class="comment">
+        If you're inserting values for all columns, you can omit the column names, but the values must match the table's column order.
+        This is risky because if the table structure changes, the query might break.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees_backup (first_name, last_name, department, salary)
+        <br />
+        SELECT first_name, last_name, department, salary FROM employees;
+      </p>
+      <p class="comment">
+        You can copy data from one table to another.
+        This copies all employee data into the employees_backup table.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees (first_name, last_name, department)
+        <br />
+        VALUES ('David', 'Miller', 'Sales');
+      </p>
+      <p class="comment">
+        If a column has a DEFAULT value, you can skip it.
+        In this example if salary has a default value (e.g., 40000), it will be used automatically.
+      </p>
+
+      <p class="code">
+        INSERT INTO orders (customer_name, total_amount, created_at)
+        <br />
+        VALUES ('John Doe', 150.75, NOW());
+      </p>
+      <p class="comment">
+        If a table has a created_at column, you can insert the current timestamp.
+        In this example NOW() gets the current date and time.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees (first_name, last_name, department, salary)
+        <br />
+        VALUES ('Sophia', 'Anderson', NULL, 52000);
+      </p>
+      <p class="comment">
+        If a column allows NULL, you can insert a NULL value.
+        In this example the department value will be NULL.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees (first_name, last_name, department, salary)
+        <br />
+        VALUES ('Michael', 'Clark', 'IT', 58000);
+      </p>
+      <p class="comment">
+        If a table has an auto-increment primary key, you don't need to insert a value for it.
+        In this example the database will generate the ID automatically.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">UPDATE</h2>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = 65000
+        <br />
+        WHERE employee_id = 101;
+      </p>
+      <p class="comment">
+        You can update one or more columns of a specific row using the WHERE clause.
+        This updates the salary of the employee with employee_id = 101.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = 70000, department = 'Finance'
+        <br />
+        WHERE employee_id = 102;
+      </p>
+      <p class="comment">
+        You can update multiple columns at once by separating them with commas.
+        This updates both the salary and department of employee 102.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = salary + 5000
+        <br />
+        WHERE department = 'IT';
+      </p>
+      <p class="comment">
+        If the WHERE clause matches multiple rows, all of them will be updated.
+        This increases the salary of all employees in the IT department by 5000.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = 50000;
+      </p>
+      <p class="comment">
+        Be careful when using UPDATE without a WHERE clause—it will update all rows.
+        This sets the salary of every employee to 50000 (which is usually not intended).
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary =
+        <br />
+        &nbsp;&nbsp;CASE
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN department = 'IT' THEN salary + 7000
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN department = 'HR' THEN salary + 5000
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ELSE salary + 3000
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END;
+      </p>
+      <p class="comment">
+        You can use CASE to apply different updates based on conditions.
+        This increases salaries based on department.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = (SELECT AVG(salary) FROM employees)
+        <br />
+        WHERE department = 'Sales';
+      </p>
+      <p class="comment">
+        You can update values using data from another table.
+        This sets the salary of all Sales employees to the average salary of all employees.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        JOIN departments ON employees.department_id = departments.id
+        <br />
+        SET employees.salary = employees.salary * 1.1
+        <br />
+        WHERE departments.department_name = 'Marketing';
+      </p>
+      <p class="comment">
+        You can update a table based on data from another table.
+        This increases the salary of employees in the Marketing department by 10%.
+      </p>
+
+      <p class="code">
+        UPDATE employees
+        <br />
+        SET salary = 60000
+        <br />
+        WHERE department = 'HR'
+        <br />
+        LIMIT 5;
+      </p>
+      <p class="comment">
+        Some databases support LIMIT in UPDATE statements to restrict updates.
+        This works in MySQL, but not in some other databases like SQL Server or PostgreSQL.
+      </p>
+
+      <p class="code">
+        START TRANSACTION;
+        <br />
+        <br />
+        UPDATE employees
+        <br />
+        SET salary = 80000
+        <br />
+        WHERE department = 'Finance';
+        <br />
+        <br />
+        ROLLBACK; -- This undoes the update
+        <br />
+        <br />
+        COMMIT; -- This saves the update permanently
+      </p>
+      <p class="comment">
+        If you want to ensure safe updates, use transactions.
+        If you ROLLBACK, the update is canceled. If you COMMIT, the update is saved.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">DELETE</h2>
+
+      <p class="code">
+        DELETE FROM employees
+        <br />
+        WHERE employee_id = 101;
+      </p>
+      <p class="comment">
+        To delete specific records, use the WHERE clause.
+        This deletes the employee with employee_id = 101.
+      </p>
+
+      <p class="code">
+        DELETE FROM employees
+        <br />
+        WHERE department = 'HR';
+      </p>
+      <p class="comment">
+        If the WHERE clause matches multiple rows, all of them will be deleted.
+        This removes all employees in the HR department.
+      </p>
+
+      <p class="code">
+        DELETE FROM employees;
+      </p>
+      <p class="comment">
+        If you want to remove all rows from a table, use DELETE without a WHERE clause.
+        Be careful! This deletes all records but keeps the table structure and does not reset auto-increment counters.
+        If you need to reset auto-increment counters, use truncate.
+      </p>
+
+      <p class="code">
+        DELETE employees
+        <br />
+        FROM employees
+        <br />
+        JOIN departments ON employees.department_id = departments.id
+        <br />
+        WHERE departments.department_name = 'Sales';
+      </p>
+      <p class="comment">
+        You can delete records based on related tables using JOIN.
+        This deletes all employees who work in the Sales department.
+      </p>
+
+      <p class="code">
+        DELETE FROM employees
+        <br />
+        WHERE department_id IN (SELECT id FROM departments WHERE department_name = 'HR');
+      </p>
+      <p class="comment">
+        You can delete records based on another table's data.
+        This removes employees working in the HR department.
+      </p>
+
+      <p class="code">
+        DELETE FROM employees
+        <br />
+        WHERE department = 'IT'
+        <br />
+        LIMIT 5;
+      </p>
+      <p class="comment">
+        Some databases (like MySQL) allow you to limit the number of deleted rows.
+        This deletes only 5 employees from the IT department.
+      </p>
+
+      <p class="code">
+        START TRANSACTION;
+        <br />
+        <br />
+        DELETE FROM employees WHERE department = 'Finance';
+        <br />
+        <br />
+        ROLLBACK; -- Cancels the deletion
+        <br />
+        COMMIT; -- Saves the deletion permanently
+      </p>
+      <p class="comment">
+        To prevent accidental deletions, use transactions.
+        If you ROLLBACK, the deleted records are restored. If you COMMIT, the deletion is permanent.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">CREATE</h2>
+
+      <p class="code">
+        CREATE DATABASE company_db;
+      </p>
+      <p class="comment">
+        You can create a new database like this.
+      </p>
+
+      <p class="code">
+        USE company_db;
+      </p>
+      <p class="comment">
+        You can use the newly created database like this.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;last_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;salary DECIMAL(10,2),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;hire_date DATE DEFAULT CURRENT_DATE
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        To create a new table, specify column names and data types.
+        <ul>
+          <li>employee_id INT PRIMARY KEY AUTO_INCREMENT - Unique ID that auto-increments.</li>
+          <li>VARCHAR(50) NOT NULL - Stores text with a max of 50 characters, required.</li>
+          <li>DECIMAL(10,2) - Stores salary with up to 10 digits and 2 decimal places.</li>
+          <li>DEFAULT CURRENT_DATE - Sets the default hire date as today.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TABLE departments (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_name VARCHAR(100) UNIQUE NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;manager_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (manager_id) REFERENCES employees(employee_id) ON DELETE SET NULL
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Constraints ensure data integrity.
+        <ul>
+          <li>PRIMARY KEY - Ensures unique records.</li>
+          <li>UNIQUE - Ensures values in a column are unique.</li>
+          <li>FOREIGN KEY - Links to another table (employees), setting manager_id to NULL if the referenced record is deleted.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees_backup AS
+        <br />
+        SELECT * FROM employees;
+      </p>
+      <p class="comment">
+        You can create a new table based on an existing one.
+        This copies all data and structure from employees to employees_backup.
+      </p>
+
+      <p class="code">
+        CREATE INDEX idx_department ON employees(department);
+      </p>
+      <p class="comment">
+        Indexes speed up queries.
+        This creates an index on the department column for faster searches.
+      </p>
+
+      <p class="code">
+        CREATE VIEW high_salary_employees AS
+        <br />
+        SELECT first_name, last_name, salary FROM employees WHERE salary > 70000;
+        <br />
+        <br />
+        -- You can now query the view like a table:
+        <br />
+        SELECT * FROM high_salary_employees;
+      </p>
+      <p class="comment">
+        A VIEW is a virtual table based on a query.
+      </p>
+
+      <p class="code">
+        CREATE PROCEDURE GetEmployeesByDepartment(IN dept_name VARCHAR(50))
+        <br />
+        BEGIN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT * FROM employees WHERE department = dept_name;
+        &nbsp;&nbsp;<br />
+        END;
+        <br />
+        <br />
+        -- Execute the procedure:
+        <br />
+        CALL GetEmployeesByDepartment('IT');
+      </p>
+      <p class="comment">
+        Stored procedures save reusable SQL logic.
+      </p>
+
+      <p class="code">
+        CREATE DATABASE IF NOT EXISTS company_db;
+      </p>
+      <p class="comment">
+        This ensures that company_db is created only if it doesn't already exist.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">DROP</h2>
+
+      <p class="code">
+        DROP DATABASE company_db;
+      </p>
+      <p class="comment">
+        This removes an entire database and all its tables permanently.
+      </p>
+
+      <p class="code">
+        DROP DATABASE IF EXISTS company_db;
+      </p>
+      <p class="comment">
+        This prevents errors if the database does not exist.
+      </p>
+      
+      <p class="code">
+        DROP TABLE employees;
+      </p>
+      <p class="comment">
+        This removes a table and all its data.
+      </p>
+      
+      <p class="code">
+        DROP TABLE IF EXISTS employees;
+      </p>
+      <p class="comment">
+        This prevents an error if the table does not exist.
+      </p>
+      
+      <p class="code">
+        ALTER TABLE employees DROP COLUMN salary;
+      </p>
+      <p class="comment">
+        This removes the salary column from the employees table.
+      </p>
+      
+      <p class="code">
+        DROP INDEX idx_department ON employees;
+      </p>
+      <p class="comment">
+        This deletes the idx_department index on the employees table.
+      </p>
+      
+      <p class="code">
+        DROP VIEW high_salary_employees;
+      </p>
+      <p class="comment">
+        This removes a view.
+      </p>
+      
+      <p class="code">
+        DROP PROCEDURE GetEmployeesByDepartment;
+      </p>
+      <p class="comment">
+        This drops a stored procedure.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">ALTER</h2>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD email VARCHAR(100);
+      </p>
+      <p class="comment">
+        This adds an email column to the employees table.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD phone_number VARCHAR(15),
+        <br />
+        ADD address VARCHAR(255);
+      </p>
+      <p class="comment">
+        This adds multiple columns.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP COLUMN salary;
+      </p>
+      <p class="comment">
+        This permanently deletes the salary column.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP COLUMN IF EXISTS salary;
+      </p>
+      <p class="comment">
+        This permanently deletes the salary column and prevents errors if it doesn't exis.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        MODIFY COLUMN salary DECIMAL(12,2);
+      </p>
+      <p class="comment">
+        This changes the salary column to store up to 12 digits with 2 decimal places.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ALTER COLUMN hire_date SET DEFAULT CURRENT_DATE;
+      </p>
+      <p class="comment">
+        This changes a columns default value.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        CHANGE COLUMN old_column_name new_column_name VARCHAR(100);
+      </p>
+      <p class="comment">
+        Renames an existing column.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        RENAME COLUMN old_column_name TO new_column_name;
+      </p>
+      <p class="comment">
+        Alternative (For PostgreSQL, MySQL 8+, SQL Server) to remove a column.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        RENAME TO staff;
+      </p>
+      <p class="comment">
+        Renames a table.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD PRIMARY KEY (employee_id);
+      </p>
+      <p class="comment">
+        This ensures that employee_id is unique and cannot be NULL by adding a primary key.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD CONSTRAINT fk_department
+        <br />
+        FOREIGN KEY (department_id) REFERENCES departments(department_id);
+      </p>
+      <p class="comment">
+        This links employees.department_id to departments.department_id by adding a foreign key.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP CONSTRAINT fk_department;
+      </p>
+      <p class="comment">
+        This drops a foreign key.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD INDEX idx_department (department);
+      </p>
+      <p class="comment">
+        This speeds up queries on the department column by adding an index.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP INDEX idx_department;
+      </p>
+      <p class="comment">
+        This drops an index.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">TRUNCATE</h2>
+
+      <p class="code">
+        TRUNCATE TABLE employees;
+      </p>
+      <p class="comment">
+        This removes all rows from the employees table but keeps the table structure.
+      </p>
+
+      <p class="code">
+        TRUNCATE TABLE employees;
+      </p>
+      <p class="comment">
+        When you truncate a table, the auto-increment counter is reset.
+        In this example if employees has an AUTO_INCREMENT column (employee_id), the numbering will start again from 1.
+      </p>
+      
+      <p class="code">
+        SET FOREIGN_KEY_CHECKS = 0;
+        <br />
+        TRUNCATE TABLE employees;
+        <br />
+        SET FOREIGN_KEY_CHECKS = 1;
+      </p>
+      <p class="comment">
+        If the table has foreign key constraints, you may need to disable constraints before truncating.
+        This allows truncation of tables with foreign key dependencies in MySQL.
+      </p>
+      
+      <p class="code">
+        START TRANSACTION;
+        <br />
+        TRUNCATE TABLE employees;
+        <br />
+        ROLLBACK; -- (This works in PostgreSQL, but not MySQL)
+      </p>
+      <p class="comment">
+        If supported, ROLLBACK will restore the deleted data.
+        In MySQL, TRUNCATE cannot be rolled back.
+        In PostgreSQL, TRUNCATE can be rolled back if inside a transaction.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">PRIMARY KEY</h2>
+
+      <p class="comment">
+        A Primary Key (PK) is a column (or a set of columns) in a table that uniquely identifies each row.
+        It ensures that the values in the key column(s) are unique and not NULL.
+
+        <ul>
+          <li>Uniqueness - No two rows can have the same primary key value.</li>
+          <li>Not NULL - A primary key column cannot have NULL values.</li>
+          <li>One per Table - A table can have only one primary key.</li>
+          <li>Automatic Indexing - Most databases automatically create an index on the primary key column for faster searches.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;last_name VARCHAR(50)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        In this example employee_id is the primary key, ensuring uniqueness.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;last_name VARCHAR(50)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        In MySQL, you can use AUTO_INCREMENT to generate unique IDs automatically.
+        In this example AUTO_INCREMENT ensures that each new row gets a unique employee_id (1, 2, 3, …).
+      </p>
+
+      <p class="code">
+        CREATE TABLE project_assignments (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;project_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;PRIMARY KEY (employee_id, project_id)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        A composite primary key consists of two or more columns.
+        This ensures that each combination of employee_id and project_id is unique.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD PRIMARY KEY (employee_id);
+      </p>
+      <p class="comment">
+        If a table already exists without a primary key, you can add one.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP PRIMARY KEY;
+      </p>
+      <p class="comment">
+        This drops a primary key.
+        Dropping a primary key might affect foreign keys in other tables.
+      </p>
+
+      <p class="code">
+        CREATE TABLE departments (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_name VARCHAR(100)
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        A foreign key in one table refers to the primary key of another table.
+        In this example employees.department_id is a foreign key referring to departments.department_id.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">FOREIGN KEY</h2>
+
+      <p class="comment">
+        A Foreign Key (FK) is a column (or a set of columns) in one table that refers to the Primary Key (PK) in another table.
+        It establishes a relationship between the two tables and ensures referential integrity—meaning, the foreign key column can only contain values that exist in the referenced table.
+
+        <ul>
+          <li>References a Primary Key - The foreign key column(s) must match values from a primary key in another table.</li>
+          <li>Ensures Data Integrity - Prevents inserting invalid or orphaned records.</li>
+          <li>Can Be NULL - If a foreign key is optional, it can be NULL.</li>
+          <li>Can Have Multiple Foreign Keys - A table can have multiple foreign keys referencing different tables.</li>
+        </ul>
+
+        It's good to use indexes on foreign key columns for better performance.
+        Be careful to avoid circular dependencies where tables reference each other.
+      </p>
+
+      <p class="code">
+        CREATE TABLE departments (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_name VARCHAR(100) NOT NULL
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Here, department_id in the employees table is a foreign key that references department_id in departments.
+        This ensures that every department_id in employees exists in departments.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees 
+        <br />
+        ADD CONSTRAINT fk_department 
+        <br />
+        FOREIGN KEY (department_id) REFERENCES departments(department_id);
+      </p>
+      <p class="comment">
+        If a table already exists, you can add a foreign key like this.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD CONSTRAINT fk_department
+        <br />
+        FOREIGN KEY (department_id) REFERENCES departments(department_id);
+      </p>
+      <p class="comment">
+        If a table already exists, you can add a foreign key like this.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP FOREIGN KEY fk_department;
+      </p>
+      <p class="comment">
+        You can remove a foreign key constraint like this.
+        In this example fk_department is the name of the foreign key constraint.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ON DELETE CASCADE
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ON UPDATE CASCADE
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Foreign keys can define what happens when the referenced row in the parent table is deleted or updated.
+        <ul>
+          <li>ON DELETE CASCADE	- Deletes related rows in the child table when the parent row is deleted.</li>
+          <li>ON DELETE SET NULL -	Sets the foreign key column to NULL if the parent row is deleted.</li>
+          <li>ON DELETE RESTRICT -	Prevents deletion of a parent row if related rows exist.</li>
+          <li>ON UPDATE CASCADE	- Updates foreign key values in child rows if the primary key in the parent table changes.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TABLE customers (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;customer_id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;customer_name VARCHAR(100) NOT NULL
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        CREATE TABLE orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;customer_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FOREIGN KEY (employee_id) REFERENCES employees(employee_id) ON DELETE SET NULL
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        In this example orders table references both customers and employees.
+        If a customer is deleted, their orders are deleted (CASCADE).
+        If an employee is deleted, their orders remain but the employee_id is set to NULL.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">UNIQUE</h2>
+
+      <p class="comment">
+        The UNIQUE constraint ensures that all values in a column (or combination of columns) are distinct—meaning no two rows can have the same value in that column.
+        Unlike PRIMARY KEY, a table can have multiple UNIQUE constraints, and UNIQUE columns can contain NULL values (except in some databases like SQL Server, where only one NULL is allowed).
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;email VARCHAR(100) UNIQUE,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;phone_number VARCHAR(15) UNIQUE
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        This creates a UNIQUE constraint on a single column.
+        In this example both email and phone_number must be unique.
+        If you try inserting two employees with the same email or phone_number, the database will return an error.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;last_name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;department VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;UNIQUE (first_name, last_name, department)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        A composite UNIQUE constraint ensures that the combination of values in multiple columns is unique.
+        In this example the combination of (first_name, last_name, department) must be unique, but the individual columns can contain duplicate values.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD CONSTRAINT unique_email UNIQUE (email);
+      </p>
+      <p class="comment">
+        If a table already exists, you can add a UNIQUE constraint like this.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP CONSTRAINT unique_email;
+        <br />
+        <br />
+        -- If you're using MySQL, use:
+        <br />
+        ALTER TABLE employees 
+        <br />
+        DROP INDEX unique_email;
+      </p>
+      <p class="comment">
+        To drop a UNIQUE constraint, you need to know its constraint name.
+      </p>
+
+      <p class="code">
+        INSERT IGNORE INTO employees (email, phone_number)
+        <br />
+        VALUES ('john@example.com', '1234567890');
+      </p>
+      <p class="comment">
+        If you try inserting duplicate values, you'll get an error.
+        To avoid this, use INSERT IGNORE, REPLACE, or ON DUPLICATE KEY UPDATE.
+        In this example using INSERT IGNORE (MySQL) make the database ignore duplicate entries instead of causing an error.
+      </p>
+
+      <p class="code">
+        INSERT INTO employees (email, phone_number)
+        <br />
+        VALUES ('john@example.com', '1234567890')
+        <br />
+        ON DUPLICATE KEY UPDATE phone_number = '0987654321';
+      </p>
+      <p class="comment">
+        In this example using ON DUPLICATE KEY UPDATE (MySQL) makes the database update phone_number instead of failing if email already exists.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">NOT NULL</h2>
+
+      <p class="comment">
+        The NOT NULL constraint ensures that a column cannot contain NULL values.
+        It forces the column to always have a valid (non-null) value when inserting or updating data.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;last_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;email VARCHAR(100) UNIQUE NOT NULL
+        &nbsp;&nbsp;<br />
+        );      
+      </p>
+      <p class="comment">
+        When creating a table, you can specify NOT NULL to enforce that a column must have a value.
+        In this example first_name, last_name, and email must always have values.
+        If you try to insert a row without providing values for these columns, you'll get an error.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        MODIFY COLUMN first_name VARCHAR(50) NOT NULL;
+      </p>
+      <p class="comment">
+        If a column was created without NOT NULL, you can modify it.
+        This ensures that first_name can never be NULL from now on.
+        Important: Before applying NOT NULL, ensure the column does not contain NULL values, or the command will fail.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        MODIFY COLUMN first_name VARCHAR(50) NULL;
+      </p>
+      <p class="comment">
+        This way you cab allow NULL values in a column.
+        Now, first_name can store NULL values.
+      </p>
+
+      <p class="code">
+        -- This works because all NOT NULL columns have values:
+        <br />
+        INSERT INTO employees (first_name, last_name, email)
+        <br />
+        VALUES ('John', 'Doe', 'john@example.com');
+        <br />
+        <br />
+        -- This will fail:
+        <br />
+        INSERT INTO employees (first_name, last_name)
+        <br />
+        VALUES ('John', 'Doe');
+      </p>
+      <p class="comment">
+        Error: Column 'email' cannot be null because email is defined as NOT NULL.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;salary DECIMAL(10,2) NOT NULL DEFAULT 50000.00
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        If a column is NOT NULL, you can set a default value to avoid NULL issues.
+        In this example if no salary is provided, it defaults to 50,000.00.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">CHECK</h2>
+
+      <p class="comment">
+        The CHECK constraint is used to enforce a rule on a column's values.
+        It ensures that only valid data is inserted into the table by evaluating a specified condition.
+        If the condition is not met, the database rejects the insertion or update.
+        In MySQL versions before 8.0, CHECK constraints are ignored, so you should use triggers instead.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age INT CHECK (age >= 18),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;salary DECIMAL(10,2) CHECK (salary > 0)
+        &nbsp;&nbsp;<br />
+        );      
+      </p>
+      <p class="comment">
+        You can define a CHECK constraint when creating a table.
+        In this example:
+        <ul>
+          <li>age must be at least 18</li>
+          <li>salary must be greater than 0</li>
+          <li>if an attempt is made to insert an employee under 18 or with a salary of 0 or less, the database rejects it</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ADD CONSTRAINT check_salary CHECK (salary > 0);
+      </p>
+      <p class="comment">
+        If the table is already created, you can add a CHECK constraint later.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        DROP CONSTRAINT check_salary;
+        <br />
+        <br />
+        -- In MySQL, use:
+        <br />
+        ALTER TABLE employees
+        <br />
+        DROP CHECK check_salary;
+      </p>
+      <p class="comment">
+        This drops a CHECK constraint.
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;salary DECIMAL(10,2),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;CHECK (age >= 18 AND salary > 30000)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        You can enforce multiple rules in a single CHECK constraint.
+        In this example an employee must be at least 18 years old and have a salary greater than 30,000.
+      </p>
+
+      <p class="code">
+        CREATE TABLE orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;quantity INT NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;price DECIMAL(10,2) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;CHECK (quantity * price > 100)
+        &nbsp;&nbsp;<br />
+        );      
+      </p>
+      <p class="comment">
+        You can apply a CHECK constraint across multiple columns.
+        This ensures that the total cost (quantity * price) is greater than 100.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">DEFAULT</h2>
+
+      <p class="comment">
+        The DEFAULT constraint provides a predefined value for a column when no value is specified during insertion.
+        It ensures that a column never remains empty unless explicitly set to NULL (if allowed).
+      </p>
+
+      <p class="code">
+        CREATE TABLE employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;salary DECIMAL(10,2) DEFAULT 50000.00,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;hire_date DATE DEFAULT CURRENT_DATE
+        &nbsp;&nbsp;<br />
+        );      
+      </p>
+      <p class="comment">
+        When defining a table, you can specify a DEFAULT value for a column.
+        In this example if no value is provided for salary, it defaults to 50,000.00 and hire_date defaults to the current date when a new employee is added.
+      </p>
+
+      <p class="code">
+        -- This works because salary and hire_date have default values:
+        <br />
+        INSERT INTO employees (first_name)
+        <br />
+        VALUES ('John Doe');
+        <br />
+        <br />
+        -- To explicitly override the default, provide a value:
+        <br />
+        INSERT INTO employees (first_name, salary, hire_date)
+        <br />
+        VALUES ('Jane Smith', 60000, '2025-01-01');
+      </p>
+      <p class="comment">
+        Inserting data with DEFAULT values
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ALTER COLUMN salary SET DEFAULT 45000.00;
+      </p>
+      <p class="comment">
+        If a table already exists, you can add a DEFAULT value later.
+        Now, if salary is not provided, it will default to 45,000.00.
+      </p>
+
+      <p class="code">
+        ALTER TABLE employees
+        <br />
+        ALTER COLUMN salary DROP DEFAULT;
+      </p>
+      <p class="comment">
+        This removes a DEFAULT constraint.
+      </p>
+
+      <p class="code">
+        -- Numeric default:
+        <br />
+        CREATE TABLE products (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;product_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;price DECIMAL(10,2) DEFAULT 9.99
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        -- Text default:
+        <br />
+        CREATE TABLE users (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;user_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;role VARCHAR(20) DEFAULT 'customer'
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        -- Boolean default (SQL Server, PostgreSQL):
+        <br />
+        CREATE TABLE accounts (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;account_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;is_active BOOLEAN DEFAULT TRUE
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        -- Date/Time default:
+        <br />
+        CREATE TABLE orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        DEFAULT with different data types
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">INNER JOIN</h2>
+
+      <p class="comment">
+        The INNER JOIN keyword is used to combine rows from two or more tables based on a matching condition.
+        It returns only the rows where there is a match in both tables.
+      </p>
+
+      <p class="code">
+        SELECT column_names
+        <br />
+        FROM table1
+        <br />
+        INNER JOIN table2
+        <br />
+        ON table1.common_column = table2.common_column;
+      </p>
+      <p class="comment">
+        In this example table1.common_column and table2.common_column represent the columns that must match between the two tables.
+      </p>
+
+      <p class="code">
+        SELECT employees.name, departments.department_name, locations.location_name
+        <br />
+        FROM employees
+        <br />
+        INNER JOIN departments ON employees.department_id = departments.department_id
+        <br />
+        INNER JOIN locations ON departments.location_id = locations.location_id;
+      </p>
+      <p class="commebt">
+        You can join more than two tables using INNER JOIN.
+        This query retrieves the employee name, their department, and the location of the department.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">LEFT JOIN</h2>
+
+      <p class="comment">
+        The LEFT JOIN (also called LEFT OUTER JOIN) retrieves all records from the left table and the matching records from the right table.
+        If no match is found, it returns NULL for the columns from the right table.
+      </p>
+
+      <p class="code">
+        SELECT column_names
+        <br />
+        FROM table1
+        <br />
+        LEFT JOIN table2
+        <br />
+        ON table1.common_column = table2.common_column;
+      </p>
+      <p class="comment">
+        In this example table1 is the left table (returns all its records) and table2 is the right table (returns only matching records, or NULL if no match is found).
+      </p>
+
+      <p class="code">
+        SELECT employees.name, departments.department_name, locations.location_name
+        <br />
+        FROM employees
+        <br />
+        LEFT JOIN departments ON employees.department_id = departments.department_id
+        <br />
+        LEFT JOIN locations ON departments.location_id = locations.location_id;
+      </p>
+      <p class="comment">
+        You can join more than two tables using LEFT JOIN.
+        This retrieves all employees, their department names, and locations if available.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">RIGHT JOIN</h2>
+
+      <p class="comment">
+        The RIGHT JOIN (also called RIGHT OUTER JOIN) retrieves all records from the right table and the matching records from the left table.
+        If no match is found, it returns NULL for the columns from the left table.
+      </p>
+
+      <p class="code">
+        SELECT column_names
+        <br />
+        FROM table1
+        <br />
+        RIGHT JOIN table2
+        <br />
+        ON table1.common_column = table2.common_column;
+      </p>
+      <p class="comment">
+        In this example table1 is the left table (only matching records are included) and table2 is the right table (returns all its records, even if ther's no match in table1).
+      </p>
+
+      <p class="code">
+        SELECT employees.name, departments.department_name, locations.location_name
+        <br />
+        FROM employees
+        <br />
+        RIGHT JOIN departments ON employees.department_id = departments.department_id
+        <br />
+        RIGHT JOIN locations ON departments.location_id = locations.location_id;
+      </p>
+      <p class="comment">
+        You can join more than two tables using RIGHT JOIN.
+        This retrieves all locations, all departments, and the employees if available.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">FULL OUTER JOIN</h2>
+
+      <p class="comment">
+        The FULL OUTER JOIN (also called FULL JOIN) retrieves all records from both tables and matches them where possible.
+        If there is no match, it returns NULL for the missing values.
+      </p>
+
+      <p class="code">
+        SELECT column_names
+        <br />
+        FROM table1
+        <br />
+        FULL OUTER JOIN table2
+        <br />
+        ON table1.common_column = table2.common_column;
+      </p>
+      <p class="comment">
+        All rows from both tables are included.
+        If a row has no match in the other table, NULL values appear in its columns.
+      </p>
+
+      <p class="code">
+        SELECT employees.name, departments.department_name, locations.location_name
+        <br />
+        FROM employees
+        <br />
+        FULL OUTER JOIN departments ON employees.department_id = departments.department_id
+        <br />
+        FULL OUTER JOIN locations ON departments.location_id = locations.location_id;
+      </p>
+      <p class="comment">
+        This retrieves all employees, all departments, and all locations, filling in NULL where data is missing.
+      </p>
+
+      <p class="code">
+        SELECT employees.employee_id, employees.name, departments.department_name
+        <br />
+        FROM employees
+        <br />
+        LEFT JOIN departments ON employees.department_id = departments.department_id
+        <br />
+        <br />
+        UNION
+        <br />
+        <br />
+        SELECT employees.employee_id, employees.name, departments.department_name
+        <br />
+        FROM employees
+        <br />
+        RIGHT JOIN departments ON employees.department_id = departments.department_id;
+      </p>
+      <p class="comment">
+        MySQL does not support FULL OUTER JOIN directly!
+        You can simulate it using UNION of LEFT JOIN and RIGHT JOIN.
+        The UNION ensures that all records from both tables are included.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">CROSS JOIN</h2>
+
+      <p class="comment">
+        A CROSS JOIN creates a Cartesian product of two tables, meaning every row from the first table is combined with every row from the second table.
+        No JOIN condition is required because it pairs every row from both tables.
+        The total number of rows in the result set = (rows in table1) x (rows in table2).
+        <br />
+        <br />
+        CROSS JOIN can create large datasets!
+        <ul>
+          <li>If both tables have 1000 rows each, the result will have 1,000,000 rows (1000 x 1000).</li>
+          <li>Be cautious when using CROSS JOIN on large tables, as it can slow down queries.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        SELECT column_names
+        <br />
+        FROM table1
+        <br />
+        CROSS JOIN table2;
+        <br />
+        <br />
+        -- OR (in some databases, you can use this alternative syntax):
+        <br />
+        SELECT column_names
+        <br />
+        FROM table1, table2;
+      </p>
+      <p class="comment">
+        This returns a Cartesian product where every row in table1 is combined with every row in table2.
+      </p>
+
+      <p class="code">
+        SELECT employees.name, departments.department_name
+        <br />
+        FROM employees, departments;
+      </p>
+      <p class="comment">
+        If you accidentally forget to include an ON condition in a normal JOIN, it can behave like a CROSS JOIN!
+        This creates a Cartesian product, which is usually not intended.
+        Always use JOIN conditions (ON employees.department_id = departments.department_id) when necessary.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">SELF JOIN</h2>
+
+      <p class="comment">
+        A SELF JOIN is a JOIN operation where a table is joined with itself.
+        This is useful when comparing rows within the same table, such as hierarchical relationships (e.g., employees and managers) or finding duplicates.
+      </p>
+
+      <p class="code">
+        SELECT A.column_name, B.column_name
+        <br />
+        FROM table_name A
+        <br />
+        JOIN table_name B
+        <br />
+        ON A.common_column = B.common_column;
+      </p>
+      <p class="comment">
+        The table is aliased as A and B to differentiate between the two instances.
+        It works like a normal JOIN, but both instances refer to the same table.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">UNION</h2>
+
+      <p class="comment">
+        The UNION operator is used to combine the results of two or more SELECT statements into a single result set.
+        It removes duplicate rows by default.
+      </p>
+      
+      <p class="code">
+        SELECT column_names FROM table1
+        <br />
+        UNION
+        <br />
+        SELECT column_names FROM table2;
+      </p>
+      <p class="comment">
+        Both SELECT statements must have the same number of columns.
+        The columns must have compatible data types.
+        The result set removes duplicates unless you use UNION ALL.
+      </p>
+
+      <p class="code">
+        SELECT employee_id, name, department FROM Employees_2023
+        <br />
+        UNION ALL
+        <br />
+        SELECT employee_id, name, department FROM Employees_2024;
+      </p>
+      <p class="comment">
+        UNION ALL keeps duplicates and is faster than UNION.
+      </p>
+
+      <p class="code">
+        SELECT name, department FROM Employees_2023 WHERE department = 'IT'
+        <br />
+        UNION
+        <br />
+        SELECT name, department FROM Employees_2024 WHERE department = 'IT';
+      </p>
+      <p class="comment">
+        You can filter data in each SELECT statement.
+        This will only include IT employees from both years.
+      </p>
+
+      <p class="code">
+        SELECT employee_id, name FROM Employees_2023
+        <br />
+        UNION
+        <br />
+        SELECT employee_id, name FROM Employees_2024
+        <br />
+        ORDER BY name ASC;
+      </p>
+      <p class="comment">
+        You can sort the final result using ORDER BY.
+        The ORDER BY applies to the entire result set, not individual queries.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">COUNT()</h2>
+
+      <p class="code">
+        SELECT COUNT(*)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This counts all rows in the table, including those with NULL values.
+      </p>
+
+      <p class="code">
+        SELECT COUNT(column_name)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This counts only non-null values in the specified column.
+      </p>
+
+      <p class="code">
+        SELECT COUNT(DISTINCT department)
+        <br />
+        FROM Employees;
+      </p>
+      <p class="comment">
+        If you want to count unique values in a column, use DISTINCT.
+        NULL is ignored in DISTINCT.
+      </p>
+
+      <p class="code">
+        SELECT department, COUNT(*) AS employee_count
+        <br />
+        FROM Employees
+        <br />
+        GROUP BY department;
+      </p>
+      <p class="comment">
+        You can use COUNT() with GROUP BY to count occurrences per category.
+        NULL values are treated as a separate group.
+      </p>
+
+      <p class="code">
+        SELECT COUNT(*)
+        <br />
+        FROM Employees
+        <br />
+        WHERE department = 'IT';
+      </p>
+      <p class="comment">
+        You can filter data before counting.
+        This counts only employees in the IT department.
+      </p>
+
+      <p class="code">
+        SELECT department, COUNT(*) AS employee_count
+        <br />
+        FROM Employees
+        <br />
+        GROUP BY department
+        <br />
+        HAVING COUNT(*) > 1;
+      </p>
+      <p class="comment">
+        If you need to filter after grouping, use HAVING.
+        This only shows departments with more than one employee.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">SUM()</h2>
+
+      <p class="code">
+        SELECT SUM(column_name)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This adds up all numeric values in the specified column.
+        NULL values are ignored in the summation.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer;
+      </p>
+      <p class="comment">
+        You can use SUM() with GROUP BY to calculate totals per category.
+      </p>
+
+      <p class="code">
+        SELECT SUM(amount)
+        <br />
+        FROM Sales WHERE customer = 'Alice';
+      </p>
+      <p class="comment">
+        You can filter the rows before calculating the sum.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING SUM(amount) > 100;
+      </p>
+      <p class="comment">
+        If you want to filter groups after aggregation, use HAVING.
+      </p>
+
+      <p class="code">
+        SELECT SUM(DISTINCT amount)
+        <br />
+        FROM Sales;
+      </p>
+      <p class="comment">
+        If you want to sum only unique values, use DISTINCT.
+        This adds only unique values in the amount column.
+      </p>
+
+      <p class="code">
+        SELECT SUM(COALESCE(amount, 0))
+        <br />
+        FROM Sales;
+      </p>
+      <p class="comment">
+        This treats NULL as 0 instead of ignoring it.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">AVG()</h2>
+
+      <p class="code">
+        SELECT AVG(column_name)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This returns the average value of the column.
+        NULL values are ignored in the calculation.
+      </p>
+
+      <p class="code">
+        SELECT customer, AVG(amount) AS avg_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer;
+      </p>
+      <p class="comment">
+        You can use AVG() with GROUP BY to calculate averages per category.
+        In this example each customer's average spending is calculated. If a customer has only NULL values, the result remains NULL.
+      </p>
+
+      <p class="code">
+        SELECT AVG(amount)
+        <br />
+        FROM Sales
+        <br />
+        WHERE customer = 'Alice';
+      </p>
+      <p class="comment">
+        You can filter rows before calculating the average.
+      </p>
+
+      <p class="code">
+        SELECT customer, AVG(amount) AS avg_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING AVG(amount) > 100;
+      </p>
+      <p class="comment">
+        If you want to filter groups after aggregation, use HAVING.
+        In this example only customers who spent more than 100 on average are included.
+      </p>
+
+      <p class="code">
+        SELECT AVG(DISTINCT amount)
+        <br />
+        FROM Sales;
+      </p>
+      <p class="comment">
+        If you want to average only unique values, use DISTINCT.
+        This calculates the average of unique values in the amount column.
+      </p>
+
+      <p class="code">
+        SELECT AVG(COALESCE(amount, 0))
+        <br />
+        FROM Sales;
+      </p>
+      <p class="comment">
+        This treats NULL as 0 instead of ignoring it.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">MIN()</h2>
+
+      <p class="code">
+        SELECT MIN(column_name)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This returns the smallest value in the specified column.
+        NULL values are ignored.
+      </p>
+
+      <p class="code">
+        SELECT category, MIN(price) AS cheapest_item
+        <br />
+        FROM Products
+        <br />
+        GROUP BY category;
+      </p>
+      <p class="comment">
+        You can use MIN() with GROUP BY to find the smallest value per category.
+        This finds the cheapest product in each category.
+      </p>
+
+      <p class="code">
+        SELECT MIN(price)
+        <br />
+        FROM Products
+        <br />
+        WHERE category = 'Electronics';
+      </p>
+      <p class="comment">
+        You can filter rows before calculating the minimum.
+        This finds the cheapest Electronics product.
+      </p>
+
+      <p class="code">
+        SELECT category, MIN(price) AS cheapest_item
+        <br />
+        FROM Products
+        <br />
+        GROUP BY category
+        <br />
+        HAVING MIN(price) > 500;
+      </p>
+      <p class="comment">
+        If you want to filter groups after aggregation, use HAVING.
+        This only includes categories where the cheapest item is above $500.
+      </p>
+
+      <p class="code">
+        SELECT MIN(order_date) AS first_order
+        <br />
+        FROM Orders;
+      </p>
+      <p class="comment">
+        The MIN() function also works with dates to find the earliest date.
+        This finds the earliest order date in the table.
+      </p>
+
+      <p class="code">
+        SELECT MIN(COALESCE(price, 0))
+        <br />
+        FROM Products;
+      </p>
+      <p class="comment">
+        This treats NULL as 0 instead of ignoring it.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">MAX()</h2>
+
+      <p class="code">
+        SELECT MAX(column_name)
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        This returns the largest value in the specified column.
+        NULL values are ignored.
+      </p>
+
+      <p class="code">
+        SELECT category, MAX(price) AS most_expensive
+        <br />
+        FROM Products
+        <br />
+        GROUP BY category;
+      </p>
+      <p class="comment">
+        You can use MAX() with GROUP BY to find the highest value per category.
+        This finds the most expensive product in each category.
+      </p>
+
+      <p class="code">
+        SELECT MAX(price)
+        <br />
+        FROM Products
+        <br />
+        WHERE category = 'Electronics';
+      </p>
+      <p class="comment">
+        You can filter rows before calculating the maximum.
+        This finds the most expensive Electronics product.
+      </p>
+
+      <p class="code">
+        SELECT category, MAX(price) AS most_expensive
+        <br />
+        FROM Products
+        <br />
+        GROUP BY category
+        <br />
+        HAVING MAX(price) > 800;
+      </p>
+      <p class="comment">
+        If you want to filter groups after aggregation, use HAVING.
+        This only includes categories where the most expensive item is above $800.
+      </p>
+
+      <p class="code">
+        SELECT MAX(order_date) AS latest_order
+        <br />
+        FROM Orders;
+      </p>
+      <p class="comment">
+        The MAX() function also works with dates to find the latest date.
+        This finds the latest order date in the table.
+      </p>
+
+      <p class="code">
+        SELECT MAX(COALESCE(price, 0))
+        <br />
+        FROM Products;
+      </p>
+      <p class="comment">
+        This treats NULL as 0 instead of ignoring it.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">GROUP BY</h2>
+
+      <p class="comment">
+        The GROUP BY clause is used to group rows that have the same values in specified columns into summary rows.
+        It is commonly used with aggregate functions (SUM(), COUNT(), AVG(), MIN(), MAX()) to perform calculations for each group.
+      </p>
+
+      <p class="code">
+        SELECT column_name, AGGREGATE_FUNCTION(column_name)
+        <br />
+        FROM table_name
+        <br />
+        GROUP BY column_name;
+      </p>
+      <p class="comment">
+        The GROUP BY clause follows the WHERE clause and comes before the ORDER BY clause.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer;
+      </p>
+      <p class="comment">
+        Using GROUP BY to find total sales per customer.
+
+      </p>
+
+      <p class="code">
+        SELECT customer, category, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer, category;
+      </p>
+      <p class="comment">
+        You can group by multiple columns.
+        The result is grouped by customer and category.
+      </p>
+
+      <p class="code">
+        SELECT customer, COUNT(order_id) AS total_orders
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer;
+      </p>
+      <p class="comment">
+        If you want to count the number of orders per customer.
+        COUNT(order_id) counts how many orders each customer made.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING SUM(amount) > 250;
+      </p>
+      <p class="comment">
+        The HAVING clause is used to filter groups after aggregation.
+        Only customers who spent more than 250 are included.
+        WHERE cannot be used with aggregate functions, so we use HAVING.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        ORDER BY total_spent DESC;
+      </p>
+      <p class="comment">
+        This groups by customer and sorts results in descending order of total spent.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">HAVING</h2>
+
+      <p class="comment">
+        The HAVING clause is used to filter grouped records after applying aggregate functions like SUM(), COUNT(), AVG(), MIN(), or MAX().
+        Unlike WHERE, which filters individual rows before aggregation, HAVING filters after aggregation.
+      </p>
+
+      <p class="code">
+        SELECT column_name, AGGREGATE_FUNCTION(column_name)
+        <br />
+        FROM table_name
+        <br />
+        GROUP BY column_name
+        <br />
+        HAVING condition;
+      </p>
+      <p class="comment">
+        HAVING is always used with GROUP BY.
+        You cannot use HAVING without an aggregate function.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING SUM(amount) > 200;
+      </p>
+      <p class="comment">
+        This example we search for customers who spent more than $200.
+      </p>
+
+      <p class="code">
+        -- Using WHERE (filters before grouping)
+        <br />
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        WHERE amount > 100
+        <br />
+        GROUP BY customer;
+        <br />
+        -- This filters out rows where amount <= 100 before grouping
+        <br />
+        <br />
+        -- Using HAVING (filters after aggregation)
+        <br />
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING SUM(amount) > 200;
+        <br />
+        -- This calculates total sales first, then filters customers with total sales > 200.
+      </p>
+
+      <p class="code">
+        SELECT category, SUM(amount) AS total_sales
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY category
+        <br />
+        HAVING SUM(amount) > 100 AND COUNT(order_id) > 1;
+      </p>
+      <p class="comment">
+        You can use multiple conditions with HAVING using AND/OR.
+        In this example only categories where total sales > 100 AND at least 2 orders exist are included.
+      </p>
+
+      <p class="code">
+        SELECT customer, SUM(amount) AS total_spent
+        <br />
+        FROM Sales
+        <br />
+        GROUP BY customer
+        <br />
+        HAVING SUM(amount) > 100
+        <br />
+        ORDER BY total_spent DESC;
+      </p>
+      <p class="comment">
+        You can combine HAVING with ORDER BY to sort the filtered results.
+        This filters customers who spent more than 100 and sorts them in descending order.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">COALESCE</h2>
+
+      <p class="comment">
+        The COALESCE() function returns the first non-null value from a list of expressions.
+        It is commonly used to handle NULL values by providing a default value when NULL is encountered.
+      </p>
+
+      <p class="code">
+        SELECT COALESCE(expression1, expression2, ..., default_value);
+      </p>
+      <p class="comment">
+        In this exampple we check each value from left to right and return the first non-null value.
+        If all values are NULL, it returns the default_value.
+      </p>
+
+      <p class="code">
+        SELECT name, COALESCE(phone, 'No Phone Available') AS contact_info
+        <br />
+        FROM Customers;
+      </p>
+      <p class="comment">
+        In this example we replace NULL with 'No Phone Available.
+      </p>
+
+      <p class="code">
+        SELECT COALESCE(NULL, NULL, 'First Non-Null', 'Second Non-Null') AS result;
+      </p>
+      <p class="comment">
+        You can use multiple values in COALESCE().
+        SQL checks values from left to right and returns the first non-null value.
+      </p>
+
+      <p class="code">
+        SELECT name, amount, COALESCE(amount, 0) * 1.1 AS updated_amount
+        <br />
+        FROM Payments;
+      </p>
+      <p class="comment">
+        If a column has NULL values, mathematical operations may fail.
+        COALESCE() helps by providing a default numeric value.
+        This replaces NULL in amount with 0 before performing multiplication.
+      </p>
+
+      <p class="code">
+        SELECT department, COALESCE(SUM(salary), 0) AS total_salary
+        <br />
+        FROM Employees
+        <br />
+        GROUP BY department;
+      </p>
+      <p class="comment">
+        When using aggregate functions, NULL values may cause issues.
+        COALESCE() ensures default values.
+        In this example if a department has no employees, SUM(salary) would be NULL, but COALESCE makes it 0.
+      </p>
+
+      <p class="code">
+        -- Returns 'Hello'
+        <br />
+        SELECT COALESCE(NULL, NULL, 'Hello', 'World');
+        <br />
+        <br />
+        -- Returns 'Fallback'
+        <br />
+        SELECT IFNULL(NULL, 'Fallback');
+      </p>
+      <p class="comment">
+        Difference between COALESCE() and IFNULL().
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Subqueries and nested queries</h2>
+
+      <p class="comment">
+        Subqueries, also known as nested queries, are queries inside another query, enclosed in parentheses () and used within SELECT, FROM, or WHERE clauses.. They are useful when you need to fetch data that depends on the results of another query.
+        <br />
+        <br />
+        Types of Subqueries:
+        <ul>
+          <li>Single-row subquery - Returns one value.</li>
+          <li>Multi-row subquery - Returns multiple values.</li>
+          <li>Correlated subquery - Depends on the outer query and runs once for each row in the outer query.</li>
+          <li>Nested subquery - A subquery inside another subquery.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        SELECT employee_name, salary,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;(SELECT MAX(salary) FROM Employees) AS highest_salary
+        &nbsp;&nbsp;<br />
+        FROM Employees;
+      </p>
+      <p class="comment">
+        This example returns the highest salary in the company.
+      </p>
+
+      <p class="code">
+        SELECT employee_name, salary
+        <br />
+        FROM Employees
+        <br />
+        WHERE salary > (SELECT AVG(salary) FROM Employees);
+      </p>
+      <p class="comment">
+        This example finds employees earning above the company's average salary.
+      </p>
+
+      <p class="code">
+        SELECT *
+        <br />
+        FROM (SELECT employee_name, salary FROM Employees WHERE salary > 50000) AS HighEarners;
+      </p>
+      <p class="comment">
+        This example creates a temporary table to store employees with salaries above $50,000.
+      </p>
+
+      <p class="code">
+        SELECT employee_name, department_id, salary
+        <br />
+        FROM Employees e1
+        <br />
+        WHERE salary = (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT MAX(salary) 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FROM Employees e2 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE e1.department_id = e2.department_id
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        A correlated subquery executes once per row of the outer query.
+        This example finds employees with the highest salary in their department.
+        The subquery runs for each row in the outer query.
+        It finds the maximum salary within the same department.
+      </p>
+
+      <p class="code">
+        SELECT employee_name, salary, department_id
+        <br />
+        FROM Employees 
+        <br />
+        WHERE salary = (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT MIN(salary) 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FROM Employees 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE department_id = (
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;SELECT department_id 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;FROM Employees 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;GROUP BY department_id 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ORDER BY AVG(salary) DESC 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;LIMIT 1
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        This nested subquery finds the employee with the lowest salary in the department with the highest average salary.
+        The innermost query finds the department with the highest average salary.
+        The middle query finds the lowest salary in that department.
+        The outer query selects the employee with that salary.
+      </p>
+
+      <p class="comment">
+        Advantages of subqueries:
+        <ul>
+          <li>Improves readability by breaking down complex queries.</li>
+          <li>Reduces joins when filtering data.</li>
+          <li>Can be used in SELECT, FROM, and WHERE clauses.</li>
+        </ul>
+
+        Use JOINS instead of subqueries when possible because:
+        <ul>
+          <li>Joins are faster in many cases.</li>
+          <li>Subqueries can be inefficient, especially correlated subqueries.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Indexes</h2>
+
+      <p class="comment">
+        An index in SQL is a database object that speeds up query performance by allowing faster lookups of rows. It works like an index in a book helping you find information quickly without scanning every page.
+        Instead of scanning every row in a table (full table scan), the database uses the index to locate data faster.
+      </p>
+
+      <p class="code">
+        CREATE TABLE Employees (
+          <br />
+          employee_id INT PRIMARY KEY,  -- This automatically creates an index
+          <br />
+          name VARCHAR(100),
+          <br />
+          salary DECIMAL(10,2)
+          <br />
+        );
+      </p>
+      <p class="comment">
+        A primary index created automatically when a PRIMARY KEY is defined and ensures uniqueness and fast lookups for primary key searches.
+      </p>
+
+      <p class="code">
+        CREATE UNIQUE INDEX idx_employee_email
+        <br />
+        ON Employees(email);
+      </p>
+      <p class="comment">
+        A unique index ensures all values in the indexed column are unique.
+        It's useful for columns like email, username, or phone number.
+      </p>
+
+      <p class="code">
+        CREATE INDEX idx_employee_name_salary
+        <br />
+        ON Employees(name, salary);
+        <br />
+        <br />
+        -- Efficient for queries like:
+        <br />
+        SELECT * FROM Employees WHERE name = 'Alice' AND salary > 50000;
+      </p>
+
+      <p class="comment">
+        A composite index indexes two or more columns together.
+        It improves performance when filtering by both columns.
+      </p>
+
+      <p class="code">
+        CREATE FULLTEXT INDEX idx_article_content
+        <br />
+        ON Articles(content);
+      </p>
+      <p class="comment">
+        A full-text index is used for fast searching in large text fields like articles, blogs, descriptions.
+        It works best for search queries (LIKE '%keyword%' is slow).
+      </p>
+
+      <p class="code">
+        CREATE CLUSTERED INDEX idx_employee_salary
+        <br />
+        ON Employees(salary);
+      </p>
+      <p class="comment">
+        A clustered index rearranges physical data order.
+        Each table can have only ONE clustered index.
+        It stores rows in physical order based on the indexed column.
+        By default, PRIMARY KEY is a clustered index.
+      </p>
+
+      <p class="code">
+        CREATE NONCLUSTERED INDEX idx_employee_name
+        <br />
+        ON Employees(name);
+        <br />
+        <br />
+        -- Efficient for queries like:
+        <br />
+        SELECT * FROM Employees WHERE name = 'Alice';
+      </p>
+      <p class="comment">
+        A non-clustered index points to data instead of rearranging it.
+        It's faster than clustered indexes when searching specific values.
+        It stores a separate index structure that points to actual table rows.
+      </p>
+
+      <p class="code">
+        -- MySQL:
+        <br />
+        SHOW INDEX
+        <br />
+        FROM Employees;
+        <br />
+        <br />
+        -- In PostgreSQL:
+        <br />
+        SELECT *
+        <br />
+        FROM pg_indexes
+        <br />
+        WHERE tablename = 'employees';
+      </p>
+      <p class="comment">
+        Viewing existing indexes.
+      </p>
+
+      <p class="code">
+        -- In PostgreSQL:
+        <br />
+        DROP INDEX idx_employee_name;
+        <br />
+        <br />
+        -- In MySQL:
+        <br />
+        ALTER TABLE Employees
+        <br />
+        DROP INDEX idx_employee_name;
+      </p>
+      <p class="comment">
+        Removing an index.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Stored procedures and functions</h2>
+
+      <p class="comment">
+        Stored procedures and functions are reusable blocks of SQL code that help automate and optimize database operations.
+        They reduce redundancy, improve performance, and enhance security by minimizing direct access to tables.
+
+        <ul>
+          <li>Reusable - Write once, execute multiple times.</li>
+          <li>Can accept parameters - Dynamic operations.</li>
+          <li>Can execute multiple SQL statements - SELECT, INSERT, UPDATE, DELETE.</li>
+          <li>Faster execution - Precompiled and optimized.</li>
+          <li>Enhances security - Restricts direct table access.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        -- Creating a stored procedure:
+        <br />
+        DELIMITER $$  -- Used in MySQL to change the delimiter
+        <br />
+        CREATE PROCEDURE GetEmployeeDetails(IN emp_id INT)
+        <br />
+        BEGIN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT * FROM Employees WHERE employee_id = emp_id;
+        &nbsp;&nbsp;<br />
+        END $$
+        <br />
+        DELIMITER ;  -- Reset delimiter
+        <br />
+        <br />
+        -- Executing the stored procedure:
+        <br />
+        CALL GetEmployeeDetails(101);
+      </p>
+      <p class="comment">
+        In this example we create and then call a procedure to get employee details.
+      </p>
+
+      <p class="code">
+        -- Creating a stored procedure:
+        <br />
+        DELIMITER $$  
+        <br />
+        CREATE PROCEDURE IncreaseSalary(IN emp_id INT, IN increment DECIMAL(10,2))
+        <br />
+        BEGIN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;UPDATE Employees 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SET salary = salary + increment 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE employee_id = emp_id;
+        &nbsp;&nbsp;<br />
+        END $$
+        <br />
+        DELIMITER ;
+        <br />
+        <br />
+        -- Executing the stored procedure:
+        <br />
+        CALL IncreaseSalary(101, 5000);
+      </p>
+      <p class="comment">
+        In this example we create and call a stored procedure with multiple statements that increases salary based on employee ID.
+      </p>
+
+      <p class="comment">
+        A function in SQL is similar to a stored procedure, but it must return a value and can be used inside SELECT statements.
+
+        <ul>
+          <li>Must return a single value.</li>
+          <li>Cannot modify data (no INSERT, UPDATE, DELETE).</li>
+          <li>Can be used in SELECT statements.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        -- Creating a function:
+        <br />
+        DELIMITER $$  
+        <br />
+        CREATE FUNCTION GetEmployeeSalary(emp_id INT) RETURNS DECIMAL(10,2)
+        <br />
+        DETERMINISTIC  
+        <br />
+        BEGIN  
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;DECLARE salary DECIMAL(10,2);
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT salary INTO salary FROM Employees WHERE employee_id = emp_id;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;RETURN salary;
+        &nbsp;&nbsp;<br />
+        END $$
+        <br />
+        DELIMITER ;
+        <br />
+        <br />
+        -- Using the function in a query:
+        <br />
+        SELECT GetEmployeeSalary(101) AS EmployeeSalary;
+      </p>
+      <p class="comment">
+        In this example we create a function to get employee salary.
+      </p>
+
+      <p class="code">
+        -- Dropping a stored procedure
+        <br />
+        DROP PROCEDURE IF EXISTS GetEmployeeDetails;
+        <br />
+        <br />
+        -- Dropping a function
+        <br />
+        DROP FUNCTION IF EXISTS GetEmployeeSalary;
+      </p>
+      <p class="comment">
+        This is how you can drop a stored procedure or function.
+      </p>
+
+      <p class="comment">
+        Use a stored procedure when you need to:
+        <ul>
+          <li>Perform multiple operations (e.g., Insert + Update).</li>
+          <li>Execute a task that doesn't return a value.</li>
+          <li>Improve security by restricting direct table access.</li>
+        </ul>
+
+        Use a function when you need to:
+        <ul>
+          <li>Compute and return a single value.</li>
+          <li>Use it inside a SELECT statement.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Views</h2>
+
+      <p class="comment">
+        A view is a virtual table that stores a saved SQL query.
+        It does not store actual data but provides a way to simplify complex queries and secure data access by restricting direct table access.
+
+        Advantages:
+        <ul>
+          <li>Simplifies Complex Queries - Save frequently used queries as a view.</li>
+          <li>Enhances Security - Restrict access to specific columns/rows.</li>
+          <li>Provides Abstraction - Users see a virtual table without accessing raw data.</li>
+          <li>Improves Maintainability - Change the view definition instead of rewriting queries.</li>
+        </ul>
+
+        Disadvantages:
+        <ul>
+          <li>Performance Overhead - Each time a view is accessed, the query runs.</li>
+          <li>Cannot Modify Some Views - Views with multiple tables or aggregations cannot be updated.</li>
+          <li>Storage Usage (Materialized Views) - Some databases store physical copies (not standard views).</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        -- Creating a view:
+        <br />
+        CREATE VIEW EmployeeView AS 
+        <br />
+        SELECT employee_id, name, department, salary 
+        <br />
+        FROM Employees 
+        <br />
+        WHERE salary > 50000;
+        <br />
+        <br />
+        -- Retrieveing data:
+        <br />
+        SELECT * FROM EmployeeView;
+      </p>
+      <p class="comment">
+        Creating and calling a view for employee details.
+        In this example the database executes the query whenever you access EmployeeView.
+        You don't need to rewrite the SELECT statement every time.
+      </p>
+
+      <p class="code">
+        CREATE OR REPLACE VIEW EmployeeView AS
+        <br />
+        SELECT employee_id, name, department, salary
+        <br />
+        FROM Employees
+        <br />
+        WHERE department = 'IT';
+      </p>
+      <p class="comment">
+        Use CREATE OR REPLACE to modify a view.
+        In this example we update a view to show only the IT department.
+      </p>
+
+      <p class="code">
+        DROP VIEW EmployeeView;
+      </p>
+      <p class="comment">
+        This is how you can delete a view.
+      </p>
+
+      <p class="code">
+        CREATE VIEW EmployeeDepartmentView AS
+        <br />
+        SELECT e.employee_id, e.name, d.department_name, e.salary
+        <br />
+        FROM Employees e
+        <br />
+        JOIN Departments d ON e.department_id = d.department_id;
+      </p>
+      <p class="comment">
+        In this example we create a complex view with a join.
+      </p>
+
+      <p class="code">
+        UPDATE EmployeeView
+        <br />
+        SET salary = 60000
+        <br />
+        WHERE employee_id = 101;
+      </p>
+      <p class="comment">
+        You CAN update data through a view if:
+        <ul>
+          <li>The view is based on a single table.</li>
+          <li>The view does not use aggregations (SUM, COUNT, AVG, etc.).</li>
+          <li>The view does not use DISTINCT, GROUP BY, or JOINs.</li>
+        </ul>
+
+        You CANNOT update a view if:
+        <ul>
+          <li>It contains JOINS, GROUP BY, or aggregate functions.</li>
+          <li>It has DISTINCT, UNION, or calculated columns.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Transactions and concurrency control</h2>
+
+      <p class="comment">
+        A transaction is a sequence of one or more SQL statements executed as a single unit of work.
+        
+        Transactions ensure data consistency by following the ACID properties:
+        <ul>
+          <li>Atomicity - All or nothing; either the transaction is fully completed, or none of it happens.</li>
+          <li>Consistency - The database remains in a valid state before and after the transaction.</li>
+          <li>Isolation - Multiple transactions can run at the same time without interfering with each other.</li>
+          <li>Durability - Once a transaction is committed, the changes are permanent even if the system crashes.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        START TRANSACTION;
+      </p>
+      <p class="comment">
+        Beginning a transaction.
+      </p>
+      
+      <p class="code">
+        COMMIT;
+      </p>
+      <p class="comment">
+        Saving all changes made in the transaction.
+      </p>
+
+      <p class="code">
+        ROLLBACK;
+      </p>
+      <p class="comment">
+        Reverting all changes if something goes wrong
+      </p>
+
+      <p class="code">
+        SAVEPOINT save1;
+      </p>
+      <p class="comment">
+        Creating a savepoint.
+      </p>
+
+      <p class="code">
+        ROLLBACK TO save1;
+      </p>
+      <p class="comment">
+        Rolling back only to the savepoint.
+      </p>
+
+      <p class="code">
+        -- Without a transaction (risky):
+        UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
+        UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
+
+        -- Using a transaction (safe):
+        START TRANSACTION;
+
+        UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
+        UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
+
+        COMMIT;  -- Ensures both updates are saved together
+      </p>
+      <p class="comment">
+        In this example we transfer $500 from Alice to Bob.
+        Without a transaction if the system crashes between the two updates, money might be deducted from Alice but not added to Bob.
+        But using a transaction the two querries are done together.
+      </p>
+
+      <p class="comment">
+        Concurrency control ensures that multiple transactions execute correctly when they happen simultaneously (e.g., multiple users making bank transfers).
+
+        Problems in concurrency control:
+        <ul>
+          <li>Dirty Read - One transaction reads uncommitted changes from another.</li>
+          <li>Lost Update - Two transactions update the same data, causing one change to be lost.</li>
+          <li>Non-Repeatable Read - A value changes between two reads in the same transaction.</li>
+          <li>Phantom Read - A new row appears/disappears when a transaction is re-run.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+      </p>
+      <p class="comment">
+        Setting an isolation level.
+      </p>
+
+      <p>
+        Isolation levels prevent concurrency issues by controlling how transactions interact.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Isolation level</th>
+            <th>Prevents dirty reads?</th>
+            <th>Prevents non-repeatable reads?</th>
+            <th>Prevents phantom reads?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Read uncommitted</strong>
+            </td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Read committed</strong></td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Repeatable read</strong>
+            </td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Serializable</strong></td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p class="code">
+        LOCK TABLE Accounts IN EXCLUSIVE MODE;
+      </p>
+      <p class="comment">
+        Databases use locks to prevent concurrent issues:
+
+        <ul>
+          <li>Shared lock (read lock) - Allows multiple reads, but prevents writes.</li>
+          <li>Exclusive lock (write lock) - Prevents other transactions from reading or writing.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Normalization and database design</h2>
+      
+      <p class="comment">
+        Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity.
+        It ensures that data is stored efficiently while maintaining consistency.
+        The goal of normalization is to eliminate data duplication and ensure logical data dependencies.
+      </p>
+
+      <p class="comment">
+        Normalization is important because it:
+        <ul>
+          <li>Eliminates data redundancy - Saves storage space.</li>
+          <li>Ensures data consistency - Avoids data anomalies.</li>
+          <li>Improves data integrity - Enforces relationships properly.</li>
+          <li>Easier to maintain and update - Fewer errors in the database.</li>
+        </ul>
+      </p>
+
+      <p class="comment">
+        Normalization is done through a series of stages called normal forms (NF).
+        Each higher normal form builds on the previous one, adding more refinement.
+      </p>
+
+      <p class="comment">
+        Best Practices for database design:
+        <ul>
+          <li>Use Primary & Foreign Keys - Maintain relationships properly.</li>
+          <li>Normalize to at least 3NF - Avoid redundancy & anomalies.</li>
+          <li>Use Indexing - Speed up query performance.</li>
+          <li>Plan for Scalability - Design for future data growth.</li>
+          <li>Consider Denormalization for Performance - Only when needed.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">First Normal Form (1NF)</h2>
+
+      <p class="comment">
+        First Normal Form (1NF) is the foundation of database normalization. It ensures that a table is structured properly by eliminating duplicate and multi-valued attributes.
+        <br />
+        <br />
+        A table is in 1NF if it follows these rules:
+        <ul>
+          <li><strong>Each column contains only single, indivisible values (no lists or arrays).</strong></li>
+          <li><strong>Each column should have a unique identifier (Primary Key).</strong></li>
+          <li><strong>No multiple values in a single column.</strong></li>
+          <li><strong>Row order is not used to convey information.</strong></li>
+        </ul>
+      </p>
+
+      <span>Example, Unnormalized Table (UNF - UnNormalized Form):</span>
+      <table>
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>StudentName</th>
+            <th>Courses</th>
+            <th>Instructor</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>Alice</td>
+            <td>Math, English</td>
+            <td>Smith, Johnson</td>
+            <td>100, 80</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Bob</td>
+            <td>Math</td>
+            <td>Smith</td>
+            <td>100</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        This table has repeating groups in the Courses, Instructor, and Fee columns.
+      </p>
+
+      <span>
+        Table in 1NF:
+      </span>
+      <table>
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>StudentName</th>
+            <th>Course</th>
+            <th>Instructor</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>Alice</td>
+            <td>Math</td>
+            <td>Smith</td>
+            <td>100</td>
+          </tr>
+          <tr>
+            <td>101</td>
+            <td>Alice</td>
+            <td>English</td>
+            <td>Johnson</td>
+            <td>80</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Bob</td>
+            <td>Math</td>
+            <td>Smith</td>
+            <td>100</td>
+          </tr>
+        </tbody>
+      </table>      
+      <p class="comment">
+        We eliminated repeating groups, now each field contains only a single value (atomic values).
+        Also we have a unique key to indentify rows as StudentID and Course columns are set as a composite key.
+        <br />
+        <br />
+        But we still have redundancy (e.g., Alice's name is repeated), and the Fee depends on Course, not Student-Course combo.
+      </p>
+      
+    </div>
+
+    <div class="block">
+      <h2 class="title">Second Normal Form (2NF)</h2>
+
+      <p class="comment">
+        Second Normal Form (2NF) is a step further in database normalization that ensures no partial dependencies exist in a table.
+        (A partial dependency is when a column depends on only a part of a composite primary key instead of the whole key.)
+        It eliminates redundant data by splitting tables and establishing relationships.
+        <br />
+        <br />
+        A table is in 2NF if:
+        <ul>
+          <li>It is already in 1NF.</li>
+          <li><strong>All non-key columns depend on the entire primary key (not just part of it).</strong></li>
+        </ul>
+      </p>
+
+      <p class="comment">
+        In our previous 1NF example:
+        <ul>
+          <li>StudentName depends only on StudentID</li>
+          <li>Fee and Instructor depend only on Course</li>
+        </ul>
+        So to make it 2NF we split it into 3 tables:
+      </p>
+
+      <span>Students table:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>StudentName</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>Alice</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Bob</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br />
+
+      <span>Courses table:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Instructor</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Math</td>
+            <td>Smith</td>
+            <td>100</td>
+          </tr>
+          <tr>
+            <td>English</td>
+            <td>Johnson</td>
+            <td>80</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <br />
+      
+      <span>Enrollment table:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>Course</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>Math</td>
+          </tr>
+          <tr>
+            <td>101</td>
+            <td>English</td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Math</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Now all non-key attributes depend on the whole key, and redundancy is reduced.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Third Normal Form (3NF)</h2>
+
+      <p class="comment">
+        Third Normal Form (3NF) is the next level of database normalization that ensures no transitive dependencies exist in a table.
+        (A transitive dependency is if column A depends on column B, and column B depends on column C, then A depends transitively on C.)
+        It helps to further reduce redundancy and improve data integrity.
+        <br />
+        <br />
+        A table is in 3NF if:
+        <ul>
+          <li>It is already in 2NF.</li>
+          <li><strong>A non-key column should not depend on another non-key column.</strong></li>
+        </ul>
+      </p>
+
+      <p class="comment">
+        Look closely at the Courses table in the 2NF example.
+        <br />
+        Now ask yourself:
+        <br />
+        Is everything in this table only dependent on the primary key Course?
+        <br />
+        <br />
+        If yes, then our design is in 3NF.
+        <br />
+        <br />
+        But let's say you learn something new:
+        <br />
+        "Each instructor is assigned a standard fee rate so the course's fee should be based on the instructor."
+        <br />
+        <br />
+        This introduces a transitive dependency:
+        Course ➝ Instructor ➝ Fee
+        <br />
+        <br />
+        This violates 3NF as a non-key column (Fee) depends on another non-key column (Instructor), so we fix it by separating the Instructor:
+      </p>
+
+      <span>Courses table:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Instructor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Math</td>
+            <td>Smith</td>
+          </tr>
+          <tr>
+            <td>English</td>
+            <td>Johnson</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <br />
+      
+      <span>Instructors table:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Instructor</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Smith</td>
+            <td>100</td>
+          </tr>
+          <tr>
+            <td>Johnson</td>
+            <td>80</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p>
+        Now:
+        <ul>
+          <li>Course ➝ Instructor</li>
+          <li>Instructor ➝ Fee</li>
+          <li>No transitive dependencies</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Boyce-Codd Normal Form (BCNF)</h2>
+
+      <p class="comment">
+        BCNF is an advanced version of 3NF, ensuring even stricter rules.
+        If there are multiple candidate keys, each must uniquely determine all attributes.
+        Most databases follow 3NF or BCNF to balance efficiency & performance.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Denormalization</h2>
+
+      <p class="comment">
+        While normalization reduces redundancy, it can sometimes slow down queries due to joins.
+
+        <ul>
+          <li>Denormalization is the process of reintroducing redundancy to improve performance.</li>
+          <li>This is useful for read-heavy applications like data warehouses.</li>
+        </ul>
+      </p>
+
+      <p class="comment">
+        When to Use denormalization?
+
+        <ul>
+          <li>Faster query performance (avoiding multiple joins).</li>
+          <li>Reporting & analytics (precomputed summaries).</li>
+          <li>Cache data for quick retrieval.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">SQL performance optimization</h2>
+
+      <p class="comment">
+        Indexes speed up data retrieval by creating a sorted structure for searching. However, they slow down INSERT, UPDATE, and DELETE operations because they need to be updated.
+        <br />
+        <br />
+        How to use indexing effectively?
+        <ul>
+          <li>Use indexes on columns that are frequently searched or filtered (e.g., WHERE, JOIN, ORDER BY).</li>
+          <li>Avoid indexing small tables (full scans are often faster).</li>
+          <li>Use composite indexes for queries filtering multiple columns.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        SELECT id, name FROM Employees;  -- Faster
+        <br />
+        SELECT * FROM Employees; -- Slower
+      </p>
+      <p class="comment">
+        Avoid SELECT * (Fetch only required columns)
+      </p>
+
+      <p class="code">
+        SELECT department, COUNT(*)
+        <br />
+        FROM Employees
+        <br />
+        WHERE department = 'IT'
+        <br />
+        GROUP BY department;
+      </p>
+      <p class="comment">
+        Use WHERE instead of HAVING (when possible).
+        HAVING filters after grouping, making it slower than WHERE.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Orders LIMIT 1000;
+      </p>
+      <p class="comment">
+        Use LIMIT for large datasets.
+        This prevents the query from retrieving unnecessary data.
+      </p>
+
+      <p class="code">
+        CREATE INDEX idx_employee_department_id ON Employees(department_id);
+        <br />
+        CREATE INDEX idx_department_id ON Departments(department_id);
+        <br />
+        <br />
+        SELECT e.name, d.department_name
+        <br />
+        FROM Employees e
+        <br />
+        JOIN Departments d ON e.department_id = d.department_id;
+      </p>
+      <p class="comment">
+        Optimize JOIN operations.
+        In this example if department_id is not indexed, this join will be slow.
+        <br />
+        <br />
+        Choose the Right JOIN Type:
+        <ul>
+          <li>INNER JOIN - Faster than OUTER JOINs (fetches only matching rows).</li>
+          <li>LEFT JOIN - If needed, filter unnecessary NULLs using WHERE column IS NOT NULL.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        -- Bad (using IN with subquery - slower):
+        <br />
+        SELECT * FROM Employees 
+        <br />
+        WHERE department_id IN (SELECT department_id FROM Departments WHERE active = 1);
+        <br />
+        <br />
+        -- Good (using EXISTS - faster):
+        <br />
+        SELECT * FROM Employees e
+        <br />
+        WHERE EXISTS (SELECT 1 FROM Departments d WHERE e.department_id = d.department_id AND d.active = 1);
+      </p>
+      <p class="comment">
+        Use EXISTS instead of IN because EXISTS stops scanning once it finds a match, whereas IN processes the entire subquery.
+      </p>
+
+      <p class="code">
+        -- Example of bad data types:
+        <br />
+        CREATE TABLE Orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id VARCHAR(255), -- Bad, should be INT
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;amount FLOAT -- Bad, should be DECIMAL(10,2)
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        -- Optimized data types:
+        <br />
+        CREATE TABLE Orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT PRIMARY KEY,  -- Faster
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;amount DECIMAL(10,2)  -- Accurate
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Use proper data types.
+        Choosing the right data type helps in reducing storage size and query execution time.
+      </p>
+
+      <p class="code">
+        CREATE TABLE OrderSummary (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;customer_name VARCHAR(100),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;total_price DECIMAL(10,2)  -- Pre-calculated total instead of joining multiple tables
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Use proper normalization & denormalization.
+        In this example instead of doing multiple JOINs for an e-commerce order, we store frequently accessed data in one table.
+      </p>
+
+      <p class="comment">
+        Use query caching to avoid recomputing:
+        <ul>
+          <li>Enable query cache - If the same queries run frequently.</li>
+          <li>Use materialized views - Store results of complex calculations for re-use.</li>
+          <li>Cache results in application layer - Instead of hitting the database every time.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TABLE Orders (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_id INT,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;order_date DATE
+        &nbsp;&nbsp;<br />
+        ) PARTITION BY RANGE (YEAR(order_date)) (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;PARTITION p2019 VALUES LESS THAN (2020),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;PARTITION p2020 VALUES LESS THAN (2021),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;PARTITION p2021 VALUES LESS THAN (2022)
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        Partition large tables for faster queries.
+        If a table grows too large, partitioning helps in improving performance.
+        In this example we are range partitioning our Orders table, which allows queries on 2020 data to skip scanning older partitions.
+      </p>
+
+      <p class="code">
+        -- Bad (nested subquery - slower):
+        <br />
+        SELECT * FROM Employees
+        <br />
+        WHERE department_id = (SELECT department_id FROM Departments WHERE department_name = 'IT');
+        <br />
+        <br />
+        -- Good (using JOIN - faster):
+        <br />
+        SELECT e.* FROM Employees e
+        <br />
+        JOIN Departments d ON e.department_id = d.department_id
+        <br />
+        WHERE d.department_name = 'IT';
+      </p>
+      <p class="comment">
+        Avoid too many subqueries.
+        JOINs are usually optimized better by the SQL engine.
+      </p>
+
+      <p class="code">
+        EXPLAIN ANALYZE
+        <br />
+        SELECT *
+        <br />
+        FROM Employees
+        <br />
+        WHERE name = 'John Doe';
+      </p>
+      <p class="comment">
+        Monitor query performance.
+        Use EXPLAIN (MySQL, PostgreSQL) or EXPLAIN ANALYZE (PostgreSQL) to check how a query is executed and optimized.
+        <br />
+        <br />
+        It shows:
+        <ul>
+          <li>Indexes used or missing</li>
+          <li>Query execution time</li>
+          <li>Full table scans (bad!)</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        INSERT INTO Orders (order_id, amount)
+        <br />
+        VALUES (101, 200), (102, 300), (103, 150);
+      </p>
+      <p class="comment">
+        Use batch inserts instead of single inserts.
+        Single insert queries are slower than batched inserts.
+      </p>
+
+      <p class="code">
+        START TRANSACTION;
+        <br />
+        UPDATE Orders
+        <br />
+        SET amount = amount * 1.1
+        <br />
+        WHERE customer_id = 5;
+        <br />
+        COMMIT;
+      </p>
+      <p class="comment">
+        Use transactions for bulk updates.
+        It reduces disk writes compared to individual updates.
+      </p>
+
+      <p class="code">
+        OPTIMIZE TABLE Employees;
+      </p>
+      <p class="comment">
+        Rebuild indexes periodically, especially for frequently updated tables.
+      </p>
+
+      <p class="code">
+        ANALYZE TABLE Orders;
+      </p>
+      <p class="comment">
+        Use VACUUM (PostgreSQL) or ANALYZE (MySQL) to optimize performance.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Common Table Expressions (CTE) and recursive queries</h2>
+
+      <p class="comment">
+        A Common Table Expression (CTE) is a temporary result set that exists only during the execution of a query.
+        It makes complex queries more readable and helps in recursive queries.
+
+        <ul>
+          <li>Improves Readability - Breaks complex queries into simpler parts.</li>
+          <li>Reusable - You can reference a CTE multiple times in the same query.</li>
+          <li>Better Performance - Helps with optimization by avoiding repeated calculations.</li>
+          <li>Supports Recursion - Essential for hierarchical data (e.g., organizational trees).</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        WITH cte_name AS (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-- CTE Query
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT column1, column2 FROM SomeTable WHERE condition
+        &nbsp;&nbsp;<br />
+        )
+        <br />
+        SELECT * FROM cte_name;
+      </p>
+      <p class="comment">
+        Basic syntax of a CTE.
+      </p>
+
+      <p class="code">
+        -- Without CTE (messy query):
+        <br />
+        SELECT e.name, d.department_name, COUNT(*) AS total_employees
+        <br />
+        FROM Employees e
+        <br />
+        JOIN Departments d ON e.department_id = d.department_id
+        <br />
+        WHERE d.active = 1
+        <br />
+        GROUP BY e.name, d.department_name
+        <br />
+        HAVING COUNT(*) > 5;
+        <br />
+        <br />
+        Using a CTE (better structure):
+        <br />
+        WITH ActiveDepartments AS (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT department_id, department_name FROM Departments WHERE active = 1
+        &nbsp;&nbsp;<br />
+        )
+        <br />
+        SELECT e.name, d.department_name, COUNT(*) AS total_employees
+        <br />
+        FROM Employees e
+        <br />
+        JOIN ActiveDepartments d ON e.department_id = d.department_id
+        <br />
+        GROUP BY e.name, d.department_name
+        <br />
+        HAVING COUNT(*) > 5;
+      </p>
+      <p class="comment">
+        The CTE ActiveDepartments filters active departments first.
+        The main query is cleaner and focuses on employees.
+      </p>
+
+      <p class="code">
+        WITH RecursiveCTE AS (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-- Base Case (Starting Point)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT column1, column2 FROM Table WHERE condition
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;UNION ALL
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-- Recursive Case (Refers to Itself)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT column1, column2 FROM Table
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;JOIN RecursiveCTE ON Table.some_id = RecursiveCTE.some_id
+        &nbsp;&nbsp;<br />
+        )
+        <br />
+        SELECT * FROM RecursiveCTE;
+      </p>
+      <p class="comment">
+        A recursive CTE is used when dealing with hierarchical data, like:
+        <ul>
+          <li>Employee-manager relationships (Org Charts)</li>
+          <li>Category-subcategory structures</li>
+          <li>Family trees</li>
+          <li>Graph traversal</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        WITH RECURSIVE EmployeeHierarchy AS (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT employee_id, name, manager_id, 1 AS level
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FROM Employees
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE employee_id = 1
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;UNION ALL
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT e.employee_id, e.name, e.manager_id, eh.level + 1
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FROM Employees e
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;JOIN EmployeeHierarchy eh ON e.manager_id = eh.employee_id
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE eh.level < 5  -- Stop at 5 levels deep
+        &nbsp;&nbsp;<br />
+        )
+        <br />
+        SELECT * FROM EmployeeHierarchy;
+      </p>
+      <p class="comment">
+        If a table has circular references (e.g., Employee reports to themselves), the recursion may run indefinitely.
+        In this example we prevent this by using a WHERE clause.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Window functions</h2>
+
+      <p class="comment">
+        Window functions perform calculations across a specific subset of rows, called a window (or partition), while still keeping each row in the result set.
+        Unlike GROUP BY, which collapses rows into a single result per group, window functions retain individual rows while applying aggregations, rankings, or running totals.
+      </p>
+
+      <p class="code">
+        FUNCTION() OVER (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-- Divides the dataset into groups (optional):
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;PARTITION BY column_name
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;-- Defines the order for calculations (optional):
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ORDER BY column_name
+        &nbsp;&nbsp;<br />
+        )
+      </p>
+      <p class="comment">
+        Basic syntax of a window function.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Function</th>
+            <th>Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ranking</strong></td>
+            <td><code>ROW_NUMBER()</code></td>
+            <td>Assigns unique row numbers</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>RANK()</code></td>
+            <td>Ranks with gaps for ties</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>DENSE_RANK()</code></td>
+            <td>Ranks without gaps</td>
+          </tr>
+          <tr>
+            <td><strong>Aggregation</strong></td>
+            <td><code>SUM()</code></td>
+            <td>Running totals</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>AVG()</code></td>
+            <td>Moving averages</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>COUNT()</code></td>
+            <td>Counts rows per partition</td>
+          </tr>
+          <tr>
+            <td><strong>Offset</strong></td>
+            <td><code>LAG()</code></td>
+            <td>Previous row's value</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>LEAD()</code></td>
+            <td>Next row's value</td>
+          </tr>
+          <tr>
+            <td><strong>Cumulative</strong></td>
+            <td><code>FIRST_VALUE()</code></td>
+            <td>First row's value in partition</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>LAST_VALUE()</code></td>
+            <td>Last row's value in partition</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><code>NTILE(n)</code></td>
+            <td>
+              Divides data into
+              <code>n</code> buckets
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Types of window functions.
+      </p>
+
+      <p class="code">
+        SELECT name, department, salary,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS row_num
+        &nbsp;&nbsp;<br />
+        FROM Employees;
+      </p>
+      <p class="comment">
+        In this example each row gets a unique number, regardless of ties:
+      </p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>department</th>
+            <th>salary</th>
+            <th>row_num</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alice</td>
+            <td>IT</td>
+            <td>7000</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Bob</td>
+            <td>IT</td>
+            <td>6000</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Carol</td>
+            <td>IT</td>
+            <td>6000</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Dave</td>
+            <td>HR</td>
+            <td>5000</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Eve</td>
+            <td>HR</td>
+            <td>4000</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p class="code">
+        SELECT name, department, salary,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank_num
+        &nbsp;&nbsp;<br />
+        FROM Employees;
+      </p>
+      <p class="comment">
+        Ranks with gaps when values tie:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>department</th>
+            <th>salary</th>
+            <th>rank_num</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alice</td>
+            <td>IT</td>
+            <td>7000</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Bob</td>
+            <td>IT</td>
+            <td>6000</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Carol</td>
+            <td>IT</td>
+            <td>6000</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Dave</td>
+            <td>HR</td>
+            <td>5000</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Eve</td>
+            <td>HR</td>
+            <td>4000</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        SELECT
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Region,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;Salesperson,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SaleAmount,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SUM(SaleAmount) OVER (
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;PARTITION BY Region
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;) AS TotalPerRegion
+        &nbsp;&nbsp;<br />
+        FROM Sales;
+      </p>
+      <p class="comment">
+        This example sums all rows within each partition (region) and repeats the total, returns:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Salesperson</th>
+            <th>SaleAmount</th>
+            <th>TotalPerRegion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>East</td>
+            <td>Alice</td>
+            <td>100</td>
+            <td>450</td>
+          </tr>
+          <tr>
+            <td>East</td>
+            <td>Bob</td>
+            <td>150</td>
+            <td>450</td>
+          </tr>
+          <tr>
+            <td>East</td>
+            <td>Carol</td>
+            <td>200</td>
+            <td>450</td>
+          </tr>
+          <tr>
+            <td>West</td>
+            <td>Dave</td>
+            <td>300</td>
+            <td>550</td>
+          </tr>
+          <tr>
+            <td>West</td>
+            <td>Eve</td>
+            <td>250</td>
+            <td>550</td>
+          </tr>
+        </tbody>
+      </table>      
+    </div>
+
+    <div class="block">
+      <h2 class="title">JSON and XML handling</h2>
+
+      <p class="comment">
+        Many databases (MySQL, PostgreSQL, SQL Server) have native JSON support.
+        JSON data can be stored in text columns (VARCHAR, TEXT) or JSON type columns.
+        You can query and manipulate JSON fields directly.
+      </p>
+
+      <p class="code">
+        CREATE TABLE Employees (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;details JSON  -- Stores structured JSON data
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        INSERT INTO Employees (id, name, details)
+        <br />
+        VALUES (1, 'Alice', '{"age": 30, "position": "Developer", "skills": ["SQL", "Python"]}');
+      </p>
+      <p class="comment">
+        Stores JSON Data in SQL.
+      </p>
+
+      <p class="code">
+        -- Method 1
+        <br />
+        SELECT name, details->>'$.skills[0]' AS first_skill FROM Employees;
+        <br />
+        <br />
+        -- Method 2
+        <br />
+        SELECT name, JSON_EXTRACT(details, '$.skills[0]') AS first_skill FROM Employees;
+      </p>
+      <p class="comment">
+        Extracts JSON Values (MySQL Example)
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>first_skill</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alice</td>
+            <td>SQL</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        UPDATE Employees
+        <br />
+        SET details = JSON_SET(details, '$.position', 'Senior Developer')
+        <br />
+        WHERE id = 1;
+      </p>
+      <p class="comment">
+        Updates the position field inside JSON.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Employees
+        <br />
+        WHERE JSON_CONTAINS(details, '"Python"', '$.skills');
+      </p>
+      <p class="comment">
+        Finds employees whose skills include "Python".
+      </p>
+
+      <p class="comment">
+        Some databases (SQL Server, PostgreSQL, MySQL) provide native XML support.
+        You can store XML data in an XML column type.
+        SQL provides functions to parse, query, and update XML data.
+      </p>
+
+      <p class="code">
+        CREATE TABLE Products (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;id INT PRIMARY KEY,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name VARCHAR(50),
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;specs XML  -- Stores structured XML data
+        &nbsp;&nbsp;<br />
+        );
+        <br />
+        <br />
+        INSERT INTO Products (id, name, specs)
+        <br />
+        VALUES (1, 'Laptop', '<product><brand>Dell</brand><price>1000</price></product>');
+      </p>
+      <p class="comment">
+        Stores XML Data.
+      </p>
+
+      <p class="code">
+        SELECT name, specs.value('(/product/brand)[1]', 'VARCHAR(50)') AS brand
+        <br />
+        FROM Products;
+      </p>
+      <p class="comment">
+        Extracts values in SQL Server.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>brand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Laptop</td>
+            <td>Dell</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        UPDATE Products
+        <br />
+        SET specs.modify('replace value of (/product/price)[1] with 1200')
+        <br />
+        WHERE id = 1;
+      </p>
+      <p class="comment">
+        Updates <price> inside XML.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Products
+        <br />
+        WHERE specs.exist('/product[brand="Dell"]') = 1;
+      </p>
+      <p class="comment">
+        Finds products where <brand> is "Dell".
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">CASE</h2>
+
+      <p class="comment">
+        CASE lets you return different values based on conditions. It's used in SELECT, WHERE, ORDER BY, and even in UPDATE statements.
+      </p>
+
+      <p class="code">
+        CASE expression
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHEN value1 THEN result1
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHEN value2 THEN result2
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;...
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ELSE default_result
+        &nbsp;&nbsp;<br />
+        END
+      </p>
+      <p class="comment">
+        Simple CASE.
+      </p>
+
+      <p class="code">
+        CASE 
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHEN condition1 THEN result1
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHEN condition2 THEN result2
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;...
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;ELSE default_result
+        &nbsp;&nbsp;<br />
+        END
+      </p>
+      <p class="comment">
+        Searched CASE.
+      </p>
+
+      <p class="code">
+        SELECT name, score,
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;CASE
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 90 THEN 'A'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 80 THEN 'B'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 70 THEN 'C'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 60 THEN 'D'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'F'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END AS grade
+        &nbsp;&nbsp;<br />
+        FROM Students;
+      </p>
+      <p class="comment">
+        Returns:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>score</th>
+            <th>grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alice</td>
+            <td>95</td>
+            <td>A</td>
+          </tr>
+          <tr>
+            <td>Bob</td>
+            <td>82</td>
+            <td>B</td>
+          </tr>
+          <tr>
+            <td>Carol</td>
+            <td>68</td>
+            <td>D</td>
+          </tr>
+          <tr>
+            <td>Dave</td>
+            <td>55</td>
+            <td>F</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        SELECT name, score
+        <br />
+        FROM Students
+        <br />
+        ORDER BY 
+        <br />
+        &nbsp;&nbsp;CASE
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score < 60 THEN 1
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ELSE 2
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END;
+      </p>
+      <p class="comment">
+        In this example we use CASE in ORDER BY.
+        It sorts students based on pass/fail, prioritizing those who failed.
+      </p>
+
+      <p class="code">
+        UPDATE Students
+        <br />
+        SET grade =
+        <br />
+        &nbsp;&nbsp;CASE
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 90 THEN 'A'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 80 THEN 'B'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 70 THEN 'C'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 60 THEN 'D'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'F'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END;
+      </p>
+      <p class="comment">
+        This example shows using CASE in UPDATE.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Operators</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>=</td>
+            <td>Equal to</td>
+            <td>salary = 5000</td>
+          </tr>
+          <tr>
+            <td>
+              != or
+              &lt;&gt;
+            </td>
+            <td>Not equal to</td>
+            <td>name &lt;&gt; 'Bob'</td>
+          </tr>
+          <tr>
+            <td>&gt;</td>
+            <td>Greater than</td>
+            <td>age &gt; 30</td>
+          </tr>
+          <tr>
+            <td>&lt;</td>
+            <td>Less than</td>
+            <td>price &lt; 100</td>
+          </tr>
+          <tr>
+            <td>&gt;=</td>
+            <td>Greater than or equal</td>
+            <td>score &gt;= 80</td>
+          </tr>
+          <tr>
+            <td>&lt;=</td>
+            <td>Less than or equal</td>
+            <td>rank &lt;= 5</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="comment">
+        Comparison operators (used to compare two values).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              AND
+            </td>
+            <td>All conditions must be true</td>
+            <td>
+              age &gt; 25 AND city = 'Paris'
+            </td>
+          </tr>
+          <tr>
+            <td>
+              OR
+            </td>
+            <td>At least one condition is true</td>
+            <td>
+              age &lt; 18 OR age &gt; 60
+            </td>
+          </tr>
+          <tr>
+            <td>
+              NOT
+            </td>
+            <td>Negates a condition</td>
+            <td>
+              NOT (status = 'inactive')
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Logical operators (used to combine multiple conditions).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              +
+            </td>
+            <td>Addition</td>
+            <td>
+              price + tax
+            </td>
+          </tr>
+          <tr>
+            <td>
+              -
+            </td>
+            <td>Subtraction</td>
+            <td>
+              salary - bonus
+            </td>
+          </tr>
+          <tr>
+            <td>
+              *
+            </td>
+            <td>Multiplication</td>
+            <td>
+              quantity * rate
+            </td>
+          </tr>
+          <tr>
+            <td>
+              /
+            </td>
+            <td>Division</td>
+            <td>
+              total / count
+            </td>
+          </tr>
+          <tr>
+            <td>
+              %
+            </td>
+            <td>Modulus (remainder)</td>
+            <td>
+              score % 2
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Arithmetic operators (used to perform calculations).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BETWEEN</td>
+            <td>Value within a range</td>
+            <td>
+              age BETWEEN 18 AND 30
+            </td>
+          </tr>
+          <tr>
+            <td>IN</td>
+            <td>Value matches any value in a list</td>
+            <td>
+              country IN ('US', 'UK', 'IN')
+            </td>
+          </tr>
+          <tr>
+            <td>LIKE</td>
+            <td>
+              Pattern matching using
+              % and
+              _
+            </td>
+            <td>
+              name LIKE 'A%' (starts
+              with A)
+            </td>
+          </tr>
+          <tr>
+            <td>IS NULL</td>
+            <td>Checks if value is null</td>
+            <td>email IS NULL</td>
+          </tr>
+          <tr>
+            <td>IS NOT NULL</td>
+            <td>Checks if value is not null</td>
+            <td>email IS NOT NULL</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        BETWEEN, IN, LIKE, IS NULL (special comparison operators).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>&amp;</td>
+            <td>Bitwise AND</td>
+          </tr>
+          <tr>
+            <td>`</td>
+            <td>`</td>
+          </tr>
+          <tr>
+            <td>^</td>
+            <td>Bitwise XOR</td>
+          </tr>
+          <tr>
+            <td>~</td>
+            <td>Bitwise NOT</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Bitwise operators (less common, used for bit-level comparisons).
+      </p>
+
+      <p class="code">
+        SELECT name, salary
+        <br />
+        FROM Employees
+        <br />
+        WHERE department = 'Sales'
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;AND salary BETWEEN 4000 AND 6000
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;AND name LIKE 'A%';
+      </p>
+      <p class="comment">
+        This example returns employees in Sales with salary between 4000 and 6000, whose names start with "A".
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">LIKE</h2>
+
+      <p class="comment">
+        The LIKE operator is used in a WHERE clause to search for a specified pattern in a column (usually a VARCHAR, TEXT, or CHAR type).
+
+        <ul>
+          <li>% - Matches zero or more characters</li>
+          <li>_ - Matches exactly one character</li>
+        </ul>
+
+        <ul>
+          <li>MySQL - Not case-sensitive by default (unless using a binary collation).</li>
+          <li>PostgreSQL - Case-sensitive unless you use ILIKE (case-insensitive LIKE).</li>
+          <li>SQL Server - Depends on the collation settings.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        SELECT column1, column2, ...
+        <br />
+        FROM table_name
+        <br />
+        WHERE column_name LIKE pattern;
+      </p>
+      <p class="comment">
+        Basic syntax using LIKE.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Customers
+        <br />
+        WHERE name LIKE 'A%';
+      </p>
+      <p class="comment">
+        Finds all names that start with 'A' (e.g., Alice, Andrew, Anna).
+      </p>
+
+      <p class="code">
+        SELECT * FROM Customers
+        <br />
+        WHERE name LIKE '%son';
+      </p>
+      <p class="comment">
+        Finds names ending with 'son' (e.g., Jackson, Samson).
+      </p>
+
+      <p class="code">
+        SELECT * FROM Products
+        <br />
+        WHERE description LIKE '%organic%';
+      </p>
+      <p class="comment">
+        Finds descriptions containing 'organic' anywhere.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Users
+        <br />
+        WHERE username LIKE 'm_ke';
+      </p>
+      <p class="comment">
+        Matches names like mike, make, etc. (any 4-letter word starting with "m" and ending with "ke").
+      </p>
+
+      <p class="code">
+        SELECT * FROM Books
+        <br />
+        WHERE title NOT LIKE 'The%';
+      </p>
+      <p class="comment">
+        Excludes all titles that start with "The".
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">IN</h2>
+
+      <p class="comment">
+        The IN operator allows you to test whether a value exists in a set of values (like a list or the result of a subquery).
+      </p>
+
+      <p class="code">
+        SELECT column1, column2, ...
+        <br />
+        FROM table_name
+        <br />
+        WHERE column_name IN (value1, value2, value3, ...);
+      </p>
+      <p class="comment">
+        Basic syntax.
+      </p>
+
+      <p class="code">
+        SELECT name, department
+        <br />
+        FROM Employees
+        <br />
+        WHERE department IN ('HR', 'IT', 'Marketing');
+        <br />
+        <br />
+        -- It's the same as:
+        <br />
+        WHERE department = 'HR' OR department = 'IT' OR department = 'Marketing'
+      </p>
+      <p class="comment">
+        This is an example of IN with a list of values.
+        It returns employees whose department is HR, IT, or Marketing.
+      </p>
+
+      <p class="code">
+        SELECT name
+        <br />
+        FROM Students
+        <br />
+        WHERE class_id IN (
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;SELECT id
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;FROM Classes
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;WHERE teacher = 'Ms. Smith'
+        &nbsp;&nbsp;<br />
+        );
+      </p>
+      <p class="comment">
+        This is an example of IN with a subquery.
+        This returns students who are in classes taught by Ms. Smith.
+      </p>
+
+      <p class="code">
+        SELECT * FROM Products
+        <br />
+        WHERE category NOT IN ('Clothing', 'Electronics');
+      </p>
+      <p class="comment">
+        Example of using NOT IN.
+        This returns products not in those categories.
+        Be careful when using NOT IN with NULL values — it can behave unexpectedly if the subquery returns a NULL.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Aliases</h2>
+
+      <p class="comment">
+        An alias is a temporary name given to a table or column in a query.
+        It doesn't change the actual name in the database — it just gives you a short or descriptive name to work with within the context of that query.
+      </p>
+
+      <p class="code">
+        -- Method 1
+        <br />
+        SELECT column_name AS alias_name
+        <br />
+        FROM table_name;
+        <br />
+        <br />
+        -- Method 2
+        <br />
+        SELECT column_name alias_name
+        <br />
+        FROM table_name;
+      </p>
+      <p class="comment">
+        Example of using column aliases.
+      </p>
+
+      <p class="code">
+        SELECT t.column_name
+        <br />
+        FROM table_name AS t;
+      </p>
+      <p class="comment">
+        Table alias.
+      </p>
+
+      <p class="code">
+        SELECT salary AS "Monthly Salary"
+        <br />
+        FROM Employees;
+      </p>
+      <p class="comment">
+        If your alias has spaces or special characters, wrap it in double quotes or square brackets depending on the database.
+      </p>
+
+      <p class="code">
+        SELECT price * quantity AS total_cost
+        <br />
+        FROM Orders;
+      </p>
+      <p class="comment">
+        In this example the result will have a nicely labeled column: total_cost.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Triggers</h2>
+
+      <p class="comment">
+        A trigger is a special kind of stored procedure that automatically runs when a specific event occurs on a table or view.
+        <br />
+        <br />
+        Triggers are fired automatically in response to these events:
+        <ul>
+          <li>INSERT</li>
+          <li>UPDATE</li>
+          <li>DELETE</li>
+        </ul>
+
+        They can be executed:
+        <ul>
+          <li>BEFORE the event happens (to validate or modify)</li>
+          <li>AFTER the event happens (to log, audit, or react)</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        CREATE TRIGGER log_insert
+        <br />
+        AFTER INSERT ON Employees
+        <br />
+        FOR EACH ROW
+        <br />
+        BEGIN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;INSERT INTO LogTable (event_type, employee_id, action_time)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;VALUES ('INSERT', NEW.id, CURRENT_TIMESTAMP);
+        &nbsp;&nbsp;<br />
+        END;        
+      </p>
+      <p class="comment">
+        Creates a trigger.
+        In this example we log every insert happening done to our Employees table to a table called log_insert.
+      </p>
+
+      <p class="code">
+        CREATE TRIGGER validate_salary
+        <br />
+        BEFORE UPDATE ON Employees
+        <br />
+        FOR EACH ROW
+        <br />
+        BEGIN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;IF NEW.salary < 0 THEN
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;SIGNAL SQLSTATE '45000'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;SET MESSAGE_TEXT = 'Salary cannot be negative';
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;END IF;
+        &nbsp;&nbsp;<br />
+        END;        
+      </p>
+      <p class="comment">
+        BEFORE UPDATE trigger.
+        In this example the trigger blocks updates that try to set a salary below 0.
+      </p>
+
+      <p class="comment">
+        The keywords inside triggers:
+        <ul>
+          <li>NEW: Refers to the new row values (for INSERT or UPDATE)</li>
+          <li>OLD: Refers to the old row values (for UPDATE or DELETE)</li>
+        </ul>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br />
+        <a target="_blank" href="https://dev.to/">https://dev.to/</a>
+        <br />
+        <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
