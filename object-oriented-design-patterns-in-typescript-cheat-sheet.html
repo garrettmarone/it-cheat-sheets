@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Object-oriented design patterns in TypeScript cheat sheet</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      .chapter-block {
+        width: 100%;
+        margin-top: 50px;
+
+        &:nth-of-type(1) {
+          margin-top: 0px;
+        }
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chapter-block">
+      <h2>Creational Design Patterns</h2>
+      <p class="comment">
+        As the name suggests, these patterns address problems related to the
+        creation of objects.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Factory</h2>
+      <p class="comment">
+        The Factory pattern provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created.
+      </p>
+      <p class="code">
+        interface Shape {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;draw(): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Circle implements Shape {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;draw(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Drawing a Circle");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Rectangle implements Shape {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;draw(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Drawing a Rectangle");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class ShapeFactory {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;static createShape(shapeType: string): Shape | null {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (shapeType === "circle") {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return new Circle();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;} else if (shapeType === "rectangle") {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return new Rectangle();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return null; // Return null for unsupported shapes
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const circle: Shape | null = ShapeFactory.createShape("circle");
+        <br />
+        circle?.draw(); // Output: Drawing a Circle
+        <br />
+        <br />
+        const rectangle: Shape | null = ShapeFactory.createShape("rectangle");
+        <br />
+        rectangle?.draw(); // Output: Drawing a Rectangle
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Encapsulation: The object creation logic is encapsulated inside the factory.</li>
+          <li>Flexibility: We can add new shapes without modifying the client code.</li>
+          <li>Single Responsibility Principle: Separates object creation from business logic.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Builder</h2>
+      <p class="comment">The Builder pattern allows step-by-step creation of complex objects. It helps construct objects with multiple optional parameters in a readable and organized way.</p>
+      <p class="code">
+        class Car {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;model: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;engine: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;wheels: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;color?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;sunroof?: boolean;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;model: string, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;engine: string, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;wheels: number, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;color?: string, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;sunroof?: boolean
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.model = model;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.engine = engine;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.wheels = wheels;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.color = color;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.sunroof = sunroof;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;showDetails(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Car Model: ${this.model}, Engine: ${this.engine}, Wheels: ${this.wheels}, Color: ${this.color || "Not specified"}, Sunroof: ${this.sunroof ? "Yes" : "No"}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class CarBuilder {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private model: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private engine: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private wheels: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private color?: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private sunroof?: boolean;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(model: string, engine: string, wheels: number) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.model = model;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.engine = engine;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.wheels = wheels;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setColor(color: string): CarBuilder {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.color = color;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this; // Return this for method chaining
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setSunroof(sunroof: boolean): CarBuilder {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.sunroof = sunroof;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;build(): Car {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return new Car(this.model, this.engine, this.wheels, this.color, this.sunroof);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const car1 = new CarBuilder("Tesla Model S", "Electric", 4)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;.setColor("Red")
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;.setSunroof(true)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;.build();
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        car1.showDetails();
+        <br />
+        // Output: Car Model: Tesla Model S, Engine: Electric, Wheels: 4, Color: Red, Sunroof: Yes
+        <br />
+        <br />
+        const car2 = new CarBuilder("Ford Mustang", "V8", 4)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;.setColor("Blue")
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;.build();
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        car2.showDetails();
+        <br />
+        // Output: Car Model: Ford Mustang, Engine: V8, Wheels: 4, Color: Blue, Sunroof: No
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Improves Code Readability: Instead of using a constructor with many parameters, we build objects step by step.</li>
+          <li>Allows Method Chaining: We can easily add optional properties.</li>
+          <li>Encapsulates Construction Logic: The object creation logic is inside the builder, making it flexible and maintainable.</li>
+        </ul>
+        
+        If the object to be created is not complex the "Named Parameter pattern" might be a better choice.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Named Parameter</h2>
+      <p class="comment">
+        The Named Parameter pattern uses an object parameter in the constructor, thus providing a readable way to create objects with multiple parameters.
+      </p>
+      <p class="code">
+        class Car {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;model: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;engine: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;wheels: number;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;color: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;sunroof: boolean;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor({
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;model, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;engine, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;wheels, 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;color = "Black", 
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;sunroof = false
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}: {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;model: string;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;engine: string;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;wheels: number;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;color?: string;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;sunroof?: boolean
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.model = model;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.engine = engine;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.wheels = wheels;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.color = color;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.sunroof = sunroof;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const car = new Car({ model: "Tesla Model S", engine: "Electric", wheels: 4 });
+        <br />
+        console.log(car); 
+        <br />
+        // Output: { model: 'Tesla Model S', engine: 'Electric', wheels: 4, color: 'Black', sunroof: false }        
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Improves Readability: Instead of remembering the order of parameters, you use named keys.</li>
+          <li>Handles Optional Parameters Better: No need for multiple overloaded constructors.</li>
+          <li>Avoids Long Constructor Argument Lists: Cleaner and easier to maintain.</li>
+        </ul>
+      </p>
+      <p class="comment">
+        For simple objects, using an object parameter in the constructor is a great approach.
+        However, for more complex scenarios where method chaining and stepwise construction are beneficial, the Builder Pattern is the better choice.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Singleton</h2>
+      <p class="comment">
+        The Singleton pattern ensures that a class has only one instance and provides a global access point to it.
+        This is useful for managing shared resources like database connections, logging, or configuration settings.
+      </p>
+      <p class="code">
+        /* logger.ts */
+        <br />
+        class Logger {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;log(message: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`[LOG]: ${message}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Exporting a single instance (Singleton)
+        <br />
+        export default new Logger();
+        <br />
+        <br />
+        /* index.ts */
+        <br />
+        import Logger1 from "./logger";
+        <br />
+        import Logger2 from "./logger";
+        <br />
+        <br />
+        Logger1.log('this is a log message'); // [LOG]: this is a log message
+        <br />
+        Logger1.log('this is another log message'); // [LOG]: this is another log message
+        <br />
+        <br />
+        console.log(Logger1 === Logger2); // true (both references point to the same instance)
+      </p>
+      <p class="comment">Using ES Modules to implement Singleton is a great approach because when a module is imported, its exports are cached, meaning new Logger() is only executed once.</p>
+
+      <p class="code">
+        global.Logger = new Logger();
+      </p>
+      <p class="comment">Instead of exporting the instance with export 'default new Logger();' we can also utilise a global variable to store it, so it's available from everywhere in the application.</p>
+    </div>
+    <div class="block">
+      <h2 class="title">Dependency Injection</h2>
+      <p class="comment">
+        Dependency Injection (DI) is a very simple pattern in which the dependencies of a component are provided as input by an external entity, often referred to as the injector.
+        The main advantage of this approach is improved decoupling, especially for modules depending on stateful instances (for example, a database connection). Using DI, each dependency, instead of being hardcoded into the module, is received from the outside.
+        This means that the dependent module can be configured to use any compatible dependency, and therefore the module itself can be reused in different contexts with minimal effort.
+      </p>
+      <p class="code">
+        // Logger Service - responsible for logging messages
+        <br />
+        class Logger {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;log(message: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`[LOG]: ${message}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // UserService - responsible for managing users
+        <br />
+        class UserService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private logger: Logger;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Dependency Injection through the constructor
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(logger: Logger) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.logger = logger;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Use the injected Logger to log user creation
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;createUser(name: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.logger.log(`Creating user: ${name}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`User ${name} created.`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create an instance of Logger
+        <br />
+        const logger = new Logger();
+        <br />
+        <br />
+        // Inject the logger instance into the UserService
+        <br />
+        const userService = new UserService(logger);
+        <br />
+        <br />
+        // Use the userService to create a user
+        <br />
+        userService.createUser("John Doe");
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Decoupling: The class doesn't need to know about how to instantiate or manage its dependencies. It just needs to know how to use them.</li>
+          <li>Testability: You can inject mock implementations of services (like mock loggers or APIs) in unit tests.</li>
+          <li>Flexibility: You can easily swap out components without changing the code of the class using them. For instance, you could swap a real database connection with a mock one in tests.</li>
+          <li>Separation of Concerns: The class only focuses on its main functionality, not the creation or management of dependencies.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="chapter-block">
+      <h2>Structural Design Patterns</h2>
+      <p class="comment">
+        Structural design patterns are focused on providing ways to realize
+        relationships between entities.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Proxy</h2>
+      <p class="comment">
+        A proxy is an object that controls access to another object, called the subject.
+        The proxy and the subject have an identical interface, and this allows us to swap one for the other transparently; in fact, the alternative name for this pattern is surrogate.
+      </p>
+      <p class="code">
+        // Define the interface (common to both Real and Proxy)
+        <br />
+        interface Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;query(sql: string): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create the Real Database Service
+        <br />
+        class RealDatabase implements Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;query(sql: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Executing SQL Query: ${sql}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create the Proxy that wraps the Real Database
+        <br />
+        class DatabaseProxy implements Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private realDatabase: RealDatabase;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private logger: Logger;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(realDatabase: RealDatabase, logger: Logger) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.realDatabase = realDatabase;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.logger = logger;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;query(sql: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Add logging before executing the query
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.logger.log(`Query requested: ${sql}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Forward the query to the real database
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.realDatabase.query(sql);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Add logging after execution
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.logger.log(`Query executed: ${sql}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Logger Class (to log messages)
+        <br />
+        class Logger {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;log(message: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`[LOG]: ${message}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Use the Proxy Instead of the Real Database
+        <br />
+        const realDatabase = new RealDatabase();
+        <br />
+        const logger = new Logger();
+        <br />
+        const databaseProxy = new DatabaseProxy(realDatabase, logger);
+        <br />
+        <br />
+        // Use the proxy instead of the real database
+        <br />
+        databaseProxy.query("SELECT * FROM users");
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Encapsulation: Clients interact with the proxy without knowing about the real object.</li>
+          <li>Logging & Monitoring: Proxies can track operations on the object.</li>
+          <li>Security & Access Control: Proxies can enforce permissions before allowing access.</li>
+          <li>Lazy Loading: The real object can be created only when needed, improving performance.</li>
+          <li>Caching: A proxy can store results to reduce redundant operations.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Decorator</h2>
+      <p class="comment">
+        The Decorator pattern consists in dynamically augmenting the behavior of an existing object.
+        It's different from classical inheritance, because the behavior is not added to all the objects of the same class, but only to the instances that are explicitly decorated.
+        Implementation-wise, it is very similar to the Proxy pattern, but instead of enhancing or modifying the behavior of the existing interface of an object, it augments it with new functionalities.
+      </p>
+      <p class="code">
+        // Define a common interface
+        <br />
+        interface DataService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fetchData(): string;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create the Concrete Component (Real Data Service)
+        <br />
+        class RealDataService implements DataService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fetchData(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Data from API";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create the Base Decorator (Implements DataService)
+        <br />
+        class DataServiceDecorator implements DataService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected dataService: DataService;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(dataService: DataService) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.dataService = dataService;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fetchData(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this.dataService.fetchData(); // Default behavior
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create a Logging Decorator (Extends DataServiceDecorator)
+        <br />
+        class LoggingDecorator extends DataServiceDecorator {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fetchData(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("[LOG] Fetching data...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const result = this.dataService.fetchData();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("[LOG] Data fetched: " + result);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return result;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create a Caching Decorator (Another Extension)
+        <br />
+        class CachingDecorator extends DataServiceDecorator {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private cache: string | null = null;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fetchData(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (!this.cache) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("[CACHE MISS] Fetching fresh data...");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.cache = this.dataService.fetchData();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("[CACHE HIT] Returning cached data...");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this.cache;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Use Decorators Dynamically
+        <br />
+        const realService = new RealDataService();
+        <br />
+        <br />
+        // Wrap it with logging functionality
+        <br />
+        const loggedService = new LoggingDecorator(realService);
+        <br />
+        <br />
+        // Wrap it with caching functionality
+        <br />
+        const cachedService = new CachingDecorator(loggedService);
+        <br />
+        <br />
+        // Call the decorated service
+        <br />
+        console.log(cachedService.fetchData());
+        <br />
+        console.log(cachedService.fetchData()); // This should return cached data
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Flexible: You can mix and match decorators as needed without modifying the base class.</li>
+          <li>Extensible: New behaviors can be added dynamically.</li>
+          <li>Follows Open/Closed Principle: You extend functionality without modifying the existing class.</li>
+          <li>Avoids Subclass Explosion: No need to create multiple subclasses for different combinations of features.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Adapter</h2>
+      <p class="comment">
+        The Adapter pattern allows us to access the functionality of an object using a different interface.
+        A real-life example of an adapter would be a device that allows you to plug a USB Type-A cable into a USB Type-C port.
+        In a generic sense, an adapter converts an object with a given interface so that it can be used in a context where a different interface is expected.
+      </p>
+      <p class="code">
+        // New payment system expects this interface
+        <br />
+        interface NewPaymentProcessor {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processPayment(amount: number): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Old payment system with a different method signature
+        <br />
+        class OldPaymentService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;makePayment(money: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Processing payment of $${money} using the OLD system.`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // The Adapter makes the old system compatible with the new interface
+        <br />
+        class PaymentAdapter implements NewPaymentProcessor {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private oldPaymentService: OldPaymentService;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(oldPaymentService: OldPaymentService) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.oldPaymentService = oldPaymentService;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Convert the new method call to the old system's method
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processPayment(amount: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Adapter converting request...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.oldPaymentService.makePayment(amount);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const oldService = new OldPaymentService();
+        <br />
+        const adapter = new PaymentAdapter(oldService);
+        <br />
+        <br />
+        // Now we can use the old payment system with the new interface
+        <br />
+        adapter.processPayment(100);        
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Seamless Integration: Allows legacy code to work with new systems without modification.</li>
+          <li>Increases Reusability: You can reuse old components in a modern system.</li>
+          <li>Decouples Code: The adapter acts as a bridge, keeping the old and new systems independent.</li>
+          <li>Easier Maintenance: Instead of modifying multiple parts of the system, only the adapter needs updates.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Facade</h2>
+      <p class="comment">
+        The Facade pattern provides a simplified interface to a complex system.
+        It acts as a high-level wrapper around a set of subsystems, making them easier to use.
+      </p>
+      <p class="code">
+        // Subsystem 1: TV
+        <br />
+        class TV {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOn(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("TV is turned ON.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOff(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("TV is turned OFF.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setInput(source: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`TV input set to ${source}.`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Subsystem 2: Sound System
+        <br />
+        class SoundSystem {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOn(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Sound system is turned ON.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOff(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Sound system is turned OFF.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setVolume(level: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Sound system volume set to ${level}.`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Subsystem 3: Streaming Service
+        <br />
+        class StreamingService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;login(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Logged into the streaming service.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;playMovie(title: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Now playing: ${title}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // The Facade provides a single entry point to the subsystems
+        <br />
+        class HomeTheaterFacade {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private tv: TV;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private soundSystem: SoundSystem;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private streamingService: StreamingService;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(tv: TV, soundSystem: SoundSystem, streamingService: StreamingService) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.tv = tv;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.soundSystem = soundSystem;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.streamingService = streamingService;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Simplified method to start watching a movie
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;watchMovie(title: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("\n[Starting Movie Mode...]");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.tv.turnOn();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.tv.setInput("HDMI 1");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.soundSystem.turnOn();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.soundSystem.setVolume(10);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.streamingService.login();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.streamingService.playMovie(title);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("[Enjoy your movie!]\n");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Simplified method to turn everything off
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;endMovie(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("\n[Shutting Down Home Theater...]");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.tv.turnOff();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.soundSystem.turnOff();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("[Home Theater is now OFF.]\n");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const tv = new TV();
+        <br />
+        const soundSystem = new SoundSystem();
+        <br />
+        const streamingService = new StreamingService();
+        <br />
+        <br />
+        // Create the facade
+        <br />
+        const homeTheater = new HomeTheaterFacade(tv, soundSystem, streamingService);
+        <br />
+        <br />
+        // Use the facade to simplify complex operations
+        <br />
+        homeTheater.watchMovie("Inception");
+        <br />
+        homeTheater.endMovie();
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Simplifies Complex Systems: Clients don't need to manage multiple subsystems individually.</li>
+          <li>Decouples Code: Clients depend only on the facade, not on subsystem details.</li>
+          <li>Improves Readability: Hides unnecessary complexity, making code easier to understand.</li>
+          <li>Enhances Maintainability: Subsystems can be modified independently without affecting the client.</li>
+          <li>Better Scalability: New features can be added inside the facade without impacting external code.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="chapter-block">
+      <h2>Behavioral Design Patterns</h2>
+      <p class="comment">Behavioral design patterns focus on how objects communicate and interact with each other.</p>
+    </div>
+    <div class="block">
+      <h2 class="title">Strategy</h2>
+      <p class="comment">
+        The Strategy pattern enables an object, called the context, to support variations in its logic by extracting the variable parts into separate, interchangeable objects called strategies.
+        The context implements the common logic of a family of algorithms, while a strategy implements the mutable parts, allowing the context to adapt its behavior depending on different factors, such as an input value, a system configuration, or user preferences.
+      </p>
+      <p class="code">
+        // Common interface for all payment strategies
+        <br />
+        interface PaymentStrategy {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;pay(amount: number): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Concrete Strategy 1: Credit Card Payment
+        <br />
+        class CreditCardPayment implements PaymentStrategy {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private cardNumber: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(cardNumber: string) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.cardNumber = cardNumber;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;pay(amount: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Paid $${amount} using Credit Card: ${this.cardNumber}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Concrete Strategy 2: PayPal Payment
+        <br />
+        class PayPalPayment implements PaymentStrategy {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private email: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(email: string) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;this.email = email;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;pay(amount: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Paid $${amount} using PayPal (Email: ${this.email})`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Concrete Strategy 3: Bitcoin Payment
+        <br />
+        class BitcoinPayment implements PaymentStrategy {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private walletAddress: string;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(walletAddress: string) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.walletAddress = walletAddress;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;pay(amount: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Paid $${amount} using Bitcoin (Wallet: ${this.walletAddress})`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Context class that uses a PaymentStrategy
+        <br />
+        class PaymentProcessor {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private strategy: PaymentStrategy;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(strategy: PaymentStrategy) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.strategy = strategy;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Set a different payment method dynamically
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setPaymentStrategy(strategy: PaymentStrategy): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.strategy = strategy;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Process the payment using the current strategy
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processPayment(amount: number): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.strategy.pay(amount);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Choose a payment method dynamically
+        <br />
+        const creditCard = new CreditCardPayment("1234-5678-9876-5432");
+        <br />
+        const payPal = new PayPalPayment("user@example.com");
+        <br />
+        const bitcoin = new BitcoinPayment("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa");
+        <br />
+        <br />
+        // Use the PaymentProcessor with different strategies
+        <br />
+        const paymentProcessor = new PaymentProcessor(creditCard);
+        <br />
+        paymentProcessor.processPayment(100); // Pay with Credit Card
+        <br />
+        <br />
+        paymentProcessor.setPaymentStrategy(payPal);
+        <br />
+        paymentProcessor.processPayment(200); // Pay with PayPal
+        <br />
+        <br />
+        paymentProcessor.setPaymentStrategy(bitcoin);
+        <br />
+        paymentProcessor.processPayment(300); // Pay with Bitcoin
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Removes if-else conditions: No long if-else or switch-case statements.</li>
+          <li>Flexible & Scalable: Easily add new payment methods without modifying existing code.</li>
+          <li>Promotes Reusability: Strategies can be used independently in different parts of the app.</li>
+          <li>Encapsulates Behavior: Each algorithm (payment method) is isolated and independent.</li>
+          <li>Follows the Open/Closed Principle: You can extend it without modifying existing code.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">State</h2>
+      <p class="comment">
+        The State pattern is a specialization of the Strategy pattern where the strategy changes depending on the state of the context.
+        It allows an object to change its behavior when its internal state changes.
+      </p>
+      <p class="code">
+        // Common interface for all order states
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;interface OrderState {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;processOrder(): void;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;shipOrder(): void;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;deliverOrder(): void;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class PendingState implements OrderState {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private order: OrderContext;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(order: OrderContext) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.order = order;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order is being processed...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.order.setState(new ShippedState(this.order)); // Move to the next state
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;shipOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order can't be shipped yet! It's still pending.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;deliverOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order can't be delivered! It's still pending.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class ShippedState implements OrderState {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private order: OrderContext;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(order: OrderContext) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.order = order;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order is already processed and shipped.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;shipOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order is being shipped...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.order.setState(new DeliveredState(this.order)); // Move to the next state
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;deliverOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order can't be delivered directly from shipped state.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class DeliveredState implements OrderState {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private order: OrderContext;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(order: OrderContext) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.order = order;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order is already delivered. Can't process again.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;shipOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order is already delivered. Can't ship again.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;deliverOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Order has been delivered successfully!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Context class that holds the current state
+        <br />
+        class OrderContext {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private state: OrderState;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Initial state is Pending
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.state = new PendingState(this);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Method to change the state
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setState(state: OrderState): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.state = state;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Delegate methods to the current state
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;processOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.state.processOrder();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;shipOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.state.shipOrder();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;deliverOrder(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.state.deliverOrder();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const order = new OrderContext();
+        <br />
+        <br />
+        order.processOrder(); // Moves from Pending to Shipped
+        <br />
+        order.shipOrder(); // Moves from Shipped to Delivered
+        <br />
+        order.deliverOrder(); // Delivered successfully
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Avoids if-else chains: No long if-else or switch-case statements.</li>
+          <li>Encapsulates Behavior: Each state is a separate class with its own behavior.</li>
+          <li>Follows Open/Closed Principle: New states can be added without modifying existing code.</li>
+          <li>Improves Maintainability: Each state is independent, making debugging and modifications easier.</li>
+          <li>Allows Dynamic Behavior Changes: The object's behavior changes at runtime.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Template</h2>
+      <p class="comment">
+        The Template pattern defines the skeleton of an algorithm in a base class but allows subclasses to override specific steps without changing the overall structure.
+        The parent class defines the high-level algorithm while subclasses provide custom implementations for specific steps.
+        The purpose of Template and Strategy is very similar, but the main difference between the two lies in their structure and implementation.
+        Both allow us to change the variable parts of a component while reusing the common parts.
+        However, while Strategy allows us to do it dynamically at runtime, with Template, the complete component is determined the moment the concrete class is defined.
+      </p>
+      <p class="code">
+        abstract class Beverage {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Template method: Defines the skeleton of the algorithm
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;prepare(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.boilWater();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.brew();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.pourInCup();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (this.customerWantsCondiments()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.addCondiments();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private boilWater(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Boiling water...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private pourInCup(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Pouring into cup...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Abstract methods: Must be implemented by subclasses
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected abstract brew(): void;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected abstract addCondiments(): void;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// Hook method: Can be overridden by subclasses (default: true)
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected customerWantsCondiments(): boolean {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return true;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Tea extends Beverage {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected brew(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Steeping the tea...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected addCondiments(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Adding lemon...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Coffee extends Beverage {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected brew(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Dripping coffee through filter...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        <br />
+        <br />
+        &nbsp;&nbsp;protected addCondiments(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Will never be called, but TypeScript still requires it to be defined.
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;protected customerWantsCondiments(): boolean {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return false; // Skip condiments
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        console.log("Making tea:");
+        <br />
+        const tea = new Tea();
+        <br />
+        tea.prepare();
+        <br />
+        <br />
+        console.log("\nMaking coffee:");
+        <br />
+        const coffee = new Coffee();
+        <br />
+        coffee.prepare();
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Defines a clear algorithm structure</li>
+          <li>Encapsulates common behavior in a single place (avoids code duplication)</li>
+          <li>Allows subclasses to customize specific steps without modifying the template</li>
+          <li>Uses the Hook Method (customerWantsCondiments) to add optional behavior</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Middleware</h2>
+      <p class="comment">
+        The Middleware pattern is a behavioral pattern used to process requests sequentially through a pipeline of handlers.
+        Each middleware can modify, pass, or stop the request before it reaches its destination.
+      </p>
+      <p class="code">
+        type Middleware = (request: Custom.Request, next: () => void) => void;
+        <br />
+        namespace Custom {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;export class Request {   
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;user?: string;   
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;isAuthenticated: boolean = false;   
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;data: Record&lt;string, unknown&gt; = {};   
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Logging middleware
+        <br />
+        const logger: Middleware = (request, next) => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log("Logging request:", request);
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;next();
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        // Authentication middleware
+        <br />
+        const authenticate: Middleware = (request, next) => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (request.user) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;request.isAuthenticated = true;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("User authenticated:", request.user);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("User not authenticated");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;next();
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        // Data processing middleware
+        <br />
+        const processData: Middleware = (request, next) => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (request.isAuthenticated) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;request.data = { message: "Welcome, " + request.user };
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;request.data = { error: "Unauthorized access" };
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;next();
+        &nbsp;&nbsp;<br />
+        };
+        <br />
+        <br />
+        class MiddlewarePipeline {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private middlewares: Middleware[] = [];
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;use(middleware: Middleware): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.middlewares.push(middleware);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;handle(request: Custom.Request): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;let index = 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const next = () => {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (index < this.middlewares.length) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const middleware = this.middlewares[index++];
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;middleware(request, next);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;next(); // Start execution
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const pipeline = new MiddlewarePipeline();
+        <br />
+        pipeline.use(logger);
+        <br />
+        pipeline.use(authenticate);
+        <br />
+        pipeline.use(processData);
+        <br />
+        <br />
+        // Test with an authenticated user
+        <br />
+        const request1 = new Custom.Request();
+        <br />
+        request1.user = "Alice";
+        <br />
+        <br />
+        console.log("\nProcessing request for Alice:");
+        <br />
+        pipeline.handle(request1);
+        <br />
+        console.log("Final Request Object:", request1);
+        <br />
+        <br />
+        // Test with an unauthenticated user
+        <br />
+        const request2 = new Custom.Request();
+        <br />
+        <br />
+        console.log("\nProcessing request for anonymous user:");
+        <br />
+        pipeline.handle(request2);
+        <br />
+        console.log("Final Request Object:", request2);
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Flexible & Modular: Easily add/remove middlewares without modifying core logic.</li>
+          <li>Reusability: Middleware components can be used across multiple applications.</li>
+          <li>Separation of Concerns: Each middleware handles one responsibility (logging, auth, processing, etc.).</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Command</h2>
+      <p class="comment">
+        The Command pattern turns a request into a standalone object, allowing it to be parameterized, queued, logged, and undone.
+      </p>
+      <p class="code">
+        interface Command {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;execute(): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Receiver: Light
+        <br />
+        class Light {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOn() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Light is ON");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;turnOff() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Light is OFF");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Concrete Command: Turn Light On
+        <br />
+        class LightOnCommand implements Command {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(private light: Light) {}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;execute(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.light.turnOn();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Concrete Command: Turn Light Off
+        <br />
+        class LightOffCommand implements Command {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(private light: Light) {}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;execute(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.light.turnOff();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class RemoteControl {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private command?: Command;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;setCommand(command: Command) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.command = command;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;pressButton() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (this.command) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.command.execute();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create devices (receivers)
+        <br />
+        const light = new Light();
+        <br />
+        <br />
+        // Create commands
+        <br />
+        const lightOn = new LightOnCommand(light);
+        <br />
+        const lightOff = new LightOffCommand(light);
+        <br />
+        <br />
+        // Create remote control (invoker)
+        <br />
+        const remote = new RemoteControl();
+        <br />
+        <br />
+        console.log("\nPressing the ON button:");
+        <br />
+        remote.setCommand(lightOn);
+        <br />
+        remote.pressButton();
+        <br />
+        <br />
+        console.log("\nPressing the OFF button:");
+        <br />
+        remote.setCommand(lightOff);
+        <br />
+        remote.pressButton();
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Decouples objects: The remote doesn't need to know how a light works.</li>
+          <li>Easily extendable: Adding new devices (TV, fan, etc.) requires just a new Command class.</li>
+          <li>Supports undo/redo: You can store executed commands in a history stack.</li>
+          <li>Encapsulates requests: You can queue, log, and execute commands later.</li>
+        </ul>
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">Observer</h2>
+      <p class="comment">
+        The Observer pattern is where an object (Subject) maintains a list of observers that get notified whenever its state changes.
+        In Node.js, it is commonly implemented using the EventEmitter class from the built-in events module.
+      </p>
+      <p class="code">
+        import { EventEmitter } from "events";
+        <br />
+        class NewsAgency extends EventEmitter {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;publishNews(article: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Publishing: ${article}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.emit("news", article); // Notify all subscribers
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Subscriber {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(private name: string, private agency: NewsAgency) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;// Subscribe to news updates
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;instead of `this.update.bind(this)` we could have also used `(article) => this.update(article)`
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;agency.on("news", this.update.bind(this));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;update(article: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`${this.name} received: ${article}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Create a news agency (Publisher)
+        <br />
+        const agency = new NewsAgency();
+        <br />
+        <br />
+        // Create subscribers (Observers)
+        <br />
+        const alice = new Subscriber("Alice", agency);
+        <br />
+        const bob = new Subscriber("Bob", agency);
+        <br />
+        <br />
+        console.log("\nPublishing first article:");
+        <br />
+        agency.publishNews("Node.js 20 Released!");
+        <br />
+        <br />
+        console.log("\nPublishing second article:");
+        <br />
+        agency.publishNews("Observer Pattern in Node.js!");
+        <br />
+      </p>
+      <p class="comment">
+        <ul>
+          <li>Loosely Coupled: The Subject doesn't need to know details about its Observers.</li>
+          <li>Dynamic Subscription: Observers can subscribe/unsubscribe at runtime.</li>
+          <li>Scalable: Works well in real-time event-driven systems.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="chapter-block">
+      <h2>SOLID principles</h2>
+      <p class="comment">
+        SOLID is a set of five principles that help developers creaate flexible, and scalable software that is easier to understand, to maintain, to extend and to modify.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">S - Single Responsibility Principle (SRP)</h2>
+      <p class="comment">
+        A class should have only one reason to change. Each class should focus on a single responsibility or function.
+        If a class has multiple responsibilities, changes in one area might affect others, leading to unintended consequences.
+        For example; instead of having a Report class that generates, prints, and saves reports, you should split it into separate classes like ReportGenerator, ReportPrinter, and ReportSaver.
+      </p>
+      <p class="code">
+        // ❌ Violates SRP: The class handles report generation and saving
+        <br />
+        class Report {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;generate(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Report Content";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;saveToFile(content: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Saving report: ${content}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // ✅ SRP Applied: Separate concerns into different classes
+        <br />
+        class ReportGenerator {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;generate(): string {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Report Content";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class ReportSaver {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;save(content: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Saving report: ${content}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Usage
+        <br />
+        const generator = new ReportGenerator();
+        <br />
+        const saver = new ReportSaver();
+        <br />
+        const content = generator.generate();
+        <br />
+        saver.save(content);
+        <br />
+      </p>
+      <p class="comment">
+        A class should have only one reason to change. Separate ReportGenerator and ReportSaver instead of one Report class.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">O - Open/Closed Principle (OCP)</h2>
+      <p class="comment">
+        Software entities (classes, modules, functions) should be open for extension but closed for modification.
+        You should be able to add new functionality without changing existing code. This is typically achieved using polymorphism and abstraction.
+        Instead of modifying a class every time a new feature is needed, use interfaces or abstract classes so new features can be added without altering existing code.
+      </p>
+      <p class="code">
+        // ❌ Violates OCP: Modifying the class every time a new discount type is added
+        <br />
+        class Invoice {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;calculateTotal(amount: number, discountType: string): number {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (discountType === "percentage") return amount * 0.9;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (discountType === "fixed") return amount - 10;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return amount;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // ✅ OCP Applied: Use an interface to extend behavior without modifying existing code
+        <br />
+        interface Discount {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;apply(amount: number): number;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class PercentageDiscount implements Discount {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;apply(amount: number): number {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return amount * 0.9;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class FixedDiscount implements Discount {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;apply(amount: number): number {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return amount - 10;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class InvoiceProcessor {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(private discount: Discount) {}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;calculateTotal(amount: number): number {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return this.discount.apply(amount);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Usage
+        <br />
+        const invoice = new InvoiceProcessor(new PercentageDiscount());
+        <br />
+        console.log(invoice.calculateTotal(100)); // 90
+      </p>
+      <p class="comment">
+        Extend behavior via interfaces instead of modifying existing code. Use Discount interface instead of modifying Invoice directly.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">L - Liskov Substitution Principle (LSP)</h2>
+      <p class="comment">
+        Subtypes must be substitutable for their base types without altering the correctness of the program.
+        If a class B is a subclass of class A, then objects of type A should be replaceable with objects of type B without causing unexpected behavior.
+        If you have a Bird class with a Fly() method and create a subclass Penguin, which cannot fly, then Penguin violates LSP. A better design would be to have a FlyingBird and NonFlyingBird class.
+      </p>
+      <p class="code">
+        // ❌ Violates LSP: The Penguin subclass breaks expectations of the Bird class
+        <br />
+        class Bird {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fly(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Flying...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Penguin extends Bird {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fly(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;throw new Error("Penguins cannot fly!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // ✅ LSP Applied: Separate behaviors properly
+        <br />
+        abstract class BirdLSP {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;abstract move(): void;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class FlyingBird extends BirdLSP {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;move(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Flying...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class NonFlyingBird extends BirdLSP {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;move(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Walking...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Usage
+        <br />
+        const eagle = new FlyingBird();
+        <br />
+        eagle.move(); // "Flying..."
+        <br />
+        <br />
+        const penguin = new NonFlyingBird();
+        <br />
+        penguin.move(); // "Walking..."
+      </p>
+      <p class="comment">
+        Subclasses should not break the behavior of their base classes. Separate FlyingBird and NonFlyingBird instead of forcing Penguin into Bird.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">I - Interface Segregation Principle (ISP)</h2>
+      <p class="comment">
+        Clients should not be forced to depend on interfaces they do not use.
+        Instead of creating large, all-purpose interfaces, break them down into smaller, more specific ones so classes only implement what they actually need.
+        Instead of having a Worker interface with methods like work(), eat(), and sleep(), separate it into Workable and Eatable interfaces. This way, a robot class can implement only Workable without unnecessary methods.
+      </p>
+      <p class="code">
+        // ❌ Violates ISP: Robot is forced to implement eat() when it doesn't need to
+        <br />
+        interface Worker {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;eat(): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class HumanWorker implements Worker {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Working...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;eat(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Eating...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class RobotWorker implements Worker {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Working...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;eat(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;throw new Error("Robots don't eat!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // ✅ ISP Applied: Separate interfaces
+        <br />
+        interface Workable {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        interface Eatable {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;eat(): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Human implements Workable, Eatable {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Working...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;eat(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Eating...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class Robot implements Workable {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;work(): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log("Working...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Usage
+        <br />
+        const human = new Human();
+        <br />
+        human.work();
+        <br />
+        human.eat();
+        <br />
+        <br />
+        const robot = new Robot();
+        <br />
+        robot.work();
+      </p>
+      <p class="comment">
+        Interfaces should be small and specific. Separate Workable and Eatable instead of a bloated Worker interface.
+      </p>
+    </div>
+    <div class="block">
+      <h2 class="title">D - Dependency Inversion Principle (DIP)</h2>
+      <p class="comment">
+        High-level modules should not depend on low-level modules. Both should depend on abstractions.
+        Instead of tightly coupling classes, depend on abstractions (interfaces or abstract classes) to make the system more flexible and maintainable.
+        A DatabaseService class should depend on an IDatabase interface rather than a concrete MySQLDatabase class. This allows swapping the database implementation without modifying the service.
+      </p>
+      <p class="code">
+        // ❌ Violates DIP: High-level class is tightly coupled to a specific implementation
+        <br />
+        class MySQLDatabase {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;save(data: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Saving "${data}" to MySQL`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class UserService {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;private db: MySQLDatabase = new MySQLDatabase();
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;saveUser(name: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.db.save(name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // ✅ DIP Applied: Use an abstraction (interface) to decouple dependencies
+        <br />
+        interface Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;save(data: string): void;
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class MySQL implements Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;save(data: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Saving "${data}" to MySQL`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class MongoDB implements Database {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;save(data: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log(`Saving "${data}" to MongoDB`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        class UserServiceDIP {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;constructor(private db: Database) {}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;saveUser(name: string): void {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;this.db.save(name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        // Usage
+        <br />
+        const userService = new UserServiceDIP(new MongoDB());
+        <br />
+        userService.saveUser("Alice"); // Saving "Alice" to MongoDB
+      </p>
+      <p class="comment">
+        High-level modules should depend on abstractions, not concrete implementations. UserServiceDIP depends on a Database interface instead of a concrete MySQLDatabase.
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.nodejsdesignpatterns.com/">Node.js Design Patterns book</a>
+        <br />
+        <a target="_blank" href="https://refactoring.guru/">https://refactoring.guru/</a>
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
