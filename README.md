@@ -6,7 +6,7 @@ Although the name suggests otherwise, these documents are not meant for cheating
 They are easy-to-read, single-document manifestations of the many .txt files and saved articles with code snippets that I accumulated over the course of my career. I shared these documents with a few colleagues who found them useful and encouraged me to share them with the open source community.
 
 ## Usage
-When you open a file through GitLab’s interface, it only shows the source code. To see the formatted content, you’ll need to download the files and open them in your browser.
+When you open a file through GitLab’s interface, it only shows the source code. To see the formatted content, you’ll either need to download the files and open them in your browser or you can open them using this url: [https://it-cheat-sheets-21aa0a.gitlab.io/](https://it-cheat-sheets-21aa0a.gitlab.io/)
 
 ## Contributing
 Contributions and constructive criticism are always welcome. I'm sure I made mistakes while creating these documents, so if you find one — or if you think a certain topic could be approached in a better way — please let me know by sending a merge request, creating an issue, or shooting me a message.
