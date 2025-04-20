@@ -2932,15 +2932,22 @@
 
       <p class="code">
         -- Without a transaction (risky):
+        <br />
         UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
+        <br />
         UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
-
+        <br />
+        <br />
         -- Using a transaction (safe):
+        <br />
         START TRANSACTION;
-
+        <br />
+        <br />
         UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
+        <br />
         UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
-
+        <br />
+        <br />
         COMMIT;  -- Ensures both updates are saved together
       </p>
       <p class="comment">
@@ -3675,7 +3682,7 @@
         HAVING COUNT(*) > 5;
         <br />
         <br />
-        Using a CTE (better structure):
+        -- Using a CTE (better structure):
         <br />
         WITH ActiveDepartments AS (
         &nbsp;&nbsp;<br />
