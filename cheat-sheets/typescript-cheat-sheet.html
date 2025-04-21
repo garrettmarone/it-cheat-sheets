@@ -1234,6 +1234,92 @@
     </div>
 
     <div class="block">
+      <h2 class="title">Template literal types</h2>
+
+      <p class="code">
+        type World = "world";
+        <br />
+        type Greeting = `hello ${World}`;
+      </p>
+      <p class="comment">
+        Basic syntax.
+      </p>
+
+      <p class="code">
+        type Direction = "left" | "right";
+        <br />
+        type Move = `move-${Direction}`;
+        <br />
+        <br />
+        // Now Move is: "move-left" | "move-right"
+      </p>
+      <p class="comment">
+        Instead of manually defining both "move-left" and "move-right", you dynamically build them with a template.
+      </p>
+
+      <p class="code">
+        type Size = "small" | "medium" | "large";
+        <br />
+        type Color = "red" | "blue";
+        <br />
+        <br />
+        type Button = `btn-${Size}-${Color}`;
+        <br />
+        <br />
+        // Button: "btn-small-red" | "btn-small-blue" | "btn-medium-red" | ...
+      </p>
+      <p class="comment">
+        This creates combinations of all values from both Size and Color.
+      </p>
+
+      <p class="code">
+        type EventName&lt;T extends string&gt; = `on${Capitalize&lt;T&gt;}`;
+        <br />
+        type ButtonEvents = EventName&lt;"click" | "hover"&gt;;
+        <br />
+        // "onClick" | "onHover"          
+      </p>
+      <p class="comment">
+        You can combine template literal types with utility types or custom mapped types.
+      </p>
+
+      <p class="code">
+        type EventType = "onClick" | "onHover";
+        <br />
+        <br />
+        type ExtractEventName&lt;T&gt; = T extends `on${infer Name}` ? Name : never;
+          <br />
+          <br />
+        type NameOnly = ExtractEventName&lt;EventType&gt;;
+        <br />
+        // "Click" | "Hover"
+      </p>
+      <p class="comment">
+        You can also extract parts of a string using type inference with template literals (often in conditional types).
+        This is great for parsing patterns in string types.
+      </p>
+
+      <p class="code">
+        type Routes = "/home" | "/about";
+        <br />
+        <br />
+        function navigate(route: Routes) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;console.log(`Navigating to ${route}`);
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        navigate("/home"); // This works
+        <br />
+        navigate("/contact"); // Error: not in Routes
+      </p>
+      <p class="comment">
+        You can make functions type-safe using template literal types.
+      </p>
+    </div>
+
+    <div class="block">
       <h2 class="title">Mapped & Conditional types</h2>
 
       <p class="code">
@@ -2230,6 +2316,8 @@
         <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
         <br />
         <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br />
+        <a target="_blank" href="https://www.typescriptlang.org/">https://www.typescriptlang.org/</a>
         <br />
       </p>
     </div>
