@@ -4435,6 +4435,69 @@
       <p class="comment">
         For reading large files efficiently, use streams.
       </p>
+
+      <p class="code">
+        const fs = require('fs');
+        <br />
+        <br />
+        fs.copyFile('source.txt', 'destination.txt', (err) => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (err) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.error('An error occurred:', err);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log('File copied successfully!');
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        });
+      </p>
+      <p class="comment">
+        Copying a file. For big files it's better to use streams so the whole content of the file doesn't need to get loaded in the memory.
+      </p>
+
+      <p class="code">
+        const fs = require('fs');
+        <br />
+        <br />
+        const source = 'source.txt';
+        <br />
+        const destination = 'destination.txt';
+        <br />
+        <br />
+        fs.copyFile(source, destination, (copyErr) => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (copyErr) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.error('Error copying file:', copyErr);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;fs.unlink(source, (unlinkErr) => {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (unlinkErr) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.error('Error deleting source file:', unlinkErr);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('File moved successfully!');
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;});
+        &nbsp;&nbsp;<br />
+        });
+      </p>
+      <p class="comment">
+        Moving a file can be done by copying it first and then deleting the source.
+      </p>
+
     </div>
 
     <div class="block">
