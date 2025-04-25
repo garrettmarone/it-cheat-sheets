@@ -1005,6 +1005,74 @@
         Debouncing can be done with closures. The script above logs "Time off"
         if delay function is not called again within 1000 milliseconds.
       </p>
+
+      <p class="code">
+        function memoizeAsync(fn) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;const cache = new Map();
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return async function(...args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const key = JSON.stringify(args);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;if (cache.has(key)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Loading data from cache');
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return cache.get(key);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log('Fetching new data');
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const promise = fn(...args);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;cache.set(key, promise);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return promise;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;};
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        async function fetchData(url) {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;const res = await fetch(url);
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;if (!res.ok) throw new Error('Network response was not ok');
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;return res.json();
+        &nbsp;&nbsp;<br />
+        }
+        <br />
+        <br />
+        const memoizedFetchData = memoizeAsync(fetchData);
+        <br />
+        <br />
+        const postIds = [1, 1, 2, 3];
+        <br />
+        <br />
+        (async () => {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;for (let i = 0; i < postIds.length; i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const postId = postIds[i];
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;await memoizedFetchData(`https://jsonplaceholder.typicode.com/posts/${postId}`);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br />
+        })();
+      </p>
+      <p class="comment">
+        Memoization is another good example for the usefulness of closures.
+      </p>
     </div>
 
     <div class="block">
