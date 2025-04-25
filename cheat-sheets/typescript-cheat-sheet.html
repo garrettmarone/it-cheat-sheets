@@ -1084,6 +1084,21 @@
         You can force it using any, but this is risky.
         This can lead to unexpected behavior at runtime.
       </p>
+
+      <p class="code">
+        const user = {
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;name: "Alice",
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;age: 30,
+        &nbsp;&nbsp;<br />
+        } satisfies User;
+      </p>
+      <p class="comment">
+        With the as keyword TypeScript trusts you and may not warn about extra properties, or might lose the literal types ("Alice" becomes a string etc).
+        But using the satisfies keyword ensures that a value matches a specific type, but without changing the inferred type of that value.
+        It enforces shape, keeps literal types, detects extra properties and infers actual value types.
+      </p>
     </div>
 
     <div class="block">
