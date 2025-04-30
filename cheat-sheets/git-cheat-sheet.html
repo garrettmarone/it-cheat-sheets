@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git cheat sheet</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="block">
+      <h2 class="title">Basic setup</h2>
+
+      <p class="code">
+        git config --global user.name "Your Name"
+        <br />
+        git config --global user.email "you@example.com"        
+      </p>
+      <p class="comment">
+        This sets your identity.
+        Git uses this info to label your commits.
+        "--global" means it applies to all Git repos on your system.
+        You can override it in a specific repo using the same command without "--global".
+      </p>
+
+      <p class="code">
+        git config --list
+      </p>
+      <p class="comment">
+        Shows what info is currently set.
+      </p>
+
+      <p class="code">
+        git config user.name
+      </p>
+      <p class="comment">
+        Shows what's set for a specific key.
+      </p>
+
+      <p class="code">
+        git config --global core.editor "code --wait" # For VS Code
+        <br />
+        git config --global core.editor "nano" # For Nano
+        <br />
+        git config --global core.editor "vim" # For Vim        
+      </p>
+      <p class="comment">
+        This sets a default editor (optional).
+      </p>
+
+      <p class="code">
+        git config --global init.defaultBranch main
+      </p>
+      <p class="comment">
+        This sets up the default branch name (optional but recommended)
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Repository basics</h2>
+
+      <p class="code">
+        git init
+      </p>
+      <p class="comment">
+        This initializes a new Git repository.
+        It creates a .git/ directory in your project.
+        It doesn't affect your files, it just starts tracking changes from now on.
+        Use "git init -b main" if you want the initial branch to be main instead of master.
+      </p>
+
+      <p class="code">
+        git clone https://gitlab.com/davidvarga/it-cheat-sheets.git
+      </p>
+      <p class="comment">
+        Gets a full copy of a remote project (in this example from GitLab).
+        This automatically sets up the remote (usually named origin) and checks out the default branch.
+        You'll now have a working directory and a .git folder to manage changes.
+      </p>
+
+      <p class="code">
+        git rev-parse --is-inside-work-tree
+      </p>
+      <p class="comment">
+        Returns true if you are inside a Git repo.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Staging and committing</h2>
+
+      <p class="comment">
+        Think of Git like a three (plus one if you want to use a remote repository) stage process:
+        <br />
+        working directory → staging area → local repository → remote repository (optional)
+        <ul>
+          <li>working directory - where you edit files</li>
+          <li>staging area - where you say “I want to save this”</li>
+          <li>local repository - the actual snapshot that is saved</li>
+          <li>remote repository (optional) - the snapshot that is stored remotely (for example on GitLab, GitHub)</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        git status
+      </p>
+      <p class="comment">
+        Before doing anything, it's good to check the status of the repo.
+        Shows modified, new (untracked) and staged files.
+        It also tells you what Git is seeing and what it's ready to commit.
+      </p>
+
+      <p class="code">
+        git add index.html
+      </p>
+      <p class="comment">
+        This stages a specific file.
+        Staging means preparing your changes for commit.
+        Only staged files go into the next commit.
+      </p>
+
+      <p class="code">
+        git add .
+      </p>
+      <p class="comment">
+        This stages all changes (new, modified).
+      </p>
+
+      <p class="code">
+        git add src/
+      </p>
+      <p class="comment">
+        Stages a folder.
+      </p>
+
+      <p class="code">
+        git reset index.html
+      </p>
+      <p class="comment">
+        Unstages a file (useful if you change your mind).
+      </p>
+
+      <p class="code">
+        git commit -m "Add feature X"
+      </p>
+      <p class="comment">
+        This records changes to the repository.
+        <br />
+        <br />
+        A commit includes:
+        <ul>
+          <li>a unique SHA hash</li>
+          <li>author info</li>
+          <li>timestamp</li>
+          <li>commit message</li>
+          <li>a snapshot of the staged files</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        git commit -am "Update tracked files"
+      </p>
+      <p class="comment">
+        This skips staging for already tracked files.
+        It only works for modified files, not new (untracked) ones.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Viewing history</h2>
+
+      <p class="code">
+        git log
+      </p>
+      <p class="comment">
+        Shows the commit history, including:
+
+        <ul>
+          <li>commit hash (e.g., abc1234)</li>
+          <li>author</li>
+          <li>date</li>
+          <li>commit message</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        git log --oneline
+      </p>
+      <p class="comment">
+        Shows a quick overview of the commit history, including only the commit hash and message.
+      </p>
+
+      <p class="code">
+        git log --oneline --graph --all
+      </p>
+      <p class="comment">
+        This adds a visual branch/tree graph.
+        It's useful when working with multiple branches.
+      </p>
+
+      <p class="code">
+        git log index.html
+      </p>
+      <p class="comment">
+        Shows commits that affected a specific file.
+      </p>
+
+      <p class="code">
+        git diff
+      </p>
+      <p class="comment">
+        Shows unstaged changes.
+      </p>
+
+      <p class="code">
+        git diff --staged
+      </p>
+      <p class="comment">
+        Shows staged changes.
+      </p>
+
+      <p class="code">
+        git diff &lt;commit-hash&gt;..&lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        Shows changes between commits.
+        If you put "--name-only" at the end of the command it only shows what files were changed, not what changed in their contents.
+      </p>
+
+      <p class="code">
+        git blame index.html
+      </p>
+      <p class="comment">
+        Shows who last changed each line.
+        It annotates each line with the commit and author that last touched it.
+      </p>
+
+      <p class="code">
+        git show &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        Shows the full diff and metadata for a specific commit.
+      </p>
+
+      <p class="code">
+        git log --follow &lt;file-name&gt;
+      </p>
+      <p class="comment">
+        This shows the history of renames and moves.
+      </p>
+
+      <p class="code">
+        git log -S "text to search"
+      </p>
+      <p class="comment">
+        This searches the Git history for changes that added or removed a specific string of text.
+        It doesn't just search commit messages, it looks inside the actual code changes.
+        Useful for finding out when a specific piece of code was added or removed.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Branches</h2>
+
+      <p class="code">
+        git branch
+      </p>
+      <p class="comment">
+        Lists all local branches.
+        Shows the current branch with an asterisk (*).
+      </p>
+
+      <p class="code">
+        git branch -a
+      </p>
+      <p class="comment">
+        Shows all branches (local and remote).
+      </p>
+
+      <p class="code">
+        git branch &lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        This creates a new branch from the current branch but doesn't switch to it.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br />
+        git checkout -b &lt;branch-name&gt;
+        <br />
+        <br />
+        // Method 2
+        <br />
+        git switch -c &lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Creates a branch from the current branch and switches to it in one step.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br />
+        git checkout &lt;branch-name&gt;
+        <br />
+        <br />
+        // Method 2
+        <br />
+        git switch &lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Switches the current branch.
+      </p>
+
+      <p class="code">
+        git checkout -
+      </p>
+      <p class="comment">
+        This switches back to the previous branch.
+      </p>
+
+      <p class="code">
+        // Rename current branch
+        <br />
+        git branch -m &lt;new-branch-name&gt;
+        <br />
+        <br />
+        // Rename another branch
+        <br />
+        git branch -m &lt;old-branch-name&gt; &lt;new-branch-name&gt;
+      </p>
+      <p class="comment">
+        Renames a branch.
+      </p>
+
+      <p class="code">
+        // Safe delete (only if the branch is fully merged)
+        <br />
+        git branch -d &lt;branch-name&gt;
+        <br />
+        <br />
+        // Force delete
+        <br />
+        git branch -D &lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Deletes a branch.
+      </p>
+
+      <p class="code">
+        git merge &lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Merges another branch into current one.
+        You should make sure you're on the branch you want to merge into.
+        It can cause merge conflicts if changes overlap.
+      </p>
+
+      <p class="code">
+        git checkout -b &lt;branch-name&gt; origin/&lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Tracks a remote branch.
+        It tells Git to connect a local branch to a remote branch, so that it knows where to pull from and push to.
+        This command creates a new local branch: &lt;branch-name&gt; and at the same time it sets it to track the remote origin/&lt;branch-name&gt;.
+        Now when you type "git pull", it should pull from origin/&lt;branch-name&gt; and when you type "git push", it will push to the same remote branch without needing extra info.
+      </p>
+      
+      <p class="code">
+        git branch -vv
+      </p>
+      <p class="comment">
+        Shows the tracked branches.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Remote repos</h2>
+
+      <p class="code">
+        git remote add origin https://gitlab.com/davidvarga/it-cheat-sheets.git
+      </p>
+      <p class="comment">
+        Adds a remote repository.
+        "origin" is the default name for the remote, you can change it to anything.
+      </p>
+
+      <p class="code">
+        git remote remove origin
+      </p>
+      <p class="comment">
+        Removes a remote.
+      </p>
+
+      <p class="code">
+        git remote -v
+      </p>
+      <p class="comment">
+        Shows remote URLs.
+      </p>
+
+      <p class="code">
+        git fetch
+      </p>
+      <p class="comment">
+        Fetches remote changes (no merge).
+        It downloads changes but does not apply them.
+        It's useful for reviewing changes before merging
+      </p>
+
+      <p class="code">
+        git pull
+      </p>
+      <p class="comment">
+        Pulls changes from remote.
+        Fetches and merges changes from the tracked remote branch.
+      </p>
+
+      <p class="code">
+        git clone https://gitlab.com/davidvarga/it-cheat-sheets.git
+      </p>
+      <p class="comment">
+        Clones a remote repository.
+        It copies the whole repo, including history and branches and automatically sets up origin remote
+      </p>
+
+      <p class="code">
+        git push origin main
+        <br />
+        <br />
+        // For first time pushing
+        <br />
+        git push -u origin main
+      </p>
+      <p class="comment">
+        Pushes local branch to remote.
+        First, "push -u" sets the upstream (tracking relationship).
+        Next time, you can just do "git push".
+      </p>
+
+      <p class="code">
+        git push -u origin new-feature
+      </p>
+      <p class="comment">
+        This pushes a new branch to remote.
+        It uploads the branch and sets tracking.
+        Now you can just run "git push" and "git pull" from that branch.
+      </p>
+
+      <p class="code">
+        git branch -r
+      </p>
+      <p class="comment">
+        Lists all remote branches.
+      </p>
+
+      <p class="code">
+        git remote rename oldname newname
+      </p>
+      <p class="comment">
+        Renames a remote.
+      </p>
+
+      <p class="code">
+        git push origin main --force
+        <br />
+        <br />
+        // Typical usecase
+        <br />
+        git push -f origin &lt;commit-hash-you-want-to-force&gt;:&lt;branch-name&gt;
+      </p>
+      <p class="comment">
+        Forcibly pushes the local main branch to the remote (e.g., GitLab), overwriting the remote branch, even if the remote has commits that aren't in the local branch.
+        It can be dangerous because if someone else has pushed changes to origin/main that you don't have this will erase their work from the remote repo.
+        It's useful when you pushed a commit that you want to remove like it never existed.
+      </p>
+
+      <p class="code">
+        git remote update --prune
+      </p>
+      <p class="comment">
+        This fetches updates from all remotes (like git fetch --all) and then removes (prunes) references to any remote-tracking branches that no longer exist on the remote.
+        It's useful when you developed a feature, pushed it to remote, merged it into the main branch and deleted the branch on the remote repository and now you want to clean up.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Undoing things</h2>
+
+      <p class="code">
+        // Method 1
+        <br />
+        git checkout -- index.html
+        <br />
+        <br />
+        // Method 2
+        <br />
+        git restore index.html
+      </p>
+      <p class="comment">
+        If you haven't staged a file yet this reverts it to the last committed version.
+        This completely discards changes. They're gone unless saved elsewhere.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br />
+        git reset index.html
+        <br />
+        <br />
+        // Method 2
+        <br />
+        git restore --staged index.html
+      </p>
+      <p class="comment">
+        Once you staged a file you can use this to unstage it.
+        It keeps the changes.
+      </p>
+
+      <p class="code">
+        git commit --amend
+      </p>
+      <p class="comment">
+        This way you can modify the last commit.
+        It opens your editor to change the message.
+        Adds new staged changes too
+      </p>
+
+      <p class="code">
+        git reset --soft HEAD~1
+      </p>
+      <p class="comment">
+        This undoes the last commit (but keeps changes).
+        It moves HEAD back one commit.
+        Changes go to staging area.
+        It's useful when you committed tol early and want to go back, but till want everything staged and ready to re-commit.
+      </p>
+
+      <p class="code">
+        git reset --mixed HEAD~1
+      </p>
+      <p class="comment">
+        Undoes the last commit (and unstage changes).
+        Changes stay in working directory.
+        Useful when you want to undo the last commit and review your changes before you stage again.
+      </p>
+
+      <p class="code">
+        git reset --hard HEAD~1
+      </p>
+      <p class="comment">
+        Undoes the last commit completely.
+        This removes commit and file changes as well.
+      </p>
+
+      <p class="code">
+        git reset --hard &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        This puts the branch back to a specific commit.
+      </p>
+
+      <p class="code">
+        git checkout &lt;commit-hash&gt;
+        <br />
+        git checkout -b feature/from-old-commit
+      </p>
+      <p class="comment">
+        This makes Git move HEAD to point to a specific commit and then creates a new branch from that commit.
+        It's great for safe experimenting, inspecting old versions of the code, testing something in an earlier state, starting a bugfix or new branch from a past point and recovering lost work (combined with "git reflog").
+      </p>
+
+      <p class="code">
+        git reflog
+      </p>
+      <p class="comment">
+        Shows all recent HEAD movements (even deleted commits).
+        Its useful to recover things you thought were gone.
+      </p>
+
+      <p class="code">
+        git revert &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        Creates a new commit that undoes the changes from an earlier one.
+        Safe for public history.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Merge</h2>
+
+      <p class="code">
+        git checkout main
+        <br />
+        git merge feature-branch
+      </p>
+      <p class="comment">
+        This is a basic merge.
+        It takes the changes from feature-branch and integrates them into main.
+      </p>
+
+      <p class="code">
+        // Merge conflict message
+        <br />
+        CONFLICT (content): Merge conflict in index.html
+        <br />
+        <br />
+        // Open index.html and look for
+        <br />
+        <<<<<<< HEAD
+        <br />
+        Current changes in main
+        <br />
+        =======
+        <br />
+        Changes in feature-branch
+        <br />
+        >>>>>>> feature-branch
+        <br />
+        <br />
+        // After manually resolving the conflict:
+        <br />
+        git add index.html
+        <br />
+        git commit
+      </p>
+      <p class="comment">
+        Sometimes Git can't decide how to merge files automatically (e.g., same line edited in both branches).
+        So you need to manually resolve the conflicts.
+      </p>
+
+      <p class="code">
+        git merge --abort
+      </p>
+      <p class="comment">
+        If you're in the middle of a merge conflict and want to abandon merging you can use this.
+      </p>
+
+      <p class="code">
+        git merge feature-branch -m "Merge feature-branch into main"
+      </p>
+      <p class="comment">
+        Adds a custom merge message.
+      </p>
+
+      <p class="code">
+        git merge --no-commit --no-ff feature-branch
+      </p>
+      <p class="comment">
+        This applies the merge without committing it.
+        Useful to test for conflicts before finalizing.
+      </p>
+
+      <p class="code">
+        git merge --no-ff feature-branch
+      </p>
+      <p class="comment">
+        Forces Git to always create a merge commit, even if a fast-forward is possible.
+        It ensures every merge is visible in the history, keeps a clear record of when features were integrated and helps reviewing or reverting grouped changes later.
+      </p>
+
+      <p class="code">
+        git merge --squash feature-branch
+        <br />
+        git commit -m "Add feature in one clean commit"        
+      </p>
+      <p class="comment">
+        This combines all commits from a branch into a single commit, but doesn't create a merge commit or record the branch merge.
+        It keeps the history clean and minimal.
+        It's ideal for merging work-in-progress feature branches with messy commit logs and useful in open-source or PR-based workflows where you want 1 commit / 1 feature.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Rebase</h2>
+
+      <p class="code">
+        git checkout feature
+        <br />
+        git rebase main
+        <br />
+        <br />
+        // Or from the main branch
+        <br />
+        git rebase feature
+      </p>
+      <p class="comment">
+        This is a basic rebase flow.
+        <br />
+        During this git:
+        <ul>
+          <li>moves your branch tip temporarily aside</li>
+          <li>rewinds to the point where feature branched off main</li>
+          <li>applies commits from feature brancch on top of commits in main branch</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        // This is cleaner
+        <br />
+        git fetch origin
+        <br />
+        git rebase origin/main
+        <br />
+        <br />
+        // Than this
+        <br />
+        git merge origin/main
+      </p>
+      <p class="comment">
+        To keep a branch updated, it's cleaner to do rebase than to do merge.
+      </p>
+
+      <p class="code">
+        git rebase -i HEAD~3
+      </p>
+      <p class="comment">
+        This is an interactive rebase.
+        Using this Git temporarily removes the last 3 commits, reapplies them one by one, giving you a chance to change each step, and if you change anything (e.g., squashing commits), the resulting commits will have new hashes, meaning the branch history is now rewritten.
+        Useful for cleaning up the commit history.
+      </p>
+
+      <p class="code">
+        // After fixing a conflict
+        <br />
+        git add index.html
+        <br />
+        git rebase --continue
+        <br />
+        <br />
+        // Or you can cancel it
+        <br />
+        git rebase --abort
+      </p>
+      <p class="comment">
+        During a conflict Git will stop and let you fix the issues.
+        After the issues have been resolved you can add your changes and continue or about the rebase process.
+      </p>
+
+      <p>
+        Rebase carefully, especially with shared branches.
+        Because rebase rewrites commit history, you should never rebase commits that have been pushed to shared/public branches unless you're 100% sure everyone is on the same page.
+        If you do, others might get conflicts when they pull.
+      </p>
+
+      <p>
+        The difference between merge and rebase is:
+        <ul>
+          <li>git merge: combines two branches by creating a new merge commit, preserving the full history and showing when and where branches diverged and came together.</li>
+          <li>git rebase: moves your commits to start on top of another branch, creating a linear, cleaner history by rewriting commit history, but it's riskier if used on shared branches.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Cherry-pick</h2>
+
+      <p class="code">
+        git cherry-pick &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        This applies one commit to the current branch by creating a new commit with the same changes (but a different hash) without merging or rebasing a whole branch.
+      </p>
+
+      <p class="code">
+        // Add modified files after conflicts are resolved
+        <br />
+        git add index.html
+        <br />
+        <br />
+        // Then continue the process
+        <br />
+        git cherry-pick --continue
+      </p>
+      <p class="comment">
+        If the commit conflicts with the current code Git will pause and ask you to fix the conflict.
+      </p>
+
+      <p class="code">
+        git cherry-pick --abort
+      </p>
+      <p class="comment">
+        If something goes wrong this is how you can abort the process.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Stash</h2>
+
+      <p class="code">
+        git stash
+      </p>
+      <p class="comment">
+        This saves any changes in tracked files, clears them from the working directory and leaves you with a clean state but keeps changes hidden in the stash list, so you can come back to them later.
+      </p>
+
+      <p class="code">
+        git stash list
+      </p>
+      <p class="comment">
+        Lists all stashes.
+      </p>
+
+      <p class="code">
+        // Restore all changes
+        <br />
+        git stash apply
+        <br />
+        <br />
+        // Restore only a specific change
+        <br />
+        git stash apply stash@{1}
+      </p>
+      <p class="comment">
+        This restores the changes, but keeps the stash in the list.
+      </p>
+
+      <p class="code">
+        git stash pop
+      </p>
+      <p class="comment">
+        Same as apply, but removes it from the stash list.
+      </p>
+
+      <p class="code">
+        git stash push -m "styling users page"
+      </p>
+      <p class="comment">
+        Saves with a name.
+      </p>
+
+      <p class="code">
+        git stash drop stash@{0}
+      </p>
+      <p class="comment">
+        Deletes a specific stash entry.
+      </p>
+
+      <p class="code">
+        git stash clear
+      </p>
+      <p class="comment">
+        Clears all stashes.
+      </p>
+
+      <p class="code">
+        git stash -u # or --include-untracked
+        <br />
+        <br />
+        // Include ignored files
+        <br />
+        git stash -a # or --all
+      </p>
+      <p class="comment">
+        By default, stash doesn't include untracked files.
+        This saves everything.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Bisect</h2>
+
+      <p class="code">
+        git bisect start
+      </p>
+      <p class="comment">
+        Start bisecting, meaning that Git will perform a binary search between your commits to find a bug.
+      </p>
+
+      <p class="code">
+        git bisect bad
+      </p>
+      <p class="comment">
+        This marks the current commit bad.
+        If the issue exists in the current state of the branch use this.
+      </p>
+
+      <p class="code">
+        git bisect bad &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        If the issue exists in a commit created previouly, specify the hash of it.
+      </p>
+
+      <p class="code">
+        git bisect good &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        This sets the last commit where the bug didn't exist yet.
+      </p>
+
+      <p class="code">
+        // If the current commit has the bug
+        <br />
+        git bisect bad
+        <br />
+        <br />
+        // If the current commit does not have the bug
+        <br />
+        git bisect good 
+      </p>
+      <p class="comment">
+        Test if the bug exists in the commit Git picked and let Git know.
+      </p>
+
+      <p class="comment">
+        Git keeps narrowing down the range with each answer until it says:
+        <br />
+        "&lt;commit-hash&gt; is the first bad commit"
+      </p>
+
+      <p class="code">
+        git bisect reset
+      </p>
+      <p class="comment">
+        Once you found the bug this will take you back to where you were before.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Hooks</h2>
+
+      <p class="code">
+        pre-commit.sample
+        <br />
+        commit-msg.sample
+        <br />
+        pre-push.sample
+      </p>
+      <p class="comment">
+        Every Git repository has a hidden .git/hooks/ folder, inside of it there are a bunch of sample hook files like these.
+        To activate one, remove the .sample extension and make sure the file is executable.
+        Hooks are just executable scripts, they can be written in Bash, Python, etc.
+      </p>
+
+      <p>Common hooks are:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Hook Name</th>
+            <th>When It Runs</th>
+            <th>Typical Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>pre-commit</code>
+            </td>
+            <td>Before a commit is created</td>
+            <td>Run tests, lint code, block bad commits</td>
+          </tr>
+          <tr>
+            <td>
+              <code>commit-msg</code>
+            </td>
+            <td>After the commit message is entered</td>
+            <td>Check message format (e.g., require ticket numbers)</td>
+          </tr>
+          <tr>
+            <td>
+              <code>pre-push</code>
+            </td>
+            <td>Before pushing to a remote repository</td>
+            <td>Run tests, prevent bad pushes</td>
+          </tr>
+          <tr>
+            <td>
+              <code>post-merge</code>
+            </td>
+            <td>After a merge happens</td>
+            <td>Install dependencies, re-run builds</td>
+          </tr>
+          <tr>
+            <td>
+              <code>pre-rebase</code>
+            </td>
+            <td>Before a rebase starts</td>
+            <td>Warn about rebasing protected branches</td>
+          </tr>
+        </tbody>
+      </table>      
+
+      <p class="code">
+        #!/bin/bash
+        <br />
+        <br />
+        echo "Running pre-commit checks..."
+        <br />
+        npm run lint
+        <br />
+        if [ $? -ne 0 ]; then
+        <br />
+        &nbsp;&nbsp;echo "Linting failed! Commit aborted."
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;exit 1
+        &nbsp;&nbsp;<br />
+        fi        
+      </p>
+      <p class="comment">
+        This is an example of a pre-commit hook.
+        You need to create a ".git/hooks/pre-commit" file with this content, make it executable and Git will run it automatically.
+        Git blocks the commit if the code doesn't pass formatting.
+      </p>
+
+      <p class="code">
+        // Create a directory in the repo for shared hook scripts
+        <br />
+        mkdir .githooks
+        <br />
+        <br />
+        // Configure Git to use the custom hooks path
+        <br />
+        git config core.hooksPath .githooks
+        <br />
+        <br />
+        // Make sure scripts are executable
+        <br />
+        chmod +x .githooks/*
+        <br />
+        <br />
+        // Commit the hooks
+        <br />
+        git add .githooks
+        <br />
+        git commit -m "Add shared Git hooks"
+        <br />
+        <br />
+        // When someone else clones the repo, they also need to configure Git to use the custom hooks
+        <br />
+        git config core.hooksPath .githooks
+      </p>
+      <p class="comment">
+        Hooks are local meaning that they are not shared automatically when someone clones the repo.
+        This issue can be solved by using shared hooks directories or tools like Husky (for JavaScript projects).
+      </p>
+
+      <p class="comment">
+        Hooks can slow down workflows if overused (for example running 5-minute tests on every commit).
+        Since they're local, make sure to document the right hook usage in README.md unless the setup is automated.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Submodules</h2>
+
+      <p class="code">
+        git submodule add https://github.com/example/library.git libs/library
+      </p>
+      <p class="comment">
+        This clones the external repo into libs/library directory and records the submodule info into the .gitmodules file and the main repo's index.
+        This way you can embed one repository as a folder inside another one, but manage it independently.
+      </p>
+
+      <p class="code">
+        git clone https://gitlab.com/davidvarga/it-cheat-sheets.git
+        <br />
+        git submodule update --init --recursive
+      </p>
+      <p class="comment">
+        When you clone a repo that has submodules, you need to initialize and fetch them.
+        "--recursive" pulls nested submodules if there's any.
+      </p>
+
+      <p class="code">
+        // From the submodule
+        <br />
+        cd libs/library
+        <br />
+        git pull origin main
+        <br />
+        <br />
+        // From the parent repo
+        <br />
+        git submodule update --remote
+      </p>
+      <p class="comment">
+        When the submodule repo has new changes this pulls and updates submodules.
+      </p>
+
+      <p class="code">
+        git add libs/library
+        <br />
+        git commit -m "Update submodule to latest commit"        
+      </p>
+      <p class="comment">
+        If you update a submodule (e.g., checkout a newer commit), you need to commit the new reference in the main repo.
+        The main repo only tracks the commit pointer and not the full history.
+      </p>
+
+      <p class="code">
+        git submodule deinit libs/library
+        <br />
+        git rm libs/library
+        <br />
+        rm -rf .git/modules/libs/library
+      </p>
+      <p class="comment">
+        Removes a submodule.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Subtrees</h2>
+
+      <p class="code">
+        git subtree add --prefix=libs/library https://github.com/example/library.git main --squash
+      </p>
+      <p class="comment">
+        This downloads the code and commits it directly into your project.
+        It lets you embed the full history of one repository inside another repository, no extra management, no separate clone, no special commands needed for users.
+        It's a full copy, not just a pointer like submodules.
+        "--prefix" defines where the repo's files go to.
+        "--squash" condenses the external repo's history into a single commit (optional, you can omit "--squash" if you want the full history).
+      </p>
+
+      <p class="code">
+        git subtree pull --prefix=libs/library https://github.com/example/library.git main --squash
+      </p>
+      <p class="comment">
+        Merges the new changes into the folder.
+      </p>
+
+      <p class="code">
+        git subtree push --prefix=libs/library https://github.com/example/library.git main
+      </p>
+      <p class="comment">
+        This pushes local changes back to the original repo.
+      </p>
+
+      <p class="comment">
+        Subtrees are simpler and more robust for many use cases than submodules, especially if you want teams to just "git clone" and start working immediately.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Worktrees</h2>
+
+      <p class="code">
+        git worktree add ../feature-x feature-x
+      </p>
+      <p class="comment">
+        This checks out branch "feature-x" into a new folder "../feature-x".
+        If "feature-x" doesn't exist yet Git creates it.
+        Now there are two folders, the original repo (maybe on main) and the new worktree (on feature-x).
+        This is useful for creating additional worktrees from a repository instead of having multiple clones.
+        <br />
+        <br />
+        This way you can:
+        <ul>
+          <li>Work on two (or more) branches at the same time without switching back and forth.</li>
+          <li>Run different versions of the same project side-by-side (e.g., main vs feature-x).</li>
+          <li>Test or debug something quickly without messing up your current working state.</li>
+          <li>Save disk space (because worktrees share the Git object database).</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        git worktree list
+      </p>
+      <p class="comment">
+        Lists all worktrees.
+      </p>
+
+      <p class="code">
+        git worktree remove ../feature-x
+      </p>
+      <p class="comment">
+        This unregisters the worktree from git, but you have to manually delete the folder if you want to.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Reflog</h2>
+
+      <p class="code">
+        git reflog
+      </p>
+      <p class="comment">
+        This shows a log of where the HEAD and branch references have been, including commits that might have been "lost" due to resets, rebases, or checkouts.
+        Even if a commit is no longer part of the visible history (e.g., you did "git reset" or deleted a branch), Git still knows it existed and reflog is how to find it.
+        It's like a private undo history for your local repo only.
+        <br />
+        <br />
+        Each entry shows:
+        <ul>
+          <li>A reference number: HEAD@{0} (most recent), HEAD@{1} (before that), etc.</li>
+          <li>What happened: a commit, a rebase, a reset, a checkout, etc.</li>
+          <li>The commit hash you can use to recover from</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        git reflog
+        <br />
+        git checkout &lt;commit-hash&gt;
+        <br />
+        <br />
+        // Another Method
+        <br />
+        git reset --hard HEAD@{2}
+      </p>
+      <p class="comment">
+        After a "git reset --hard" lost changes can be recovered with reflog like this.
+      </p>
+
+      <p class="code">
+        git reflog
+        <br />
+        git reset --hard HEAD@{before-rebase}
+      </p>
+      <p class="comment">
+        This undoes a mistaken rebase.
+      </p>
+
+      <p class="code">
+        git reflog
+        <br />
+        git checkout -b recovered-branch &lt;commit-hash&gt;
+      </p>
+      <p class="comment">
+        This restores a deleted branch.
+      </p>
+
+      <p class="code">
+        git reflog expire --expire=now --all
+        <br />
+        git gc --prune=now        
+      </p>
+      <p class="comment">
+        Reflog is local and temporary.
+        It eventually expires (default: 90 days).
+        This clears it manually.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Ignoring files</h2>
+
+      <p class="code">
+        # Ignore OS files
+        <br />
+        .DS_Store
+        <br />
+        Thumbs.db
+        <br />
+        <br />
+        # Ignore logs
+        <br />
+        *.log
+        <br />
+        <br />
+        # Ignore compiled output
+        <br />
+        /dist
+        <br />
+        /build
+        <br />
+        *.o
+        <br />
+        *.class
+        <br />
+        <br />
+        # Ignore environment files
+        <br />
+        .env
+        <br />
+        *.key
+        <br />
+        <br />
+        # Ignore dependencies
+        <br />
+        node_modules/
+        <br />
+        vendor/
+        <br />
+        <br />
+        # Ignore IDEs/editors
+        <br />
+        .vscode/
+        <br />
+        .idea/
+        <br />
+        *.swp
+      </p>
+      <p class="comment">
+        This is an example of a .gitignore file.
+        It tells Git which files and folders to ignore, meaning that Git will not show these files as untracked, and won't let you accidentally commit them.
+        These files can be placed to the root of the repository and also in the subfolders.
+      </p>
+
+      <p class="code">
+        git rm --cached index.html
+      </p>
+      <p class="comment">
+        If a file is already committed Git won't ignore it just because now it's added to .gitignore, but this command will make Git stop tracking it and .gitignore will prevent it from being re-added.
+      </p>
+
+      <p class="comment">
+        Pattern rules of .gitignore files:
+        <ul>
+          <li>*.log : Ignore all .log files</li>
+          <li>build/ : Ignore the whole build folder</li>
+          <li>/config.json : Ignore that file only at repo root</li>
+          <li>!important.log : Don't ignore this specific file (negation)</li>
+          <li>**/temp/ : Ignore all temp/ dirs anywhere recursively</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        # Ignore everything in wp-content
+        <br />
+        wp-content/*
+        <br />
+        # Allow plugins directory
+        <br />
+        !wp-content/plugins/
+        <br />
+        # Ignore everything inside plugins
+        <br />
+        wp-content/plugins/*
+        <br />
+        # Allow my-custom-* plugins
+        <br />
+        !wp-content/plugins/my-custom-*/
+      </p>
+      <p class="comment">
+        The rules in this example are going to ignore everything in the wp-content directory except all the directories in "wp-content/plugins/" with names starting as "my-custom-".
+      </p>
+
+      <p class="code">
+        git config --global core.excludesfile ~/.gitignore_global
+      </p>
+      <p class="comment">
+        This creates a global .gitignore file for the whole system (e.g., ignore .DS_Store everywhere).
+      </p>
+
+      <p class="code">
+        git status --ignored
+        <br />
+        <br />
+        // Or to check a specific file
+        <br />
+        git check-ignore -v directory1/directory2/index.html
+      </p>
+      <p class="comment">
+        This shows what's being ignored in the repository.
+      </p>
+
+      <p class="comment">
+        Git also supports a local-only ignore file located at ".git/info/exclude" that behaves like .gitignore, but it's not committed.
+        It's great for local custom ignore rules.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Tags</h2>
+
+      <p class="code">
+        git tag v1.0.0
+      </p>
+      <p class="comment">
+        This tags the current commit, no extra metadata.
+        Tags point to a specific commit, just like branches, but they don't move. They're typically used for things like versioning (e.g., v1.0.0), marking milestones (beta, release-candidate, production), bookmarking stable commits.
+      </p>
+
+      <p class="code">
+        git tag -a v1.0.0 -m "Release version 1.0.0"
+      </p>
+      <p class="comment">
+        Stores metadata: tagger's name, date, message, and GPG signature (optional).
+        Recommended for releases.
+      </p>
+
+      <p class="code">
+        git tag
+        <br />
+        <br />
+        // View a specific tag
+        <br />
+        git show v1.0.0
+      </p>
+      <p class="comment">
+        Lists tags.
+      </p>
+
+      <p class="code">
+        git tag -a v0.9.0 &lt;commit-hash&gt; -m "Older release"
+      </p>
+      <p class="comment">
+        This tags a previous commit.
+      </p>
+
+      <p class="code">
+        git push origin --tags
+        <br />
+        <br />
+        // Push a specific tag
+        <br />
+        git push origin v1.0.0
+      </p>
+      <p class="comment">
+        By default "git push" doesn't push tags, so it needs to be manually defined.
+      </p>
+
+      <p class="code">
+        // Locally
+        <br />
+        git tag -d v1.0.0
+        <br />
+        <br />
+        // Remotely
+        <br />
+        git push origin --delete tag v1.0.0
+      </p>
+      <p class="comment">
+        Deletes tags.
+      </p>
+
+      <p class="code">
+        git checkout v1.0.0
+      </p>
+      <p class="comment">
+        This moves the HEAD to the commit pointed to by the tag v1.0.0, but you're not on a branch anymore.
+        This puts you in what's called a "detached HEAD" state, which means that normally, HEAD points to the tip of a branch (like main, dev, etc.).
+        But when you checkout a tag, HEAD points directly to a commit, not a branch.
+        It's like saying: "Show me what the repo looked like at that exact moment in history."
+        It lets you view the code, build or test it and even make changes and commit (temporarily) but any new commits won't belong to any branch unless you explicitly create one.
+      </p>
+
+      <p class="code">
+        git checkout v1.0.0
+        <br />
+        git checkout -b hotfix/v1.0.1
+      </p>
+      <p class="comment">
+        In this example you checkout to tag v1.0.0, so you can inspect or debug it and create a hotfix based on it.
+        It creates a proper branch that you can safely commit.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Cleaning up</h2>
+
+      <p class="code">
+        git clean -n
+      </p>
+      <p class="comment">
+        Shows what would be deleted (safe preview).
+      </p>
+
+      <p class="code">
+        // Remove untracked files
+        <br />
+        git clean -f
+        <br />
+        <br />
+        // Also remove untracked directories
+        <br />
+        git clean -fd
+        <br />
+        <br />
+        // Also remove ignored files
+        <br />
+        git clean -xfd
+      </p>
+      <p class="comment">
+        This removes files and directories that are not tracked by Git (i.e., not staged or committed).
+      </p>
+
+      <p class="code">
+        git reset --hard
+        <br />
+        git clean -fd
+      </p>
+      <p class="comment">
+        Discards all changes to tracked files, reset to the last commit and cleans the workspace.
+      </p>
+
+      <p class="code">
+        // List them
+        <br />
+        git stash list
+        <br />
+        <br />
+        // Remove one
+        <br />
+        git stash drop stash@{0}
+        <br />
+        <br />
+        // Remove all stashes
+        <br />
+        git stash clear
+      </p>
+      <p class="comment">
+        Cleans up stashes.
+      </p>
+
+      <p class="code">
+        git gc
+      </p>
+      <p class="comment">
+        Git stores all kinds of history and metadata. Over time your repo can get bloated. gc (garbage collection) compresses and cleans internal data.
+        It's worth to run it occasionally or after deleting branches, large files, or rebasing.
+      </p>
+    </div>
+    
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br />
+        <a target="_blank" href="https://dev.to/">https://dev.to/</a>
+        <br />
+        <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br />
+        <a target="_blank" href="https://git-scm.com/docs">https://git-scm.com/docs</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
