@@ -22,11 +22,26 @@
       }
 
       .code {
+        position: relative;
         background-color: rgba(255, 255, 255, 0.2);
         margin-bottom: 0;
         padding: 5px;
         overflow-x: auto;
         white-space: nowrap;
+        --scroll-offset: 0px;
+      }
+
+      .code::after {
+        display: none;
+        content: "📋";
+        position: absolute;
+        top: 0;
+        right: var(--scroll-offset);;
+        cursor: pointer;
+      }
+
+      .code:hover::after {
+        display: block;
       }
 
       .comment {
@@ -6101,5 +6116,34 @@
         GNU General Public License v3.0 or later
       </p>
     </div>
+
+    <script>
+      // Click-to-copy click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('code')) return;
+
+        const boxWidth = event.target.offsetWidth;
+        const clickedPositionX = event.layerX;
+        if (clickedPositionX < boxWidth - 20) return;
+        
+        const clickedPositionY = event.layerY;
+        if (clickedPositionY > 20) return;
+
+        let processedInnerText = event.target.innerText;
+        // Remove all non-breaking space character
+        processedInnerText = processedInnerText.replaceAll(" ", " ");
+        // Remove trailing white space characters
+        processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
+
+        navigator.clipboard.writeText(processedInnerText);
+      });
+
+      // Click-to-copy icon reposition on scroll
+      document.querySelectorAll('p.code').forEach(function(item) {
+        item.addEventListener('scroll', function(event) {
+          event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
+        });
+      });
+    </script>
   </body>
 </html>
