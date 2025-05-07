@@ -21,6 +21,18 @@
         box-sizing: border-box;
       }
 
+      h2.title {
+        position: relative;
+        cursor: pointer;
+        padding-right: 40px;
+      }
+
+      h2.title::after {
+        content: "🔗";
+        position: absolute;
+        margin-left: 10px;
+      }
+
       .code {
         position: relative;
         background-color: rgba(255, 255, 255, 0.2);
@@ -77,12 +89,12 @@
   </head>
 
   <body>
-    <div class="block">
+    <div class="block" id="select">
       <h2 class="title">SELECT</h2>
 
       <p class="code">
         SELECT *
-        <br />
+        <br>
         FROM employees;
       </p>
       <p class="comment">
@@ -91,7 +103,7 @@
 
       <p class="code">
         SELECT first_name, last_name, salary
-        <br />
+        <br>
         FROM employees;
       </p>
       <p class="comment">
@@ -101,9 +113,9 @@
 
       <p class="code">
         SELECT *
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         WHERE department = 'IT';
       </p>
       <p class="comment">
@@ -113,9 +125,9 @@
 
       <p class="code">
         SELECT first_name, salary
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         ORDER BY salary DESC;
       </p>
       <p class="comment">
@@ -125,9 +137,9 @@
 
       <p class="code">
         SELECT *
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         LIMIT 5;
       </p>
       <p class="comment">
@@ -137,7 +149,7 @@
 
       <p class="code">
         SELECT DISTINCT department
-        <br />
+        <br>
         FROM employees;
       </p>
       <p class="comment">
@@ -147,9 +159,9 @@
 
       <p class="code">
         SELECT department, COUNT(*)
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         GROUP BY department;
       </p>
       <p class="comment">
@@ -159,12 +171,12 @@
 
       <p class="code">
         SELECT department, COUNT(*)
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         GROUP BY department
-        <br />
-        HAVING COUNT(*) > 10;
+        <br>
+        HAVING COUNT(*) &gt; 10;
       </p>
       <p class="comment">
         Filters results after GROUP BY using conditions.
@@ -173,9 +185,9 @@
 
       <p class="code">
         SELECT employees.first_name, departments.department_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         JOIN departments ON employees.department_id = departments.id;
       </p>
       <p class="comment">
@@ -185,10 +197,10 @@
 
       <p class="code">
         SELECT first_name, salary
-        <br />
+        <br>
         FROM employees
-        <br />
-        WHERE salary > (SELECT AVG(salary) FROM employees);
+        <br>
+        WHERE salary &gt; (SELECT AVG(salary) FROM employees);
       </p>
       <p class="comment">
         A query inside another query.
@@ -197,15 +209,15 @@
 
       <p class="code">
         SELECT first_name, salary,
-        <br />
+        <br>
         &nbsp;&nbsp;CASE
-        &nbsp;&nbsp;<br /> 
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN salary > 50000 THEN 'High Salary'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br> 
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN salary &gt; 50000 THEN 'High Salary'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'Low Salary'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END AS salary_category
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM employees;
       </p>
       <p class="comment">
@@ -214,12 +226,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="insert">
       <h2 class="title">INSERT</h2>
 
       <p class="code">
         INSERT INTO employees (first_name, last_name, department, salary)
-        <br />
+        <br>
         VALUES ('John', 'Doe', 'IT', 60000);
       </p>
       <p class="comment">
@@ -229,13 +241,13 @@
 
       <p class="code">
         INSERT INTO employees (first_name, last_name, department, salary)
-        <br />
+        <br>
         VALUES
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;('Alice', 'Smith', 'HR', 50000),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;('Bob', 'Johnson', 'Finance', 55000),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;('Charlie', 'Brown', 'IT', 62000);
       </p>
       <p class="comment">
@@ -245,7 +257,7 @@
 
       <p class="code">
         INSERT INTO employees
-        <br />
+        <br>
         VALUES (101, 'Emma', 'Wilson', 'Marketing', 70000);
       </p>
       <p class="comment">
@@ -255,7 +267,7 @@
 
       <p class="code">
         INSERT INTO employees_backup (first_name, last_name, department, salary)
-        <br />
+        <br>
         SELECT first_name, last_name, department, salary FROM employees;
       </p>
       <p class="comment">
@@ -265,7 +277,7 @@
 
       <p class="code">
         INSERT INTO employees (first_name, last_name, department)
-        <br />
+        <br>
         VALUES ('David', 'Miller', 'Sales');
       </p>
       <p class="comment">
@@ -275,7 +287,7 @@
 
       <p class="code">
         INSERT INTO orders (customer_name, total_amount, created_at)
-        <br />
+        <br>
         VALUES ('John Doe', 150.75, NOW());
       </p>
       <p class="comment">
@@ -285,7 +297,7 @@
 
       <p class="code">
         INSERT INTO employees (first_name, last_name, department, salary)
-        <br />
+        <br>
         VALUES ('Sophia', 'Anderson', NULL, 52000);
       </p>
       <p class="comment">
@@ -295,7 +307,7 @@
 
       <p class="code">
         INSERT INTO employees (first_name, last_name, department, salary)
-        <br />
+        <br>
         VALUES ('Michael', 'Clark', 'IT', 58000);
       </p>
       <p class="comment">
@@ -304,14 +316,14 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="update">
       <h2 class="title">UPDATE</h2>
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = 65000
-        <br />
+        <br>
         WHERE employee_id = 101;
       </p>
       <p class="comment">
@@ -321,9 +333,9 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = 70000, department = 'Finance'
-        <br />
+        <br>
         WHERE employee_id = 102;
       </p>
       <p class="comment">
@@ -333,9 +345,9 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = salary + 5000
-        <br />
+        <br>
         WHERE department = 'IT';
       </p>
       <p class="comment">
@@ -345,7 +357,7 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = 50000;
       </p>
       <p class="comment">
@@ -355,17 +367,17 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary =
-        <br />
+        <br>
         &nbsp;&nbsp;CASE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;WHEN department = 'IT' THEN salary + 7000
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;WHEN department = 'HR' THEN salary + 5000
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ELSE salary + 3000
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END;
       </p>
       <p class="comment">
@@ -375,9 +387,9 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = (SELECT AVG(salary) FROM employees)
-        <br />
+        <br>
         WHERE department = 'Sales';
       </p>
       <p class="comment">
@@ -387,11 +399,11 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         JOIN departments ON employees.department_id = departments.id
-        <br />
+        <br>
         SET employees.salary = employees.salary * 1.1
-        <br />
+        <br>
         WHERE departments.department_name = 'Marketing';
       </p>
       <p class="comment">
@@ -401,11 +413,11 @@
 
       <p class="code">
         UPDATE employees
-        <br />
+        <br>
         SET salary = 60000
-        <br />
+        <br>
         WHERE department = 'HR'
-        <br />
+        <br>
         LIMIT 5;
       </p>
       <p class="comment">
@@ -415,18 +427,18 @@
 
       <p class="code">
         START TRANSACTION;
-        <br />
-        <br />
+        <br>
+        <br>
         UPDATE employees
-        <br />
+        <br>
         SET salary = 80000
-        <br />
+        <br>
         WHERE department = 'Finance';
-        <br />
-        <br />
+        <br>
+        <br>
         ROLLBACK; -- This undoes the update
-        <br />
-        <br />
+        <br>
+        <br>
         COMMIT; -- This saves the update permanently
       </p>
       <p class="comment">
@@ -435,12 +447,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="delete">
       <h2 class="title">DELETE</h2>
 
       <p class="code">
         DELETE FROM employees
-        <br />
+        <br>
         WHERE employee_id = 101;
       </p>
       <p class="comment">
@@ -450,7 +462,7 @@
 
       <p class="code">
         DELETE FROM employees
-        <br />
+        <br>
         WHERE department = 'HR';
       </p>
       <p class="comment">
@@ -469,11 +481,11 @@
 
       <p class="code">
         DELETE employees
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         JOIN departments ON employees.department_id = departments.id
-        <br />
+        <br>
         WHERE departments.department_name = 'Sales';
       </p>
       <p class="comment">
@@ -483,7 +495,7 @@
 
       <p class="code">
         DELETE FROM employees
-        <br />
+        <br>
         WHERE department_id IN (SELECT id FROM departments WHERE department_name = 'HR');
       </p>
       <p class="comment">
@@ -493,9 +505,9 @@
 
       <p class="code">
         DELETE FROM employees
-        <br />
+        <br>
         WHERE department = 'IT'
-        <br />
+        <br>
         LIMIT 5;
       </p>
       <p class="comment">
@@ -505,13 +517,13 @@
 
       <p class="code">
         START TRANSACTION;
-        <br />
-        <br />
+        <br>
+        <br>
         DELETE FROM employees WHERE department = 'Finance';
-        <br />
-        <br />
+        <br>
+        <br>
         ROLLBACK; -- Cancels the deletion
-        <br />
+        <br>
         COMMIT; -- Saves the deletion permanently
       </p>
       <p class="comment">
@@ -520,7 +532,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="create">
       <h2 class="title">CREATE</h2>
 
       <p class="code">
@@ -539,56 +551,56 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;last_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;salary DECIMAL(10,2),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;hire_date DATE DEFAULT CURRENT_DATE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
         To create a new table, specify column names and data types.
-        <ul>
+        </p><ul>
           <li>employee_id INT PRIMARY KEY AUTO_INCREMENT - Unique ID that auto-increments.</li>
           <li>VARCHAR(50) NOT NULL - Stores text with a max of 50 characters, required.</li>
           <li>DECIMAL(10,2) - Stores salary with up to 10 digits and 2 decimal places.</li>
           <li>DEFAULT CURRENT_DATE - Sets the default hire date as today.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE departments (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_name VARCHAR(100) UNIQUE NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;manager_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (manager_id) REFERENCES employees(employee_id) ON DELETE SET NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
         Constraints ensure data integrity.
-        <ul>
+        </p><ul>
           <li>PRIMARY KEY - Ensures unique records.</li>
           <li>UNIQUE - Ensures values in a column are unique.</li>
           <li>FOREIGN KEY - Links to another table (employees), setting manager_id to NULL if the referenced record is deleted.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE employees_backup AS
-        <br />
+        <br>
         SELECT * FROM employees;
       </p>
       <p class="comment">
@@ -606,12 +618,12 @@
 
       <p class="code">
         CREATE VIEW high_salary_employees AS
-        <br />
-        SELECT first_name, last_name, salary FROM employees WHERE salary > 70000;
-        <br />
-        <br />
+        <br>
+        SELECT first_name, last_name, salary FROM employees WHERE salary &gt; 70000;
+        <br>
+        <br>
         -- You can now query the view like a table:
-        <br />
+        <br>
         SELECT * FROM high_salary_employees;
       </p>
       <p class="comment">
@@ -620,16 +632,16 @@
 
       <p class="code">
         CREATE PROCEDURE GetEmployeesByDepartment(IN dept_name VARCHAR(50))
-        <br />
+        <br>
         BEGIN
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT * FROM employees WHERE department = dept_name;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END;
-        <br />
-        <br />
+        <br>
+        <br>
         -- Execute the procedure:
-        <br />
+        <br>
         CALL GetEmployeesByDepartment('IT');
       </p>
       <p class="comment">
@@ -644,7 +656,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="drop">
       <h2 class="title">DROP</h2>
 
       <p class="code">
@@ -704,12 +716,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="alter">
       <h2 class="title">ALTER</h2>
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD email VARCHAR(100);
       </p>
       <p class="comment">
@@ -718,9 +730,9 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD phone_number VARCHAR(15),
-        <br />
+        <br>
         ADD address VARCHAR(255);
       </p>
       <p class="comment">
@@ -729,7 +741,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP COLUMN salary;
       </p>
       <p class="comment">
@@ -738,7 +750,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP COLUMN IF EXISTS salary;
       </p>
       <p class="comment">
@@ -747,7 +759,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         MODIFY COLUMN salary DECIMAL(12,2);
       </p>
       <p class="comment">
@@ -756,7 +768,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ALTER COLUMN hire_date SET DEFAULT CURRENT_DATE;
       </p>
       <p class="comment">
@@ -765,7 +777,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         CHANGE COLUMN old_column_name new_column_name VARCHAR(100);
       </p>
       <p class="comment">
@@ -774,7 +786,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         RENAME COLUMN old_column_name TO new_column_name;
       </p>
       <p class="comment">
@@ -783,7 +795,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         RENAME TO staff;
       </p>
       <p class="comment">
@@ -792,7 +804,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD PRIMARY KEY (employee_id);
       </p>
       <p class="comment">
@@ -801,9 +813,9 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD CONSTRAINT fk_department
-        <br />
+        <br>
         FOREIGN KEY (department_id) REFERENCES departments(department_id);
       </p>
       <p class="comment">
@@ -812,7 +824,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP CONSTRAINT fk_department;
       </p>
       <p class="comment">
@@ -821,7 +833,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD INDEX idx_department (department);
       </p>
       <p class="comment">
@@ -830,7 +842,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP INDEX idx_department;
       </p>
       <p class="comment">
@@ -838,7 +850,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="truncate">
       <h2 class="title">TRUNCATE</h2>
 
       <p class="code">
@@ -858,9 +870,9 @@
       
       <p class="code">
         SET FOREIGN_KEY_CHECKS = 0;
-        <br />
+        <br>
         TRUNCATE TABLE employees;
-        <br />
+        <br>
         SET FOREIGN_KEY_CHECKS = 1;
       </p>
       <p class="comment">
@@ -870,9 +882,9 @@
       
       <p class="code">
         START TRANSACTION;
-        <br />
+        <br>
         TRUNCATE TABLE employees;
-        <br />
+        <br>
         ROLLBACK; -- (This works in PostgreSQL, but not MySQL)
       </p>
       <p class="comment">
@@ -882,30 +894,30 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="primary-key">
       <h2 class="title">PRIMARY KEY</h2>
 
       <p class="comment">
         A Primary Key (PK) is a column (or a set of columns) in a table that uniquely identifies each row.
         It ensures that the values in the key column(s) are unique and not NULL.
 
-        <ul>
+        </p><ul>
           <li>Uniqueness - No two rows can have the same primary key value.</li>
           <li>Not NULL - A primary key column cannot have NULL values.</li>
           <li>One per Table - A table can have only one primary key.</li>
           <li>Automatic Indexing - Most databases automatically create an index on the primary key column for faster searches.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;last_name VARCHAR(50)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -914,13 +926,13 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;last_name VARCHAR(50)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -930,13 +942,13 @@
 
       <p class="code">
         CREATE TABLE project_assignments (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;project_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;PRIMARY KEY (employee_id, project_id)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -946,7 +958,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD PRIMARY KEY (employee_id);
       </p>
       <p class="comment">
@@ -955,7 +967,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP PRIMARY KEY;
       </p>
       <p class="comment">
@@ -965,24 +977,24 @@
 
       <p class="code">
         CREATE TABLE departments (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_name VARCHAR(100)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -991,14 +1003,14 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="foreign-key">
       <h2 class="title">FOREIGN KEY</h2>
 
       <p class="comment">
         A Foreign Key (FK) is a column (or a set of columns) in one table that refers to the Primary Key (PK) in another table.
         It establishes a relationship between the two tables and ensures referential integrity—meaning, the foreign key column can only contain values that exist in the referenced table.
 
-        <ul>
+        </p><ul>
           <li>References a Primary Key - The foreign key column(s) must match values from a primary key in another table.</li>
           <li>Ensures Data Integrity - Prevents inserting invalid or orphaned records.</li>
           <li>Can Be NULL - If a foreign key is optional, it can be NULL.</li>
@@ -1007,28 +1019,28 @@
 
         It's good to use indexes on foreign key columns for better performance.
         Be careful to avoid circular dependencies where tables reference each other.
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE departments (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_name VARCHAR(100) NOT NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1038,9 +1050,9 @@
 
       <p class="code">
         ALTER TABLE employees 
-        <br />
+        <br>
         ADD CONSTRAINT fk_department 
-        <br />
+        <br>
         FOREIGN KEY (department_id) REFERENCES departments(department_id);
       </p>
       <p class="comment">
@@ -1049,9 +1061,9 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD CONSTRAINT fk_department
-        <br />
+        <br>
         FOREIGN KEY (department_id) REFERENCES departments(department_id);
       </p>
       <p class="comment">
@@ -1060,7 +1072,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP FOREIGN KEY fk_department;
       </p>
       <p class="comment">
@@ -1070,62 +1082,62 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (department_id) REFERENCES departments(department_id)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ON DELETE CASCADE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ON UPDATE CASCADE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
         Foreign keys can define what happens when the referenced row in the parent table is deleted or updated.
-        <ul>
+        </p><ul>
           <li>ON DELETE CASCADE	- Deletes related rows in the child table when the parent row is deleted.</li>
           <li>ON DELETE SET NULL -	Sets the foreign key column to NULL if the parent row is deleted.</li>
           <li>ON DELETE RESTRICT -	Prevents deletion of a parent row if related rows exist.</li>
           <li>ON UPDATE CASCADE	- Updates foreign key values in child rows if the primary key in the parent table changes.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE customers (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;customer_id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;customer_name VARCHAR(100) NOT NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         CREATE TABLE orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;customer_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FOREIGN KEY (employee_id) REFERENCES employees(employee_id) ON DELETE SET NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1135,7 +1147,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="unique">
       <h2 class="title">UNIQUE</h2>
 
       <p class="comment">
@@ -1145,13 +1157,13 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;email VARCHAR(100) UNIQUE,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;phone_number VARCHAR(15) UNIQUE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1162,17 +1174,17 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;last_name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;department VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;UNIQUE (first_name, last_name, department)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1182,7 +1194,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ADD CONSTRAINT unique_email UNIQUE (email);
       </p>
       <p class="comment">
@@ -1191,14 +1203,14 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP CONSTRAINT unique_email;
-        <br />
-        <br />
+        <br>
+        <br>
         -- If you're using MySQL, use:
-        <br />
+        <br>
         ALTER TABLE employees 
-        <br />
+        <br>
         DROP INDEX unique_email;
       </p>
       <p class="comment">
@@ -1207,7 +1219,7 @@
 
       <p class="code">
         INSERT IGNORE INTO employees (email, phone_number)
-        <br />
+        <br>
         VALUES ('john@example.com', '1234567890');
       </p>
       <p class="comment">
@@ -1218,9 +1230,9 @@
 
       <p class="code">
         INSERT INTO employees (email, phone_number)
-        <br />
+        <br>
         VALUES ('john@example.com', '1234567890')
-        <br />
+        <br>
         ON DUPLICATE KEY UPDATE phone_number = '0987654321';
       </p>
       <p class="comment">
@@ -1228,7 +1240,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="not-null">
       <h2 class="title">NOT NULL</h2>
 
       <p class="comment">
@@ -1238,15 +1250,15 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;last_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;email VARCHAR(100) UNIQUE NOT NULL
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );      
       </p>
       <p class="comment">
@@ -1257,7 +1269,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         MODIFY COLUMN first_name VARCHAR(50) NOT NULL;
       </p>
       <p class="comment">
@@ -1268,7 +1280,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         MODIFY COLUMN first_name VARCHAR(50) NULL;
       </p>
       <p class="comment">
@@ -1278,16 +1290,16 @@
 
       <p class="code">
         -- This works because all NOT NULL columns have values:
-        <br />
+        <br>
         INSERT INTO employees (first_name, last_name, email)
-        <br />
+        <br>
         VALUES ('John', 'Doe', 'john@example.com');
-        <br />
-        <br />
+        <br>
+        <br>
         -- This will fail:
-        <br />
+        <br>
         INSERT INTO employees (first_name, last_name)
-        <br />
+        <br>
         VALUES ('John', 'Doe');
       </p>
       <p class="comment">
@@ -1296,13 +1308,13 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;salary DECIMAL(10,2) NOT NULL DEFAULT 50000.00
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1311,7 +1323,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="check">
       <h2 class="title">CHECK</h2>
 
       <p class="comment">
@@ -1323,31 +1335,31 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;age INT CHECK (age >= 18),
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;salary DECIMAL(10,2) CHECK (salary > 0)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;age INT CHECK (age &gt;= 18),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;salary DECIMAL(10,2) CHECK (salary &gt; 0)
+        &nbsp;&nbsp;<br>
         );      
       </p>
       <p class="comment">
         You can define a CHECK constraint when creating a table.
         In this example:
-        <ul>
+        </p><ul>
           <li>age must be at least 18</li>
           <li>salary must be greater than 0</li>
           <li>if an attempt is made to insert an employee under 18 or with a salary of 0 or less, the database rejects it</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         ALTER TABLE employees
-        <br />
-        ADD CONSTRAINT check_salary CHECK (salary > 0);
+        <br>
+        ADD CONSTRAINT check_salary CHECK (salary &gt; 0);
       </p>
       <p class="comment">
         If the table is already created, you can add a CHECK constraint later.
@@ -1355,14 +1367,14 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         DROP CONSTRAINT check_salary;
-        <br />
-        <br />
+        <br>
+        <br>
         -- In MySQL, use:
-        <br />
+        <br>
         ALTER TABLE employees
-        <br />
+        <br>
         DROP CHECK check_salary;
       </p>
       <p class="comment">
@@ -1371,17 +1383,17 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;age INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;salary DECIMAL(10,2),
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;CHECK (age >= 18 AND salary > 30000)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CHECK (age &gt;= 18 AND salary &gt; 30000)
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1391,15 +1403,15 @@
 
       <p class="code">
         CREATE TABLE orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;quantity INT NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;price DECIMAL(10,2) NOT NULL,
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;CHECK (quantity * price > 100)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CHECK (quantity * price &gt; 100)
+        &nbsp;&nbsp;<br>
         );      
       </p>
       <p class="comment">
@@ -1408,7 +1420,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="default">
       <h2 class="title">DEFAULT</h2>
 
       <p class="comment">
@@ -1418,15 +1430,15 @@
 
       <p class="code">
         CREATE TABLE employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;employee_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;first_name VARCHAR(50) NOT NULL,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;salary DECIMAL(10,2) DEFAULT 50000.00,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;hire_date DATE DEFAULT CURRENT_DATE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );      
       </p>
       <p class="comment">
@@ -1436,16 +1448,16 @@
 
       <p class="code">
         -- This works because salary and hire_date have default values:
-        <br />
+        <br>
         INSERT INTO employees (first_name)
-        <br />
+        <br>
         VALUES ('John Doe');
-        <br />
-        <br />
+        <br>
+        <br>
         -- To explicitly override the default, provide a value:
-        <br />
+        <br>
         INSERT INTO employees (first_name, salary, hire_date)
-        <br />
+        <br>
         VALUES ('Jane Smith', 60000, '2025-01-01');
       </p>
       <p class="comment">
@@ -1454,7 +1466,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ALTER COLUMN salary SET DEFAULT 45000.00;
       </p>
       <p class="comment">
@@ -1464,7 +1476,7 @@
 
       <p class="code">
         ALTER TABLE employees
-        <br />
+        <br>
         ALTER COLUMN salary DROP DEFAULT;
       </p>
       <p class="comment">
@@ -1473,46 +1485,46 @@
 
       <p class="code">
         -- Numeric default:
-        <br />
+        <br>
         CREATE TABLE products (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;product_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;price DECIMAL(10,2) DEFAULT 9.99
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         -- Text default:
-        <br />
+        <br>
         CREATE TABLE users (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;user_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;role VARCHAR(20) DEFAULT 'customer'
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         -- Boolean default (SQL Server, PostgreSQL):
-        <br />
+        <br>
         CREATE TABLE accounts (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;account_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;is_active BOOLEAN DEFAULT TRUE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         -- Date/Time default:
-        <br />
+        <br>
         CREATE TABLE orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT PRIMARY KEY AUTO_INCREMENT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -1520,7 +1532,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="inner-join">
       <h2 class="title">INNER JOIN</h2>
 
       <p class="comment">
@@ -1530,11 +1542,11 @@
 
       <p class="code">
         SELECT column_names
-        <br />
+        <br>
         FROM table1
-        <br />
+        <br>
         INNER JOIN table2
-        <br />
+        <br>
         ON table1.common_column = table2.common_column;
       </p>
       <p class="comment">
@@ -1543,11 +1555,11 @@
 
       <p class="code">
         SELECT employees.name, departments.department_name, locations.location_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         INNER JOIN departments ON employees.department_id = departments.department_id
-        <br />
+        <br>
         INNER JOIN locations ON departments.location_id = locations.location_id;
       </p>
       <p class="commebt">
@@ -1556,7 +1568,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="left-join">
       <h2 class="title">LEFT JOIN</h2>
 
       <p class="comment">
@@ -1566,11 +1578,11 @@
 
       <p class="code">
         SELECT column_names
-        <br />
+        <br>
         FROM table1
-        <br />
+        <br>
         LEFT JOIN table2
-        <br />
+        <br>
         ON table1.common_column = table2.common_column;
       </p>
       <p class="comment">
@@ -1579,11 +1591,11 @@
 
       <p class="code">
         SELECT employees.name, departments.department_name, locations.location_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         LEFT JOIN departments ON employees.department_id = departments.department_id
-        <br />
+        <br>
         LEFT JOIN locations ON departments.location_id = locations.location_id;
       </p>
       <p class="comment">
@@ -1592,7 +1604,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="right-join">
       <h2 class="title">RIGHT JOIN</h2>
 
       <p class="comment">
@@ -1602,11 +1614,11 @@
 
       <p class="code">
         SELECT column_names
-        <br />
+        <br>
         FROM table1
-        <br />
+        <br>
         RIGHT JOIN table2
-        <br />
+        <br>
         ON table1.common_column = table2.common_column;
       </p>
       <p class="comment">
@@ -1615,11 +1627,11 @@
 
       <p class="code">
         SELECT employees.name, departments.department_name, locations.location_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         RIGHT JOIN departments ON employees.department_id = departments.department_id
-        <br />
+        <br>
         RIGHT JOIN locations ON departments.location_id = locations.location_id;
       </p>
       <p class="comment">
@@ -1628,7 +1640,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="full-outer-join">
       <h2 class="title">FULL OUTER JOIN</h2>
 
       <p class="comment">
@@ -1638,11 +1650,11 @@
 
       <p class="code">
         SELECT column_names
-        <br />
+        <br>
         FROM table1
-        <br />
+        <br>
         FULL OUTER JOIN table2
-        <br />
+        <br>
         ON table1.common_column = table2.common_column;
       </p>
       <p class="comment">
@@ -1652,11 +1664,11 @@
 
       <p class="code">
         SELECT employees.name, departments.department_name, locations.location_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         FULL OUTER JOIN departments ON employees.department_id = departments.department_id
-        <br />
+        <br>
         FULL OUTER JOIN locations ON departments.location_id = locations.location_id;
       </p>
       <p class="comment">
@@ -1665,19 +1677,19 @@
 
       <p class="code">
         SELECT employees.employee_id, employees.name, departments.department_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         LEFT JOIN departments ON employees.department_id = departments.department_id
-        <br />
-        <br />
+        <br>
+        <br>
         UNION
-        <br />
-        <br />
+        <br>
+        <br>
         SELECT employees.employee_id, employees.name, departments.department_name
-        <br />
+        <br>
         FROM employees
-        <br />
+        <br>
         RIGHT JOIN departments ON employees.department_id = departments.department_id;
       </p>
       <p class="comment">
@@ -1687,34 +1699,34 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="cross-join">
       <h2 class="title">CROSS JOIN</h2>
 
       <p class="comment">
         A CROSS JOIN creates a Cartesian product of two tables, meaning every row from the first table is combined with every row from the second table.
         No JOIN condition is required because it pairs every row from both tables.
         The total number of rows in the result set = (rows in table1) x (rows in table2).
-        <br />
-        <br />
+        <br>
+        <br>
         CROSS JOIN can create large datasets!
-        <ul>
+        </p><ul>
           <li>If both tables have 1000 rows each, the result will have 1,000,000 rows (1000 x 1000).</li>
           <li>Be cautious when using CROSS JOIN on large tables, as it can slow down queries.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         SELECT column_names
-        <br />
+        <br>
         FROM table1
-        <br />
+        <br>
         CROSS JOIN table2;
-        <br />
-        <br />
+        <br>
+        <br>
         -- OR (in some databases, you can use this alternative syntax):
-        <br />
+        <br>
         SELECT column_names
-        <br />
+        <br>
         FROM table1, table2;
       </p>
       <p class="comment">
@@ -1723,7 +1735,7 @@
 
       <p class="code">
         SELECT employees.name, departments.department_name
-        <br />
+        <br>
         FROM employees, departments;
       </p>
       <p class="comment">
@@ -1733,7 +1745,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="self-join">
       <h2 class="title">SELF JOIN</h2>
 
       <p class="comment">
@@ -1743,11 +1755,11 @@
 
       <p class="code">
         SELECT A.column_name, B.column_name
-        <br />
+        <br>
         FROM table_name A
-        <br />
+        <br>
         JOIN table_name B
-        <br />
+        <br>
         ON A.common_column = B.common_column;
       </p>
       <p class="comment">
@@ -1756,7 +1768,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="union">
       <h2 class="title">UNION</h2>
 
       <p class="comment">
@@ -1766,9 +1778,9 @@
       
       <p class="code">
         SELECT column_names FROM table1
-        <br />
+        <br>
         UNION
-        <br />
+        <br>
         SELECT column_names FROM table2;
       </p>
       <p class="comment">
@@ -1779,9 +1791,9 @@
 
       <p class="code">
         SELECT employee_id, name, department FROM Employees_2023
-        <br />
+        <br>
         UNION ALL
-        <br />
+        <br>
         SELECT employee_id, name, department FROM Employees_2024;
       </p>
       <p class="comment">
@@ -1790,9 +1802,9 @@
 
       <p class="code">
         SELECT name, department FROM Employees_2023 WHERE department = 'IT'
-        <br />
+        <br>
         UNION
-        <br />
+        <br>
         SELECT name, department FROM Employees_2024 WHERE department = 'IT';
       </p>
       <p class="comment">
@@ -1802,11 +1814,11 @@
 
       <p class="code">
         SELECT employee_id, name FROM Employees_2023
-        <br />
+        <br>
         UNION
-        <br />
+        <br>
         SELECT employee_id, name FROM Employees_2024
-        <br />
+        <br>
         ORDER BY name ASC;
       </p>
       <p class="comment">
@@ -1815,12 +1827,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="count--">
       <h2 class="title">COUNT()</h2>
 
       <p class="code">
         SELECT COUNT(*)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -1829,7 +1841,7 @@
 
       <p class="code">
         SELECT COUNT(column_name)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -1838,7 +1850,7 @@
 
       <p class="code">
         SELECT COUNT(DISTINCT department)
-        <br />
+        <br>
         FROM Employees;
       </p>
       <p class="comment">
@@ -1848,9 +1860,9 @@
 
       <p class="code">
         SELECT department, COUNT(*) AS employee_count
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         GROUP BY department;
       </p>
       <p class="comment">
@@ -1860,9 +1872,9 @@
 
       <p class="code">
         SELECT COUNT(*)
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE department = 'IT';
       </p>
       <p class="comment">
@@ -1872,12 +1884,12 @@
 
       <p class="code">
         SELECT department, COUNT(*) AS employee_count
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         GROUP BY department
-        <br />
-        HAVING COUNT(*) > 1;
+        <br>
+        HAVING COUNT(*) &gt; 1;
       </p>
       <p class="comment">
         If you need to filter after grouping, use HAVING.
@@ -1885,12 +1897,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="sum--">
       <h2 class="title">SUM()</h2>
 
       <p class="code">
         SELECT SUM(column_name)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -1900,9 +1912,9 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer;
       </p>
       <p class="comment">
@@ -1911,7 +1923,7 @@
 
       <p class="code">
         SELECT SUM(amount)
-        <br />
+        <br>
         FROM Sales WHERE customer = 'Alice';
       </p>
       <p class="comment">
@@ -1920,12 +1932,12 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING SUM(amount) > 100;
+        <br>
+        HAVING SUM(amount) &gt; 100;
       </p>
       <p class="comment">
         If you want to filter groups after aggregation, use HAVING.
@@ -1933,7 +1945,7 @@
 
       <p class="code">
         SELECT SUM(DISTINCT amount)
-        <br />
+        <br>
         FROM Sales;
       </p>
       <p class="comment">
@@ -1943,7 +1955,7 @@
 
       <p class="code">
         SELECT SUM(COALESCE(amount, 0))
-        <br />
+        <br>
         FROM Sales;
       </p>
       <p class="comment">
@@ -1951,12 +1963,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="avg--">
       <h2 class="title">AVG()</h2>
 
       <p class="code">
         SELECT AVG(column_name)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -1966,9 +1978,9 @@
 
       <p class="code">
         SELECT customer, AVG(amount) AS avg_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer;
       </p>
       <p class="comment">
@@ -1978,9 +1990,9 @@
 
       <p class="code">
         SELECT AVG(amount)
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         WHERE customer = 'Alice';
       </p>
       <p class="comment">
@@ -1989,12 +2001,12 @@
 
       <p class="code">
         SELECT customer, AVG(amount) AS avg_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING AVG(amount) > 100;
+        <br>
+        HAVING AVG(amount) &gt; 100;
       </p>
       <p class="comment">
         If you want to filter groups after aggregation, use HAVING.
@@ -2003,7 +2015,7 @@
 
       <p class="code">
         SELECT AVG(DISTINCT amount)
-        <br />
+        <br>
         FROM Sales;
       </p>
       <p class="comment">
@@ -2013,7 +2025,7 @@
 
       <p class="code">
         SELECT AVG(COALESCE(amount, 0))
-        <br />
+        <br>
         FROM Sales;
       </p>
       <p class="comment">
@@ -2021,12 +2033,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="min--">
       <h2 class="title">MIN()</h2>
 
       <p class="code">
         SELECT MIN(column_name)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -2036,9 +2048,9 @@
 
       <p class="code">
         SELECT category, MIN(price) AS cheapest_item
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         GROUP BY category;
       </p>
       <p class="comment">
@@ -2048,9 +2060,9 @@
 
       <p class="code">
         SELECT MIN(price)
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         WHERE category = 'Electronics';
       </p>
       <p class="comment">
@@ -2060,12 +2072,12 @@
 
       <p class="code">
         SELECT category, MIN(price) AS cheapest_item
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         GROUP BY category
-        <br />
-        HAVING MIN(price) > 500;
+        <br>
+        HAVING MIN(price) &gt; 500;
       </p>
       <p class="comment">
         If you want to filter groups after aggregation, use HAVING.
@@ -2074,7 +2086,7 @@
 
       <p class="code">
         SELECT MIN(order_date) AS first_order
-        <br />
+        <br>
         FROM Orders;
       </p>
       <p class="comment">
@@ -2084,7 +2096,7 @@
 
       <p class="code">
         SELECT MIN(COALESCE(price, 0))
-        <br />
+        <br>
         FROM Products;
       </p>
       <p class="comment">
@@ -2092,12 +2104,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="max--">
       <h2 class="title">MAX()</h2>
 
       <p class="code">
         SELECT MAX(column_name)
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -2107,9 +2119,9 @@
 
       <p class="code">
         SELECT category, MAX(price) AS most_expensive
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         GROUP BY category;
       </p>
       <p class="comment">
@@ -2119,9 +2131,9 @@
 
       <p class="code">
         SELECT MAX(price)
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         WHERE category = 'Electronics';
       </p>
       <p class="comment">
@@ -2131,12 +2143,12 @@
 
       <p class="code">
         SELECT category, MAX(price) AS most_expensive
-        <br />
+        <br>
         FROM Products
-        <br />
+        <br>
         GROUP BY category
-        <br />
-        HAVING MAX(price) > 800;
+        <br>
+        HAVING MAX(price) &gt; 800;
       </p>
       <p class="comment">
         If you want to filter groups after aggregation, use HAVING.
@@ -2145,7 +2157,7 @@
 
       <p class="code">
         SELECT MAX(order_date) AS latest_order
-        <br />
+        <br>
         FROM Orders;
       </p>
       <p class="comment">
@@ -2155,7 +2167,7 @@
 
       <p class="code">
         SELECT MAX(COALESCE(price, 0))
-        <br />
+        <br>
         FROM Products;
       </p>
       <p class="comment">
@@ -2163,7 +2175,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="group-by">
       <h2 class="title">GROUP BY</h2>
 
       <p class="comment">
@@ -2173,9 +2185,9 @@
 
       <p class="code">
         SELECT column_name, AGGREGATE_FUNCTION(column_name)
-        <br />
+        <br>
         FROM table_name
-        <br />
+        <br>
         GROUP BY column_name;
       </p>
       <p class="comment">
@@ -2184,9 +2196,9 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer;
       </p>
       <p class="comment">
@@ -2196,9 +2208,9 @@
 
       <p class="code">
         SELECT customer, category, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer, category;
       </p>
       <p class="comment">
@@ -2208,9 +2220,9 @@
 
       <p class="code">
         SELECT customer, COUNT(order_id) AS total_orders
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer;
       </p>
       <p class="comment">
@@ -2220,12 +2232,12 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING SUM(amount) > 250;
+        <br>
+        HAVING SUM(amount) &gt; 250;
       </p>
       <p class="comment">
         The HAVING clause is used to filter groups after aggregation.
@@ -2235,11 +2247,11 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
+        <br>
         ORDER BY total_spent DESC;
       </p>
       <p class="comment">
@@ -2247,7 +2259,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="having">
       <h2 class="title">HAVING</h2>
 
       <p class="comment">
@@ -2257,11 +2269,11 @@
 
       <p class="code">
         SELECT column_name, AGGREGATE_FUNCTION(column_name)
-        <br />
+        <br>
         FROM table_name
-        <br />
+        <br>
         GROUP BY column_name
-        <br />
+        <br>
         HAVING condition;
       </p>
       <p class="comment">
@@ -2271,12 +2283,12 @@
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING SUM(amount) > 200;
+        <br>
+        HAVING SUM(amount) &gt; 200;
       </p>
       <p class="comment">
         This example we search for customers who spent more than $200.
@@ -2284,54 +2296,54 @@
 
       <p class="code">
         -- Using WHERE (filters before grouping)
-        <br />
+        <br>
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
-        WHERE amount > 100
-        <br />
+        <br>
+        WHERE amount &gt; 100
+        <br>
         GROUP BY customer;
-        <br />
-        -- This filters out rows where amount <= 100 before grouping
-        <br />
-        <br />
+        <br>
+        -- This filters out rows where amount &lt;= 100 before grouping
+        <br>
+        <br>
         -- Using HAVING (filters after aggregation)
-        <br />
+        <br>
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING SUM(amount) > 200;
-        <br />
-        -- This calculates total sales first, then filters customers with total sales > 200.
+        <br>
+        HAVING SUM(amount) &gt; 200;
+        <br>
+        -- This calculates total sales first, then filters customers with total sales &gt; 200.
       </p>
 
       <p class="code">
         SELECT category, SUM(amount) AS total_sales
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY category
-        <br />
-        HAVING SUM(amount) > 100 AND COUNT(order_id) > 1;
+        <br>
+        HAVING SUM(amount) &gt; 100 AND COUNT(order_id) &gt; 1;
       </p>
       <p class="comment">
         You can use multiple conditions with HAVING using AND/OR.
-        In this example only categories where total sales > 100 AND at least 2 orders exist are included.
+        In this example only categories where total sales &gt; 100 AND at least 2 orders exist are included.
       </p>
 
       <p class="code">
         SELECT customer, SUM(amount) AS total_spent
-        <br />
+        <br>
         FROM Sales
-        <br />
+        <br>
         GROUP BY customer
-        <br />
-        HAVING SUM(amount) > 100
-        <br />
+        <br>
+        HAVING SUM(amount) &gt; 100
+        <br>
         ORDER BY total_spent DESC;
       </p>
       <p class="comment">
@@ -2340,7 +2352,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="coalesce">
       <h2 class="title">COALESCE</h2>
 
       <p class="comment">
@@ -2358,7 +2370,7 @@
 
       <p class="code">
         SELECT name, COALESCE(phone, 'No Phone Available') AS contact_info
-        <br />
+        <br>
         FROM Customers;
       </p>
       <p class="comment">
@@ -2375,7 +2387,7 @@
 
       <p class="code">
         SELECT name, amount, COALESCE(amount, 0) * 1.1 AS updated_amount
-        <br />
+        <br>
         FROM Payments;
       </p>
       <p class="comment">
@@ -2386,9 +2398,9 @@
 
       <p class="code">
         SELECT department, COALESCE(SUM(salary), 0) AS total_salary
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         GROUP BY department;
       </p>
       <p class="comment">
@@ -2399,12 +2411,12 @@
 
       <p class="code">
         -- Returns 'Hello'
-        <br />
+        <br>
         SELECT COALESCE(NULL, NULL, 'Hello', 'World');
-        <br />
-        <br />
+        <br>
+        <br>
         -- Returns 'Fallback'
-        <br />
+        <br>
         SELECT IFNULL(NULL, 'Fallback');
       </p>
       <p class="comment">
@@ -2412,27 +2424,27 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="subqueries-and-nested-queries">
       <h2 class="title">Subqueries and nested queries</h2>
 
       <p class="comment">
         Subqueries, also known as nested queries, are queries inside another query, enclosed in parentheses () and used within SELECT, FROM, or WHERE clauses.. They are useful when you need to fetch data that depends on the results of another query.
-        <br />
-        <br />
+        <br>
+        <br>
         Types of Subqueries:
-        <ul>
+        </p><ul>
           <li>Single-row subquery - Returns one value.</li>
           <li>Multi-row subquery - Returns multiple values.</li>
           <li>Correlated subquery - Depends on the outer query and runs once for each row in the outer query.</li>
           <li>Nested subquery - A subquery inside another subquery.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         SELECT employee_name, salary,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;(SELECT MAX(salary) FROM Employees) AS highest_salary
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM Employees;
       </p>
       <p class="comment">
@@ -2441,10 +2453,10 @@
 
       <p class="code">
         SELECT employee_name, salary
-        <br />
+        <br>
         FROM Employees
-        <br />
-        WHERE salary > (SELECT AVG(salary) FROM Employees);
+        <br>
+        WHERE salary &gt; (SELECT AVG(salary) FROM Employees);
       </p>
       <p class="comment">
         This example finds employees earning above the company's average salary.
@@ -2452,8 +2464,8 @@
 
       <p class="code">
         SELECT *
-        <br />
-        FROM (SELECT employee_name, salary FROM Employees WHERE salary > 50000) AS HighEarners;
+        <br>
+        FROM (SELECT employee_name, salary FROM Employees WHERE salary &gt; 50000) AS HighEarners;
       </p>
       <p class="comment">
         This example creates a temporary table to store employees with salaries above $50,000.
@@ -2461,17 +2473,17 @@
 
       <p class="code">
         SELECT employee_name, department_id, salary
-        <br />
+        <br>
         FROM Employees e1
-        <br />
+        <br>
         WHERE salary = (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT MAX(salary) 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FROM Employees e2 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHERE e1.department_id = e2.department_id
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -2483,29 +2495,29 @@
 
       <p class="code">
         SELECT employee_name, salary, department_id
-        <br />
+        <br>
         FROM Employees 
-        <br />
+        <br>
         WHERE salary = (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT MIN(salary) 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FROM Employees 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHERE department_id = (
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;SELECT department_id 
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;FROM Employees 
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;GROUP BY department_id 
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ORDER BY AVG(salary) DESC 
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;LIMIT 1
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -2517,7 +2529,7 @@
 
       <p class="comment">
         Advantages of subqueries:
-        <ul>
+        </p><ul>
           <li>Improves readability by breaking down complex queries.</li>
           <li>Reduces joins when filtering data.</li>
           <li>Can be used in SELECT, FROM, and WHERE clauses.</li>
@@ -2528,10 +2540,10 @@
           <li>Joins are faster in many cases.</li>
           <li>Subqueries can be inefficient, especially correlated subqueries.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="indexes">
       <h2 class="title">Indexes</h2>
 
       <p class="comment">
@@ -2541,13 +2553,13 @@
 
       <p class="code">
         CREATE TABLE Employees (
-          <br />
+          <br>
           employee_id INT PRIMARY KEY,  -- This automatically creates an index
-          <br />
+          <br>
           name VARCHAR(100),
-          <br />
+          <br>
           salary DECIMAL(10,2)
-          <br />
+          <br>
         );
       </p>
       <p class="comment">
@@ -2556,7 +2568,7 @@
 
       <p class="code">
         CREATE UNIQUE INDEX idx_employee_email
-        <br />
+        <br>
         ON Employees(email);
       </p>
       <p class="comment">
@@ -2566,13 +2578,13 @@
 
       <p class="code">
         CREATE INDEX idx_employee_name_salary
-        <br />
+        <br>
         ON Employees(name, salary);
-        <br />
-        <br />
+        <br>
+        <br>
         -- Efficient for queries like:
-        <br />
-        SELECT * FROM Employees WHERE name = 'Alice' AND salary > 50000;
+        <br>
+        SELECT * FROM Employees WHERE name = 'Alice' AND salary &gt; 50000;
       </p>
 
       <p class="comment">
@@ -2582,7 +2594,7 @@
 
       <p class="code">
         CREATE FULLTEXT INDEX idx_article_content
-        <br />
+        <br>
         ON Articles(content);
       </p>
       <p class="comment">
@@ -2592,7 +2604,7 @@
 
       <p class="code">
         CREATE CLUSTERED INDEX idx_employee_salary
-        <br />
+        <br>
         ON Employees(salary);
       </p>
       <p class="comment">
@@ -2604,12 +2616,12 @@
 
       <p class="code">
         CREATE NONCLUSTERED INDEX idx_employee_name
-        <br />
+        <br>
         ON Employees(name);
-        <br />
-        <br />
+        <br>
+        <br>
         -- Efficient for queries like:
-        <br />
+        <br>
         SELECT * FROM Employees WHERE name = 'Alice';
       </p>
       <p class="comment">
@@ -2620,18 +2632,18 @@
 
       <p class="code">
         -- MySQL:
-        <br />
+        <br>
         SHOW INDEX
-        <br />
+        <br>
         FROM Employees;
-        <br />
-        <br />
+        <br>
+        <br>
         -- In PostgreSQL:
-        <br />
+        <br>
         SELECT *
-        <br />
+        <br>
         FROM pg_indexes
-        <br />
+        <br>
         WHERE tablename = 'employees';
       </p>
       <p class="comment">
@@ -2640,14 +2652,14 @@
 
       <p class="code">
         -- In PostgreSQL:
-        <br />
+        <br>
         DROP INDEX idx_employee_name;
-        <br />
-        <br />
+        <br>
+        <br>
         -- In MySQL:
-        <br />
+        <br>
         ALTER TABLE Employees
-        <br />
+        <br>
         DROP INDEX idx_employee_name;
       </p>
       <p class="comment">
@@ -2655,40 +2667,40 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="stored-procedures-and-functions">
       <h2 class="title">Stored procedures and functions</h2>
 
       <p class="comment">
         Stored procedures and functions are reusable blocks of SQL code that help automate and optimize database operations.
         They reduce redundancy, improve performance, and enhance security by minimizing direct access to tables.
 
-        <ul>
+        </p><ul>
           <li>Reusable - Write once, execute multiple times.</li>
           <li>Can accept parameters - Dynamic operations.</li>
           <li>Can execute multiple SQL statements - SELECT, INSERT, UPDATE, DELETE.</li>
           <li>Faster execution - Precompiled and optimized.</li>
           <li>Enhances security - Restricts direct table access.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         -- Creating a stored procedure:
-        <br />
+        <br>
         DELIMITER $$  -- Used in MySQL to change the delimiter
-        <br />
+        <br>
         CREATE PROCEDURE GetEmployeeDetails(IN emp_id INT)
-        <br />
+        <br>
         BEGIN
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT * FROM Employees WHERE employee_id = emp_id;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END $$
-        <br />
+        <br>
         DELIMITER ;  -- Reset delimiter
-        <br />
-        <br />
+        <br>
+        <br>
         -- Executing the stored procedure:
-        <br />
+        <br>
         CALL GetEmployeeDetails(101);
       </p>
       <p class="comment">
@@ -2697,26 +2709,26 @@
 
       <p class="code">
         -- Creating a stored procedure:
-        <br />
+        <br>
         DELIMITER $$  
-        <br />
+        <br>
         CREATE PROCEDURE IncreaseSalary(IN emp_id INT, IN increment DECIMAL(10,2))
-        <br />
+        <br>
         BEGIN
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;UPDATE Employees 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SET salary = salary + increment 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHERE employee_id = emp_id;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END $$
-        <br />
+        <br>
         DELIMITER ;
-        <br />
-        <br />
+        <br>
+        <br>
         -- Executing the stored procedure:
-        <br />
+        <br>
         CALL IncreaseSalary(101, 5000);
       </p>
       <p class="comment">
@@ -2726,37 +2738,37 @@
       <p class="comment">
         A function in SQL is similar to a stored procedure, but it must return a value and can be used inside SELECT statements.
 
-        <ul>
+        </p><ul>
           <li>Must return a single value.</li>
           <li>Cannot modify data (no INSERT, UPDATE, DELETE).</li>
           <li>Can be used in SELECT statements.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         -- Creating a function:
-        <br />
+        <br>
         DELIMITER $$  
-        <br />
+        <br>
         CREATE FUNCTION GetEmployeeSalary(emp_id INT) RETURNS DECIMAL(10,2)
-        <br />
+        <br>
         DETERMINISTIC  
-        <br />
+        <br>
         BEGIN  
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;DECLARE salary DECIMAL(10,2);
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT salary INTO salary FROM Employees WHERE employee_id = emp_id;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;RETURN salary;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END $$
-        <br />
+        <br>
         DELIMITER ;
-        <br />
-        <br />
+        <br>
+        <br>
         -- Using the function in a query:
-        <br />
+        <br>
         SELECT GetEmployeeSalary(101) AS EmployeeSalary;
       </p>
       <p class="comment">
@@ -2765,12 +2777,12 @@
 
       <p class="code">
         -- Dropping a stored procedure
-        <br />
+        <br>
         DROP PROCEDURE IF EXISTS GetEmployeeDetails;
-        <br />
-        <br />
+        <br>
+        <br>
         -- Dropping a function
-        <br />
+        <br>
         DROP FUNCTION IF EXISTS GetEmployeeSalary;
       </p>
       <p class="comment">
@@ -2779,7 +2791,7 @@
 
       <p class="comment">
         Use a stored procedure when you need to:
-        <ul>
+        </p><ul>
           <li>Perform multiple operations (e.g., Insert + Update).</li>
           <li>Execute a task that doesn't return a value.</li>
           <li>Improve security by restricting direct table access.</li>
@@ -2790,10 +2802,10 @@
           <li>Compute and return a single value.</li>
           <li>Use it inside a SELECT statement.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="views">
       <h2 class="title">Views</h2>
 
       <p class="comment">
@@ -2801,7 +2813,7 @@
         It does not store actual data but provides a way to simplify complex queries and secure data access by restricting direct table access.
 
         Advantages:
-        <ul>
+        </p><ul>
           <li>Simplifies Complex Queries - Save frequently used queries as a view.</li>
           <li>Enhances Security - Restrict access to specific columns/rows.</li>
           <li>Provides Abstraction - Users see a virtual table without accessing raw data.</li>
@@ -2814,22 +2826,22 @@
           <li>Cannot Modify Some Views - Views with multiple tables or aggregations cannot be updated.</li>
           <li>Storage Usage (Materialized Views) - Some databases store physical copies (not standard views).</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         -- Creating a view:
-        <br />
+        <br>
         CREATE VIEW EmployeeView AS 
-        <br />
+        <br>
         SELECT employee_id, name, department, salary 
-        <br />
+        <br>
         FROM Employees 
-        <br />
-        WHERE salary > 50000;
-        <br />
-        <br />
+        <br>
+        WHERE salary &gt; 50000;
+        <br>
+        <br>
         -- Retrieveing data:
-        <br />
+        <br>
         SELECT * FROM EmployeeView;
       </p>
       <p class="comment">
@@ -2840,11 +2852,11 @@
 
       <p class="code">
         CREATE OR REPLACE VIEW EmployeeView AS
-        <br />
+        <br>
         SELECT employee_id, name, department, salary
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE department = 'IT';
       </p>
       <p class="comment">
@@ -2861,11 +2873,11 @@
 
       <p class="code">
         CREATE VIEW EmployeeDepartmentView AS
-        <br />
+        <br>
         SELECT e.employee_id, e.name, d.department_name, e.salary
-        <br />
+        <br>
         FROM Employees e
-        <br />
+        <br>
         JOIN Departments d ON e.department_id = d.department_id;
       </p>
       <p class="comment">
@@ -2874,14 +2886,14 @@
 
       <p class="code">
         UPDATE EmployeeView
-        <br />
+        <br>
         SET salary = 60000
-        <br />
+        <br>
         WHERE employee_id = 101;
       </p>
       <p class="comment">
         You CAN update data through a view if:
-        <ul>
+        </p><ul>
           <li>The view is based on a single table.</li>
           <li>The view does not use aggregations (SUM, COUNT, AVG, etc.).</li>
           <li>The view does not use DISTINCT, GROUP BY, or JOINs.</li>
@@ -2892,23 +2904,23 @@
           <li>It contains JOINS, GROUP BY, or aggregate functions.</li>
           <li>It has DISTINCT, UNION, or calculated columns.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="transactions-and-concurrency-control">
       <h2 class="title">Transactions and concurrency control</h2>
 
       <p class="comment">
         A transaction is a sequence of one or more SQL statements executed as a single unit of work.
         
         Transactions ensure data consistency by following the ACID properties:
-        <ul>
+        </p><ul>
           <li>Atomicity - All or nothing; either the transaction is fully completed, or none of it happens.</li>
           <li>Consistency - The database remains in a valid state before and after the transaction.</li>
           <li>Isolation - Multiple transactions can run at the same time without interfering with each other.</li>
           <li>Durability - Once a transaction is committed, the changes are permanent even if the system crashes.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         START TRANSACTION;
@@ -2947,22 +2959,22 @@
 
       <p class="code">
         -- Without a transaction (risky):
-        <br />
+        <br>
         UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
-        <br />
+        <br>
         UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
-        <br />
-        <br />
+        <br>
+        <br>
         -- Using a transaction (safe):
-        <br />
+        <br>
         START TRANSACTION;
-        <br />
-        <br />
+        <br>
+        <br>
         UPDATE Accounts SET balance = balance - 500 WHERE name = 'Alice';
-        <br />
+        <br>
         UPDATE Accounts SET balance = balance + 500 WHERE name = 'Bob';
-        <br />
-        <br />
+        <br>
+        <br>
         COMMIT;  -- Ensures both updates are saved together
       </p>
       <p class="comment">
@@ -2975,13 +2987,13 @@
         Concurrency control ensures that multiple transactions execute correctly when they happen simultaneously (e.g., multiple users making bank transfers).
 
         Problems in concurrency control:
-        <ul>
+        </p><ul>
           <li>Dirty Read - One transaction reads uncommitted changes from another.</li>
           <li>Lost Update - Two transactions update the same data, causing one change to be lost.</li>
           <li>Non-Repeatable Read - A value changes between two reads in the same transaction.</li>
           <li>Phantom Read - A new row appears/disappears when a transaction is re-run.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
@@ -3041,14 +3053,14 @@
       <p class="comment">
         Databases use locks to prevent concurrent issues:
 
-        <ul>
+        </p><ul>
           <li>Shared lock (read lock) - Allows multiple reads, but prevents writes.</li>
           <li>Exclusive lock (write lock) - Prevents other transactions from reading or writing.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="normalization-and-database-design">
       <h2 class="title">Normalization and database design</h2>
       
       <p class="comment">
@@ -3059,13 +3071,13 @@
 
       <p class="comment">
         Normalization is important because it:
-        <ul>
+        </p><ul>
           <li>Eliminates data redundancy - Saves storage space.</li>
           <li>Ensures data consistency - Avoids data anomalies.</li>
           <li>Improves data integrity - Enforces relationships properly.</li>
           <li>Easier to maintain and update - Fewer errors in the database.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="comment">
         Normalization is done through a series of stages called normal forms (NF).
@@ -3074,31 +3086,31 @@
 
       <p class="comment">
         Best Practices for database design:
-        <ul>
-          <li>Use Primary & Foreign Keys - Maintain relationships properly.</li>
-          <li>Normalize to at least 3NF - Avoid redundancy & anomalies.</li>
+        </p><ul>
+          <li>Use Primary &amp; Foreign Keys - Maintain relationships properly.</li>
+          <li>Normalize to at least 3NF - Avoid redundancy &amp; anomalies.</li>
           <li>Use Indexing - Speed up query performance.</li>
           <li>Plan for Scalability - Design for future data growth.</li>
           <li>Consider Denormalization for Performance - Only when needed.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="first-normal-form--1nf-">
       <h2 class="title">First Normal Form (1NF)</h2>
 
       <p class="comment">
         First Normal Form (1NF) is the foundation of database normalization. It ensures that a table is structured properly by eliminating duplicate and multi-valued attributes.
-        <br />
-        <br />
+        <br>
+        <br>
         A table is in 1NF if it follows these rules:
-        <ul>
+        </p><ul>
           <li><strong>Each column contains only single, indivisible values (no lists or arrays).</strong></li>
           <li><strong>Each column should have a unique identifier (Primary Key).</strong></li>
           <li><strong>No multiple values in a single column.</strong></li>
           <li><strong>Row order is not used to convey information.</strong></li>
         </ul>
-      </p>
+      <p></p>
 
       <span>Example, Unnormalized Table (UNF - UnNormalized Form):</span>
       <table>
@@ -3172,37 +3184,37 @@
       <p class="comment">
         We eliminated repeating groups, now each field contains only a single value (atomic values).
         Also we have a unique key to indentify rows as StudentID and Course columns are set as a composite key.
-        <br />
-        <br />
+        <br>
+        <br>
         But we still have redundancy (e.g., Alice's name is repeated), and the Fee depends on Course, not Student-Course combo.
       </p>
       
     </div>
 
-    <div class="block">
+    <div class="block" id="second-normal-form--2nf-">
       <h2 class="title">Second Normal Form (2NF)</h2>
 
       <p class="comment">
         Second Normal Form (2NF) is a step further in database normalization that ensures no partial dependencies exist in a table.
         (A partial dependency is when a column depends on only a part of a composite primary key instead of the whole key.)
         It eliminates redundant data by splitting tables and establishing relationships.
-        <br />
-        <br />
+        <br>
+        <br>
         A table is in 2NF if:
-        <ul>
+        </p><ul>
           <li>It is already in 1NF.</li>
           <li><strong>All non-key columns depend on the entire primary key (not just part of it).</strong></li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="comment">
         In our previous 1NF example:
-        <ul>
+        </p><ul>
           <li>StudentName depends only on StudentID</li>
           <li>Fee and Instructor depend only on Course</li>
         </ul>
         So to make it 2NF we split it into 3 tables:
-      </p>
+      <p></p>
 
       <span>Students table:</span>
       <table>
@@ -3224,7 +3236,7 @@
         </tbody>
       </table>
 
-      <br />
+      <br>
 
       <span>Courses table:</span>
       <table>
@@ -3249,7 +3261,7 @@
         </tbody>
       </table>
       
-      <br />
+      <br>
       
       <span>Enrollment table:</span>
       <table>
@@ -3280,42 +3292,42 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="third-normal-form--3nf-">
       <h2 class="title">Third Normal Form (3NF)</h2>
 
       <p class="comment">
         Third Normal Form (3NF) is the next level of database normalization that ensures no transitive dependencies exist in a table.
         (A transitive dependency is if column A depends on column B, and column B depends on column C, then A depends transitively on C.)
         It helps to further reduce redundancy and improve data integrity.
-        <br />
-        <br />
+        <br>
+        <br>
         A table is in 3NF if:
-        <ul>
+        </p><ul>
           <li>It is already in 2NF.</li>
           <li><strong>A non-key column should not depend on another non-key column.</strong></li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="comment">
         Look closely at the Courses table in the 2NF example.
-        <br />
+        <br>
         Now ask yourself:
-        <br />
+        <br>
         Is everything in this table only dependent on the primary key Course?
-        <br />
-        <br />
+        <br>
+        <br>
         If yes, then our design is in 3NF.
-        <br />
-        <br />
+        <br>
+        <br>
         But let's say you learn something new:
-        <br />
+        <br>
         "Each instructor is assigned a standard fee rate so the course's fee should be based on the instructor."
-        <br />
-        <br />
+        <br>
+        <br>
         This introduces a transitive dependency:
         Course ➝ Instructor ➝ Fee
-        <br />
-        <br />
+        <br>
+        <br>
         This violates 3NF as a non-key column (Fee) depends on another non-key column (Instructor), so we fix it by separating the Instructor:
       </p>
 
@@ -3339,7 +3351,7 @@
         </tbody>
       </table>
       
-      <br />
+      <br>
       
       <span>Instructors table:</span>
       <table>
@@ -3363,65 +3375,65 @@
       
       <p>
         Now:
-        <ul>
+        </p><ul>
           <li>Course ➝ Instructor</li>
           <li>Instructor ➝ Fee</li>
           <li>No transitive dependencies</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="boyce-codd-normal-form--bcnf-">
       <h2 class="title">Boyce-Codd Normal Form (BCNF)</h2>
 
       <p class="comment">
         BCNF is an advanced version of 3NF, ensuring even stricter rules.
         If there are multiple candidate keys, each must uniquely determine all attributes.
-        Most databases follow 3NF or BCNF to balance efficiency & performance.
+        Most databases follow 3NF or BCNF to balance efficiency &amp; performance.
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="denormalization">
       <h2 class="title">Denormalization</h2>
 
       <p class="comment">
         While normalization reduces redundancy, it can sometimes slow down queries due to joins.
 
-        <ul>
+        </p><ul>
           <li>Denormalization is the process of reintroducing redundancy to improve performance.</li>
           <li>This is useful for read-heavy applications like data warehouses.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="comment">
         When to Use denormalization?
 
-        <ul>
+        </p><ul>
           <li>Faster query performance (avoiding multiple joins).</li>
-          <li>Reporting & analytics (precomputed summaries).</li>
+          <li>Reporting &amp; analytics (precomputed summaries).</li>
           <li>Cache data for quick retrieval.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="sql-performance-optimization">
       <h2 class="title">SQL performance optimization</h2>
 
       <p class="comment">
         Indexes speed up data retrieval by creating a sorted structure for searching. However, they slow down INSERT, UPDATE, and DELETE operations because they need to be updated.
-        <br />
-        <br />
+        <br>
+        <br>
         How to use indexing effectively?
-        <ul>
+        </p><ul>
           <li>Use indexes on columns that are frequently searched or filtered (e.g., WHERE, JOIN, ORDER BY).</li>
           <li>Avoid indexing small tables (full scans are often faster).</li>
           <li>Use composite indexes for queries filtering multiple columns.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         SELECT id, name FROM Employees;  -- Faster
-        <br />
+        <br>
         SELECT * FROM Employees; -- Slower
       </p>
       <p class="comment">
@@ -3430,11 +3442,11 @@
 
       <p class="code">
         SELECT department, COUNT(*)
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE department = 'IT'
-        <br />
+        <br>
         GROUP BY department;
       </p>
       <p class="comment">
@@ -3452,40 +3464,40 @@
 
       <p class="code">
         CREATE INDEX idx_employee_department_id ON Employees(department_id);
-        <br />
+        <br>
         CREATE INDEX idx_department_id ON Departments(department_id);
-        <br />
-        <br />
+        <br>
+        <br>
         SELECT e.name, d.department_name
-        <br />
+        <br>
         FROM Employees e
-        <br />
+        <br>
         JOIN Departments d ON e.department_id = d.department_id;
       </p>
       <p class="comment">
         Optimize JOIN operations.
         In this example if department_id is not indexed, this join will be slow.
-        <br />
-        <br />
+        <br>
+        <br>
         Choose the Right JOIN Type:
-        <ul>
+        </p><ul>
           <li>INNER JOIN - Faster than OUTER JOINs (fetches only matching rows).</li>
           <li>LEFT JOIN - If needed, filter unnecessary NULLs using WHERE column IS NOT NULL.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         -- Bad (using IN with subquery - slower):
-        <br />
+        <br>
         SELECT * FROM Employees 
-        <br />
+        <br>
         WHERE department_id IN (SELECT department_id FROM Departments WHERE active = 1);
-        <br />
-        <br />
+        <br>
+        <br>
         -- Good (using EXISTS - faster):
-        <br />
+        <br>
         SELECT * FROM Employees e
-        <br />
+        <br>
         WHERE EXISTS (SELECT 1 FROM Departments d WHERE e.department_id = d.department_id AND d.active = 1);
       </p>
       <p class="comment">
@@ -3494,24 +3506,24 @@
 
       <p class="code">
         -- Example of bad data types:
-        <br />
+        <br>
         CREATE TABLE Orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id VARCHAR(255), -- Bad, should be INT
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;amount FLOAT -- Bad, should be DECIMAL(10,2)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         -- Optimized data types:
-        <br />
+        <br>
         CREATE TABLE Orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT PRIMARY KEY,  -- Faster
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;amount DECIMAL(10,2)  -- Accurate
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -3521,44 +3533,44 @@
 
       <p class="code">
         CREATE TABLE OrderSummary (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;customer_name VARCHAR(100),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;total_price DECIMAL(10,2)  -- Pre-calculated total instead of joining multiple tables
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
-        Use proper normalization & denormalization.
+        Use proper normalization &amp; denormalization.
         In this example instead of doing multiple JOINs for an e-commerce order, we store frequently accessed data in one table.
       </p>
 
       <p class="comment">
         Use query caching to avoid recomputing:
-        <ul>
+        </p><ul>
           <li>Enable query cache - If the same queries run frequently.</li>
           <li>Use materialized views - Store results of complex calculations for re-use.</li>
           <li>Cache results in application layer - Instead of hitting the database every time.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TABLE Orders (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_id INT,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;order_date DATE
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         ) PARTITION BY RANGE (YEAR(order_date)) (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;PARTITION p2019 VALUES LESS THAN (2020),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;PARTITION p2020 VALUES LESS THAN (2021),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;PARTITION p2021 VALUES LESS THAN (2022)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -3569,18 +3581,18 @@
 
       <p class="code">
         -- Bad (nested subquery - slower):
-        <br />
+        <br>
         SELECT * FROM Employees
-        <br />
+        <br>
         WHERE department_id = (SELECT department_id FROM Departments WHERE department_name = 'IT');
-        <br />
-        <br />
+        <br>
+        <br>
         -- Good (using JOIN - faster):
-        <br />
+        <br>
         SELECT e.* FROM Employees e
-        <br />
+        <br>
         JOIN Departments d ON e.department_id = d.department_id
-        <br />
+        <br>
         WHERE d.department_name = 'IT';
       </p>
       <p class="comment">
@@ -3590,29 +3602,29 @@
 
       <p class="code">
         EXPLAIN ANALYZE
-        <br />
+        <br>
         SELECT *
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE name = 'John Doe';
       </p>
       <p class="comment">
         Monitor query performance.
         Use EXPLAIN (MySQL, PostgreSQL) or EXPLAIN ANALYZE (PostgreSQL) to check how a query is executed and optimized.
-        <br />
-        <br />
+        <br>
+        <br>
         It shows:
-        <ul>
+        </p><ul>
           <li>Indexes used or missing</li>
           <li>Query execution time</li>
           <li>Full table scans (bad!)</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         INSERT INTO Orders (order_id, amount)
-        <br />
+        <br>
         VALUES (101, 200), (102, 300), (103, 150);
       </p>
       <p class="comment">
@@ -3622,13 +3634,13 @@
 
       <p class="code">
         START TRANSACTION;
-        <br />
+        <br>
         UPDATE Orders
-        <br />
+        <br>
         SET amount = amount * 1.1
-        <br />
+        <br>
         WHERE customer_id = 5;
-        <br />
+        <br>
         COMMIT;
       </p>
       <p class="comment">
@@ -3651,30 +3663,30 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="common-table-expressions--cte--and-recursive-queries">
       <h2 class="title">Common Table Expressions (CTE) and recursive queries</h2>
 
       <p class="comment">
         A Common Table Expression (CTE) is a temporary result set that exists only during the execution of a query.
         It makes complex queries more readable and helps in recursive queries.
 
-        <ul>
+        </p><ul>
           <li>Improves Readability - Breaks complex queries into simpler parts.</li>
           <li>Reusable - You can reference a CTE multiple times in the same query.</li>
           <li>Better Performance - Helps with optimization by avoiding repeated calculations.</li>
           <li>Supports Recursion - Essential for hierarchical data (e.g., organizational trees).</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         WITH cte_name AS (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;-- CTE Query
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT column1, column2 FROM SomeTable WHERE condition
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         )
-        <br />
+        <br>
         SELECT * FROM cte_name;
       </p>
       <p class="comment">
@@ -3683,37 +3695,37 @@
 
       <p class="code">
         -- Without CTE (messy query):
-        <br />
+        <br>
         SELECT e.name, d.department_name, COUNT(*) AS total_employees
-        <br />
+        <br>
         FROM Employees e
-        <br />
+        <br>
         JOIN Departments d ON e.department_id = d.department_id
-        <br />
+        <br>
         WHERE d.active = 1
-        <br />
+        <br>
         GROUP BY e.name, d.department_name
-        <br />
-        HAVING COUNT(*) > 5;
-        <br />
-        <br />
+        <br>
+        HAVING COUNT(*) &gt; 5;
+        <br>
+        <br>
         -- Using a CTE (better structure):
-        <br />
+        <br>
         WITH ActiveDepartments AS (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT department_id, department_name FROM Departments WHERE active = 1
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         )
-        <br />
+        <br>
         SELECT e.name, d.department_name, COUNT(*) AS total_employees
-        <br />
+        <br>
         FROM Employees e
-        <br />
+        <br>
         JOIN ActiveDepartments d ON e.department_id = d.department_id
-        <br />
+        <br>
         GROUP BY e.name, d.department_name
-        <br />
-        HAVING COUNT(*) > 5;
+        <br>
+        HAVING COUNT(*) &gt; 5;
       </p>
       <p class="comment">
         The CTE ActiveDepartments filters active departments first.
@@ -3722,58 +3734,58 @@
 
       <p class="code">
         WITH RecursiveCTE AS (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;-- Base Case (Starting Point)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT column1, column2 FROM Table WHERE condition
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;UNION ALL
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;-- Recursive Case (Refers to Itself)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT column1, column2 FROM Table
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;JOIN RecursiveCTE ON Table.some_id = RecursiveCTE.some_id
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         )
-        <br />
+        <br>
         SELECT * FROM RecursiveCTE;
       </p>
       <p class="comment">
         A recursive CTE is used when dealing with hierarchical data, like:
-        <ul>
+        </p><ul>
           <li>Employee-manager relationships (Org Charts)</li>
           <li>Category-subcategory structures</li>
           <li>Family trees</li>
           <li>Graph traversal</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         WITH RECURSIVE EmployeeHierarchy AS (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT employee_id, name, manager_id, 1 AS level
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FROM Employees
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHERE employee_id = 1
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;UNION ALL
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT e.employee_id, e.name, e.manager_id, eh.level + 1
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FROM Employees e
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;JOIN EmployeeHierarchy eh ON e.manager_id = eh.employee_id
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;WHERE eh.level < 5  -- Stop at 5 levels deep
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;WHERE eh.level &lt; 5  -- Stop at 5 levels deep
+        &nbsp;&nbsp;<br>
         )
-        <br />
+        <br>
         SELECT * FROM EmployeeHierarchy;
       </p>
       <p class="comment">
@@ -3782,7 +3794,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="window-functions">
       <h2 class="title">Window functions</h2>
 
       <p class="comment">
@@ -3792,15 +3804,15 @@
 
       <p class="code">
         FUNCTION() OVER (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;-- Divides the dataset into groups (optional):
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;PARTITION BY column_name
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;-- Defines the order for calculations (optional):
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ORDER BY column_name
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         )
       </p>
       <p class="comment">
@@ -3882,9 +3894,9 @@
 
       <p class="code">
         SELECT name, department, salary,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS row_num
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM Employees;
       </p>
       <p class="comment">
@@ -3936,9 +3948,9 @@
       
       <p class="code">
         SELECT name, department, salary,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank_num
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM Employees;
       </p>
       <p class="comment">
@@ -3990,19 +4002,19 @@
 
       <p class="code">
         SELECT
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;Region,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;Salesperson,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SaleAmount,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SUM(SaleAmount) OVER (
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;PARTITION BY Region
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;) AS TotalPerRegion
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM Sales;
       </p>
       <p class="comment">
@@ -4053,7 +4065,7 @@
       </table>      
     </div>
 
-    <div class="block">
+    <div class="block" id="json-and-xml-handling">
       <h2 class="title">JSON and XML handling</h2>
 
       <p class="comment">
@@ -4064,18 +4076,18 @@
 
       <p class="code">
         CREATE TABLE Employees (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;details JSON  -- Stores structured JSON data
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         INSERT INTO Employees (id, name, details)
-        <br />
+        <br>
         VALUES (1, 'Alice', '{"age": 30, "position": "Developer", "skills": ["SQL", "Python"]}');
       </p>
       <p class="comment">
@@ -4084,12 +4096,12 @@
 
       <p class="code">
         -- Method 1
-        <br />
-        SELECT name, details->>'$.skills[0]' AS first_skill FROM Employees;
-        <br />
-        <br />
+        <br>
+        SELECT name, details-&gt;&gt;'$.skills[0]' AS first_skill FROM Employees;
+        <br>
+        <br>
         -- Method 2
-        <br />
+        <br>
         SELECT name, JSON_EXTRACT(details, '$.skills[0]') AS first_skill FROM Employees;
       </p>
       <p class="comment">
@@ -4113,9 +4125,9 @@
 
       <p class="code">
         UPDATE Employees
-        <br />
+        <br>
         SET details = JSON_SET(details, '$.position', 'Senior Developer')
-        <br />
+        <br>
         WHERE id = 1;
       </p>
       <p class="comment">
@@ -4124,7 +4136,7 @@
 
       <p class="code">
         SELECT * FROM Employees
-        <br />
+        <br>
         WHERE JSON_CONTAINS(details, '"Python"', '$.skills');
       </p>
       <p class="comment">
@@ -4139,18 +4151,18 @@
 
       <p class="code">
         CREATE TABLE Products (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;id INT PRIMARY KEY,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;name VARCHAR(50),
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;specs XML  -- Stores structured XML data
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
-        <br />
-        <br />
+        <br>
+        <br>
         INSERT INTO Products (id, name, specs)
-        <br />
+        <br>
         VALUES (1, 'Laptop', '<product><brand>Dell</brand><price>1000</price></product>');
       </p>
       <p class="comment">
@@ -4159,7 +4171,7 @@
 
       <p class="code">
         SELECT name, specs.value('(/product/brand)[1]', 'VARCHAR(50)') AS brand
-        <br />
+        <br>
         FROM Products;
       </p>
       <p class="comment">
@@ -4183,26 +4195,26 @@
 
       <p class="code">
         UPDATE Products
-        <br />
+        <br>
         SET specs.modify('replace value of (/product/price)[1] with 1200')
-        <br />
+        <br>
         WHERE id = 1;
       </p>
       <p class="comment">
         Updates <price> inside XML.
-      </p>
+      </price></p>
 
       <p class="code">
         SELECT * FROM Products
-        <br />
+        <br>
         WHERE specs.exist('/product[brand="Dell"]') = 1;
       </p>
       <p class="comment">
         Finds products where <brand> is "Dell".
-      </p>
+      </brand></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="case">
       <h2 class="title">CASE</h2>
 
       <p class="comment">
@@ -4211,15 +4223,15 @@
 
       <p class="code">
         CASE expression
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHEN value1 THEN result1
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHEN value2 THEN result2
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;...
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ELSE default_result
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END
       </p>
       <p class="comment">
@@ -4228,15 +4240,15 @@
 
       <p class="code">
         CASE 
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHEN condition1 THEN result1
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHEN condition2 THEN result2
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;...
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;ELSE default_result
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END
       </p>
       <p class="comment">
@@ -4245,21 +4257,21 @@
 
       <p class="code">
         SELECT name, score,
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;CASE
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 90 THEN 'A'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 80 THEN 'B'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 70 THEN 'C'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 60 THEN 'D'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 90 THEN 'A'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 80 THEN 'B'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 70 THEN 'C'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 60 THEN 'D'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'F'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END AS grade
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         FROM Students;
       </p>
       <p class="comment">
@@ -4300,17 +4312,17 @@
 
       <p class="code">
         SELECT name, score
-        <br />
+        <br>
         FROM Students
-        <br />
+        <br>
         ORDER BY 
-        <br />
+        <br>
         &nbsp;&nbsp;CASE
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score < 60 THEN 1
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &lt; 60 THEN 1
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ELSE 2
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END;
       </p>
       <p class="comment">
@@ -4320,21 +4332,21 @@
 
       <p class="code">
         UPDATE Students
-        <br />
+        <br>
         SET grade =
-        <br />
+        <br>
         &nbsp;&nbsp;CASE
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 90 THEN 'A'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 80 THEN 'B'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 70 THEN 'C'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
-        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score >= 60 THEN 'D'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 90 THEN 'A'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 80 THEN 'B'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 70 THEN 'C'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;WHEN score &gt;= 60 THEN 'D'
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;ELSE 'F'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END;
       </p>
       <p class="comment">
@@ -4342,7 +4354,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="operators">
       <h2 class="title">Operators</h2>
 
       <table>
@@ -4579,13 +4591,13 @@
 
       <p class="code">
         SELECT name, salary
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE department = 'Sales'
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;AND salary BETWEEN 4000 AND 6000
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;AND name LIKE 'A%';
       </p>
       <p class="comment">
@@ -4593,13 +4605,13 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="like">
       <h2 class="title">LIKE</h2>
 
       <p class="comment">
         The LIKE operator is used in a WHERE clause to search for a specified pattern in a column (usually a VARCHAR, TEXT, or CHAR type).
 
-        <ul>
+        </p><ul>
           <li>% - Matches zero or more characters</li>
           <li>_ - Matches exactly one character</li>
         </ul>
@@ -4609,13 +4621,13 @@
           <li>PostgreSQL - Case-sensitive unless you use ILIKE (case-insensitive LIKE).</li>
           <li>SQL Server - Depends on the collation settings.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         SELECT column1, column2, ...
-        <br />
+        <br>
         FROM table_name
-        <br />
+        <br>
         WHERE column_name LIKE pattern;
       </p>
       <p class="comment">
@@ -4624,7 +4636,7 @@
 
       <p class="code">
         SELECT * FROM Customers
-        <br />
+        <br>
         WHERE name LIKE 'A%';
       </p>
       <p class="comment">
@@ -4633,7 +4645,7 @@
 
       <p class="code">
         SELECT * FROM Customers
-        <br />
+        <br>
         WHERE name LIKE '%son';
       </p>
       <p class="comment">
@@ -4642,7 +4654,7 @@
 
       <p class="code">
         SELECT * FROM Products
-        <br />
+        <br>
         WHERE description LIKE '%organic%';
       </p>
       <p class="comment">
@@ -4651,7 +4663,7 @@
 
       <p class="code">
         SELECT * FROM Users
-        <br />
+        <br>
         WHERE username LIKE 'm_ke';
       </p>
       <p class="comment">
@@ -4660,7 +4672,7 @@
 
       <p class="code">
         SELECT * FROM Books
-        <br />
+        <br>
         WHERE title NOT LIKE 'The%';
       </p>
       <p class="comment">
@@ -4668,7 +4680,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="in">
       <h2 class="title">IN</h2>
 
       <p class="comment">
@@ -4677,9 +4689,9 @@
 
       <p class="code">
         SELECT column1, column2, ...
-        <br />
+        <br>
         FROM table_name
-        <br />
+        <br>
         WHERE column_name IN (value1, value2, value3, ...);
       </p>
       <p class="comment">
@@ -4688,14 +4700,14 @@
 
       <p class="code">
         SELECT name, department
-        <br />
+        <br>
         FROM Employees
-        <br />
+        <br>
         WHERE department IN ('HR', 'IT', 'Marketing');
-        <br />
-        <br />
+        <br>
+        <br>
         -- It's the same as:
-        <br />
+        <br>
         WHERE department = 'HR' OR department = 'IT' OR department = 'Marketing'
       </p>
       <p class="comment">
@@ -4705,17 +4717,17 @@
 
       <p class="code">
         SELECT name
-        <br />
+        <br>
         FROM Students
-        <br />
+        <br>
         WHERE class_id IN (
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;SELECT id
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;FROM Classes
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;WHERE teacher = 'Ms. Smith'
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         );
       </p>
       <p class="comment">
@@ -4725,7 +4737,7 @@
 
       <p class="code">
         SELECT * FROM Products
-        <br />
+        <br>
         WHERE category NOT IN ('Clothing', 'Electronics');
       </p>
       <p class="comment">
@@ -4735,7 +4747,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="aliases">
       <h2 class="title">Aliases</h2>
 
       <p class="comment">
@@ -4745,16 +4757,16 @@
 
       <p class="code">
         -- Method 1
-        <br />
+        <br>
         SELECT column_name AS alias_name
-        <br />
+        <br>
         FROM table_name;
-        <br />
-        <br />
+        <br>
+        <br>
         -- Method 2
-        <br />
+        <br>
         SELECT column_name alias_name
-        <br />
+        <br>
         FROM table_name;
       </p>
       <p class="comment">
@@ -4763,7 +4775,7 @@
 
       <p class="code">
         SELECT t.column_name
-        <br />
+        <br>
         FROM table_name AS t;
       </p>
       <p class="comment">
@@ -4772,7 +4784,7 @@
 
       <p class="code">
         SELECT salary AS "Monthly Salary"
-        <br />
+        <br>
         FROM Employees;
       </p>
       <p class="comment">
@@ -4781,7 +4793,7 @@
 
       <p class="code">
         SELECT price * quantity AS total_cost
-        <br />
+        <br>
         FROM Orders;
       </p>
       <p class="comment">
@@ -4789,15 +4801,15 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="triggers">
       <h2 class="title">Triggers</h2>
 
       <p class="comment">
         A trigger is a special kind of stored procedure that automatically runs when a specific event occurs on a table or view.
-        <br />
-        <br />
+        <br>
+        <br>
         Triggers are fired automatically in response to these events:
-        <ul>
+        </p><ul>
           <li>INSERT</li>
           <li>UPDATE</li>
           <li>DELETE</li>
@@ -4808,21 +4820,21 @@
           <li>BEFORE the event happens (to validate or modify)</li>
           <li>AFTER the event happens (to log, audit, or react)</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         CREATE TRIGGER log_insert
-        <br />
+        <br>
         AFTER INSERT ON Employees
-        <br />
+        <br>
         FOR EACH ROW
-        <br />
+        <br>
         BEGIN
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;INSERT INTO LogTable (event_type, employee_id, action_time)
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;VALUES ('INSERT', NEW.id, CURRENT_TIMESTAMP);
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END;        
       </p>
       <p class="comment">
@@ -4832,21 +4844,21 @@
 
       <p class="code">
         CREATE TRIGGER validate_salary
-        <br />
+        <br>
         BEFORE UPDATE ON Employees
-        <br />
+        <br>
         FOR EACH ROW
-        <br />
+        <br>
         BEGIN
-        &nbsp;&nbsp;<br />
-        &nbsp;&nbsp;IF NEW.salary < 0 THEN
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;IF NEW.salary &lt; 0 THEN
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;SIGNAL SQLSTATE '45000'
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;SET MESSAGE_TEXT = 'Salary cannot be negative';
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;END IF;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         END;        
       </p>
       <p class="comment">
@@ -4856,17 +4868,17 @@
 
       <p class="comment">
         The keywords inside triggers:
-        <ul>
+        </p><ul>
           <li>NEW: Refers to the new row values (for INSERT or UPDATE)</li>
           <li>OLD: Refers to the old row values (for UPDATE or DELETE)</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
     <div style="width: 100%; text-align: center; margin-top: 50px;">
       <p>
         This document's home with other cheat sheets you might be interested in:
-        <br />
+        <br>
         <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
       </p>
     </div>
@@ -4874,22 +4886,22 @@
     <div style="width: 100%; text-align: center;">
       <p>
         Sources:
-        <br />
+        <br>
         <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://dev.to/">https://dev.to/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
-        <br />
+        <br>
       </p>
     </div>
 
     <div style="width: 100%; text-align: center;">
       <p>
         License:
-        <br />
+        <br>
         GNU General Public License v3.0 or later
       </p>
     </div>
@@ -4921,6 +4933,24 @@
           event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
         });
       });
+
+      // Anchors click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('title')) return;
+
+        const blockId = event.target.closest('.block').id;
+
+        const currentUrlWithoutAnchor = window.location.href.replace(/#.*$/, "");
+
+        const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
+
+        navigator.clipboard.writeText(newUrlWithAnchor);
+      });
+
+      // Anchors highlight
+      if (window.location.hash) {
+        document.querySelector(`${window.location.hash}`)?.style.setProperty('background-color', 'rgb(55,55,55)'); 
+      }
     </script>
   </body>
 </html>
