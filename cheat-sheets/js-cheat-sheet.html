@@ -22,14 +22,13 @@
       }
 
       h2.title {
-        position: relative;
         cursor: pointer;
-        padding-right: 40px;
+        --after-content: "🔗";
       }
 
       h2.title::after {
-        content: "🔗";
-        position: absolute;
+        content: var(--after-content);
+        color: gray;
         margin-left: 10px;
       }
 
@@ -40,15 +39,16 @@
         padding: 5px;
         overflow-x: auto;
         white-space: nowrap;
+        --after-content: "📋";
         --scroll-offset: 0px;
       }
 
       .code::after {
         display: none;
-        content: "📋";
+        content: var(--after-content);
         position: absolute;
         top: 0;
-        right: var(--scroll-offset);;
+        right: var(--scroll-offset);
         cursor: pointer;
       }
 
@@ -6143,11 +6143,17 @@
 
         let processedInnerText = event.target.innerText;
         // Remove all non-breaking space character
-        processedInnerText = processedInnerText.replaceAll(" ", " ");
+        processedInnerText = processedInnerText.replaceAll(' ', ' ');
         // Remove trailing white space characters
         processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
 
         navigator.clipboard.writeText(processedInnerText);
+
+        event.target.style.setProperty('--after-content', '"code copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"📋"');
+        }, 3000);
       });
 
       // Click-to-copy icon reposition on scroll
@@ -6168,6 +6174,12 @@
         const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
 
         navigator.clipboard.writeText(newUrlWithAnchor);
+
+        event.target.style.setProperty('--after-content', '"link copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"🔗"');
+        }, 3000);
       });
 
       // Anchors highlight
