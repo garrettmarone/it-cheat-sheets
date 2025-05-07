@@ -21,6 +21,18 @@
         box-sizing: border-box;
       }
 
+      h2.title {
+        position: relative;
+        cursor: pointer;
+        padding-right: 40px;
+      }
+
+      h2.title::after {
+        content: "🔗";
+        position: absolute;
+        margin-left: 10px;
+      }
+
       .code {
         position: relative;
         background-color: rgba(255, 255, 255, 0.2);
@@ -77,12 +89,12 @@
   </head>
 
   <body>
-    <div class="block">
+    <div class="block" id="basic-setup">
       <h2 class="title">Basic setup</h2>
 
       <p class="code">
         git config --global user.name "Your Name"
-        <br />
+        <br>
         git config --global user.email "you@example.com"        
       </p>
       <p class="comment">
@@ -108,9 +120,9 @@
 
       <p class="code">
         git config --global core.editor "code --wait" # For VS Code
-        <br />
+        <br>
         git config --global core.editor "nano" # For Nano
-        <br />
+        <br>
         git config --global core.editor "vim" # For Vim        
       </p>
       <p class="comment">
@@ -125,7 +137,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="repository-basics">
       <h2 class="title">Repository basics</h2>
 
       <p class="code">
@@ -155,20 +167,20 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="staging-and-committing">
       <h2 class="title">Staging and committing</h2>
 
       <p class="comment">
         Think of Git like a three (plus one if you want to use a remote repository) stage process:
-        <br />
+        <br>
         working directory → staging area → local repository → remote repository (optional)
-        <ul>
+        </p><ul>
           <li>working directory - where you edit files</li>
           <li>staging area - where you say “I want to save this”</li>
           <li>local repository - the actual snapshot that is saved</li>
           <li>remote repository (optional) - the snapshot that is stored remotely (for example on GitLab, GitHub)</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         git status
@@ -214,17 +226,17 @@
       </p>
       <p class="comment">
         This records changes to the repository.
-        <br />
-        <br />
+        <br>
+        <br>
         A commit includes:
-        <ul>
+        </p><ul>
           <li>a unique SHA hash</li>
           <li>author info</li>
           <li>timestamp</li>
           <li>commit message</li>
           <li>a snapshot of the staged files</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         git commit -am "Update tracked files"
@@ -235,7 +247,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="viewing-history">
       <h2 class="title">Viewing history</h2>
 
       <p class="code">
@@ -244,13 +256,13 @@
       <p class="comment">
         Shows the commit history, including:
 
-        <ul>
+        </p><ul>
           <li>commit hash (e.g., abc1234)</li>
           <li>author</li>
           <li>date</li>
           <li>commit message</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         git log --oneline
@@ -328,7 +340,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="branches">
       <h2 class="title">Branches</h2>
 
       <p class="code">
@@ -355,12 +367,12 @@
 
       <p class="code">
         // Method 1
-        <br />
+        <br>
         git checkout -b &lt;branch-name&gt;
-        <br />
-        <br />
+        <br>
+        <br>
         // Method 2
-        <br />
+        <br>
         git switch -c &lt;branch-name&gt;
       </p>
       <p class="comment">
@@ -369,12 +381,12 @@
 
       <p class="code">
         // Method 1
-        <br />
+        <br>
         git checkout &lt;branch-name&gt;
-        <br />
-        <br />
+        <br>
+        <br>
         // Method 2
-        <br />
+        <br>
         git switch &lt;branch-name&gt;
       </p>
       <p class="comment">
@@ -390,12 +402,12 @@
 
       <p class="code">
         // Rename current branch
-        <br />
+        <br>
         git branch -m &lt;new-branch-name&gt;
-        <br />
-        <br />
+        <br>
+        <br>
         // Rename another branch
-        <br />
+        <br>
         git branch -m &lt;old-branch-name&gt; &lt;new-branch-name&gt;
       </p>
       <p class="comment">
@@ -404,12 +416,12 @@
 
       <p class="code">
         // Safe delete (only if the branch is fully merged)
-        <br />
+        <br>
         git branch -d &lt;branch-name&gt;
-        <br />
-        <br />
+        <br>
+        <br>
         // Force delete
-        <br />
+        <br>
         git branch -D &lt;branch-name&gt;
       </p>
       <p class="comment">
@@ -443,7 +455,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="remote-repos">
       <h2 class="title">Remote repos</h2>
 
       <p class="code">
@@ -495,10 +507,10 @@
 
       <p class="code">
         git push origin main
-        <br />
-        <br />
+        <br>
+        <br>
         // For first time pushing
-        <br />
+        <br>
         git push -u origin main
       </p>
       <p class="comment">
@@ -532,10 +544,10 @@
 
       <p class="code">
         git push origin main --force
-        <br />
-        <br />
+        <br>
+        <br>
         // Typical usecase
-        <br />
+        <br>
         git push -f origin &lt;commit-hash-you-want-to-force&gt;:&lt;branch-name&gt;
       </p>
       <p class="comment">
@@ -553,17 +565,17 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="undoing-things">
       <h2 class="title">Undoing things</h2>
 
       <p class="code">
         // Method 1
-        <br />
+        <br>
         git checkout -- index.html
-        <br />
-        <br />
+        <br>
+        <br>
         // Method 2
-        <br />
+        <br>
         git restore index.html
       </p>
       <p class="comment">
@@ -573,12 +585,12 @@
 
       <p class="code">
         // Method 1
-        <br />
+        <br>
         git reset index.html
-        <br />
-        <br />
+        <br>
+        <br>
         // Method 2
-        <br />
+        <br>
         git restore --staged index.html
       </p>
       <p class="comment">
@@ -631,7 +643,7 @@
 
       <p class="code">
         git checkout &lt;commit-hash&gt;
-        <br />
+        <br>
         git checkout -b feature/from-old-commit
       </p>
       <p class="comment">
@@ -656,12 +668,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="merge">
       <h2 class="title">Merge</h2>
 
       <p class="code">
         git checkout main
-        <br />
+        <br>
         git merge feature-branch
       </p>
       <p class="comment">
@@ -671,27 +683,27 @@
 
       <p class="code">
         // Merge conflict message
-        <br />
+        <br>
         CONFLICT (content): Merge conflict in index.html
-        <br />
-        <br />
+        <br>
+        <br>
         // Open index.html and look for
-        <br />
-        <<<<<<< HEAD
-        <br />
+        <br>
+        &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+        <br>
         Current changes in main
-        <br />
+        <br>
         =======
-        <br />
+        <br>
         Changes in feature-branch
-        <br />
-        >>>>>>> feature-branch
-        <br />
-        <br />
+        <br>
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch
+        <br>
+        <br>
         // After manually resolving the conflict:
-        <br />
+        <br>
         git add index.html
-        <br />
+        <br>
         git commit
       </p>
       <p class="comment">
@@ -731,7 +743,7 @@
 
       <p class="code">
         git merge --squash feature-branch
-        <br />
+        <br>
         git commit -m "Add feature in one clean commit"        
       </p>
       <p class="comment">
@@ -741,40 +753,40 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="rebase">
       <h2 class="title">Rebase</h2>
 
       <p class="code">
         git checkout feature
-        <br />
+        <br>
         git rebase main
-        <br />
-        <br />
+        <br>
+        <br>
         // Or from the main branch
-        <br />
+        <br>
         git rebase feature
       </p>
       <p class="comment">
         This is a basic rebase flow.
-        <br />
+        <br>
         During this git:
-        <ul>
+        </p><ul>
           <li>moves your branch tip temporarily aside</li>
           <li>rewinds to the point where feature branched off main</li>
           <li>applies commits from feature brancch on top of commits in main branch</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         // This is cleaner
-        <br />
+        <br>
         git fetch origin
-        <br />
+        <br>
         git rebase origin/main
-        <br />
-        <br />
+        <br>
+        <br>
         // Than this
-        <br />
+        <br>
         git merge origin/main
       </p>
       <p class="comment">
@@ -792,14 +804,14 @@
 
       <p class="code">
         // After fixing a conflict
-        <br />
+        <br>
         git add index.html
-        <br />
+        <br>
         git rebase --continue
-        <br />
-        <br />
+        <br>
+        <br>
         // Or you can cancel it
-        <br />
+        <br>
         git rebase --abort
       </p>
       <p class="comment">
@@ -815,14 +827,14 @@
 
       <p>
         The difference between merge and rebase is:
-        <ul>
+        </p><ul>
           <li>git merge: combines two branches by creating a new merge commit, preserving the full history and showing when and where branches diverged and came together.</li>
           <li>git rebase: moves your commits to start on top of another branch, creating a linear, cleaner history by rewriting commit history, but it's riskier if used on shared branches.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="cherry-pick">
       <h2 class="title">Cherry-pick</h2>
 
       <p class="code">
@@ -834,12 +846,12 @@
 
       <p class="code">
         // Add modified files after conflicts are resolved
-        <br />
+        <br>
         git add index.html
-        <br />
-        <br />
+        <br>
+        <br>
         // Then continue the process
-        <br />
+        <br>
         git cherry-pick --continue
       </p>
       <p class="comment">
@@ -854,7 +866,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="stash">
       <h2 class="title">Stash</h2>
 
       <p class="code">
@@ -873,12 +885,12 @@
 
       <p class="code">
         // Restore all changes
-        <br />
+        <br>
         git stash apply
-        <br />
-        <br />
+        <br>
+        <br>
         // Restore only a specific change
-        <br />
+        <br>
         git stash apply stash@{1}
       </p>
       <p class="comment">
@@ -915,10 +927,10 @@
 
       <p class="code">
         git stash -u # or --include-untracked
-        <br />
-        <br />
+        <br>
+        <br>
         // Include ignored files
-        <br />
+        <br>
         git stash -a # or --all
       </p>
       <p class="comment">
@@ -927,7 +939,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="bisect">
       <h2 class="title">Bisect</h2>
 
       <p class="code">
@@ -961,12 +973,12 @@
 
       <p class="code">
         // If the current commit has the bug
-        <br />
+        <br>
         git bisect bad
-        <br />
-        <br />
+        <br>
+        <br>
         // If the current commit does not have the bug
-        <br />
+        <br>
         git bisect good 
       </p>
       <p class="comment">
@@ -975,7 +987,7 @@
 
       <p class="comment">
         Git keeps narrowing down the range with each answer until it says:
-        <br />
+        <br>
         "&lt;commit-hash&gt; is the first bad commit"
       </p>
 
@@ -987,14 +999,14 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="hooks">
       <h2 class="title">Hooks</h2>
 
       <p class="code">
         pre-commit.sample
-        <br />
+        <br>
         commit-msg.sample
-        <br />
+        <br>
         pre-push.sample
       </p>
       <p class="comment">
@@ -1053,18 +1065,18 @@
 
       <p class="code">
         #!/bin/bash
-        <br />
-        <br />
+        <br>
+        <br>
         echo "Running pre-commit checks..."
-        <br />
+        <br>
         npm run lint
-        <br />
+        <br>
         if [ $? -ne 0 ]; then
-        <br />
+        <br>
         &nbsp;&nbsp;echo "Linting failed! Commit aborted."
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;exit 1
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         fi        
       </p>
       <p class="comment">
@@ -1075,29 +1087,29 @@
 
       <p class="code">
         // Create a directory in the repo for shared hook scripts
-        <br />
+        <br>
         mkdir .githooks
-        <br />
-        <br />
+        <br>
+        <br>
         // Configure Git to use the custom hooks path
-        <br />
+        <br>
         git config core.hooksPath .githooks
-        <br />
-        <br />
+        <br>
+        <br>
         // Make sure scripts are executable
-        <br />
+        <br>
         chmod +x .githooks/*
-        <br />
-        <br />
+        <br>
+        <br>
         // Commit the hooks
-        <br />
+        <br>
         git add .githooks
-        <br />
+        <br>
         git commit -m "Add shared Git hooks"
-        <br />
-        <br />
+        <br>
+        <br>
         // When someone else clones the repo, they also need to configure Git to use the custom hooks
-        <br />
+        <br>
         git config core.hooksPath .githooks
       </p>
       <p class="comment">
@@ -1111,7 +1123,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="submodules">
       <h2 class="title">Submodules</h2>
 
       <p class="code">
@@ -1124,7 +1136,7 @@
 
       <p class="code">
         git clone https://gitlab.com/davidvarga/it-cheat-sheets.git
-        <br />
+        <br>
         git submodule update --init --recursive
       </p>
       <p class="comment">
@@ -1134,14 +1146,14 @@
 
       <p class="code">
         // From the submodule
-        <br />
+        <br>
         cd libs/library
-        <br />
+        <br>
         git pull origin main
-        <br />
-        <br />
+        <br>
+        <br>
         // From the parent repo
-        <br />
+        <br>
         git submodule update --remote
       </p>
       <p class="comment">
@@ -1150,7 +1162,7 @@
 
       <p class="code">
         git add libs/library
-        <br />
+        <br>
         git commit -m "Update submodule to latest commit"        
       </p>
       <p class="comment">
@@ -1160,9 +1172,9 @@
 
       <p class="code">
         git submodule deinit libs/library
-        <br />
+        <br>
         git rm libs/library
-        <br />
+        <br>
         rm -rf .git/modules/libs/library
       </p>
       <p class="comment">
@@ -1170,7 +1182,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="subtrees">
       <h2 class="title">Subtrees</h2>
 
       <p class="code">
@@ -1203,7 +1215,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="worktrees">
       <h2 class="title">Worktrees</h2>
 
       <p class="code">
@@ -1214,16 +1226,16 @@
         If "feature-x" doesn't exist yet Git creates it.
         Now there are two folders, the original repo (maybe on main) and the new worktree (on feature-x).
         This is useful for creating additional worktrees from a repository instead of having multiple clones.
-        <br />
-        <br />
+        <br>
+        <br>
         This way you can:
-        <ul>
+        </p><ul>
           <li>Work on two (or more) branches at the same time without switching back and forth.</li>
           <li>Run different versions of the same project side-by-side (e.g., main vs feature-x).</li>
           <li>Test or debug something quickly without messing up your current working state.</li>
           <li>Save disk space (because worktrees share the Git object database).</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         git worktree list
@@ -1240,7 +1252,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="reflog">
       <h2 class="title">Reflog</h2>
 
       <p class="code">
@@ -1250,24 +1262,24 @@
         This shows a log of where the HEAD and branch references have been, including commits that might have been "lost" due to resets, rebases, or checkouts.
         Even if a commit is no longer part of the visible history (e.g., you did "git reset" or deleted a branch), Git still knows it existed and reflog is how to find it.
         It's like a private undo history for your local repo only.
-        <br />
-        <br />
+        <br>
+        <br>
         Each entry shows:
-        <ul>
+        </p><ul>
           <li>A reference number: HEAD@{0} (most recent), HEAD@{1} (before that), etc.</li>
           <li>What happened: a commit, a rebase, a reset, a checkout, etc.</li>
           <li>The commit hash you can use to recover from</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         git reflog
-        <br />
+        <br>
         git checkout &lt;commit-hash&gt;
-        <br />
-        <br />
+        <br>
+        <br>
         // Another Method
-        <br />
+        <br>
         git reset --hard HEAD@{2}
       </p>
       <p class="comment">
@@ -1276,7 +1288,7 @@
 
       <p class="code">
         git reflog
-        <br />
+        <br>
         git reset --hard HEAD@{before-rebase}
       </p>
       <p class="comment">
@@ -1285,7 +1297,7 @@
 
       <p class="code">
         git reflog
-        <br />
+        <br>
         git checkout -b recovered-branch &lt;commit-hash&gt;
       </p>
       <p class="comment">
@@ -1294,7 +1306,7 @@
 
       <p class="code">
         git reflog expire --expire=now --all
-        <br />
+        <br>
         git gc --prune=now        
       </p>
       <p class="comment">
@@ -1304,53 +1316,53 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="ignoring-files">
       <h2 class="title">Ignoring files</h2>
 
       <p class="code">
         # Ignore OS files
-        <br />
+        <br>
         .DS_Store
-        <br />
+        <br>
         Thumbs.db
-        <br />
-        <br />
+        <br>
+        <br>
         # Ignore logs
-        <br />
+        <br>
         *.log
-        <br />
-        <br />
+        <br>
+        <br>
         # Ignore compiled output
-        <br />
+        <br>
         /dist
-        <br />
+        <br>
         /build
-        <br />
+        <br>
         *.o
-        <br />
+        <br>
         *.class
-        <br />
-        <br />
+        <br>
+        <br>
         # Ignore environment files
-        <br />
+        <br>
         .env
-        <br />
+        <br>
         *.key
-        <br />
-        <br />
+        <br>
+        <br>
         # Ignore dependencies
-        <br />
+        <br>
         node_modules/
-        <br />
+        <br>
         vendor/
-        <br />
-        <br />
+        <br>
+        <br>
         # Ignore IDEs/editors
-        <br />
+        <br>
         .vscode/
-        <br />
+        <br>
         .idea/
-        <br />
+        <br>
         *.swp
       </p>
       <p class="comment">
@@ -1368,30 +1380,30 @@
 
       <p class="comment">
         Pattern rules of .gitignore files:
-        <ul>
+        </p><ul>
           <li>*.log : Ignore all .log files</li>
           <li>build/ : Ignore the whole build folder</li>
           <li>/config.json : Ignore that file only at repo root</li>
           <li>!important.log : Don't ignore this specific file (negation)</li>
           <li>**/temp/ : Ignore all temp/ dirs anywhere recursively</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         # Ignore everything in wp-content
-        <br />
+        <br>
         wp-content/*
-        <br />
+        <br>
         # Allow plugins directory
-        <br />
+        <br>
         !wp-content/plugins/
-        <br />
+        <br>
         # Ignore everything inside plugins
-        <br />
+        <br>
         wp-content/plugins/*
-        <br />
+        <br>
         # Allow my-custom-* plugins
-        <br />
+        <br>
         !wp-content/plugins/my-custom-*/
       </p>
       <p class="comment">
@@ -1407,10 +1419,10 @@
 
       <p class="code">
         git status --ignored
-        <br />
-        <br />
+        <br>
+        <br>
         // Or to check a specific file
-        <br />
+        <br>
         git check-ignore -v directory1/directory2/index.html
       </p>
       <p class="comment">
@@ -1423,7 +1435,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="tags">
       <h2 class="title">Tags</h2>
 
       <p class="code">
@@ -1444,10 +1456,10 @@
 
       <p class="code">
         git tag
-        <br />
-        <br />
+        <br>
+        <br>
         // View a specific tag
-        <br />
+        <br>
         git show v1.0.0
       </p>
       <p class="comment">
@@ -1463,10 +1475,10 @@
 
       <p class="code">
         git push origin --tags
-        <br />
-        <br />
+        <br>
+        <br>
         // Push a specific tag
-        <br />
+        <br>
         git push origin v1.0.0
       </p>
       <p class="comment">
@@ -1475,12 +1487,12 @@
 
       <p class="code">
         // Locally
-        <br />
+        <br>
         git tag -d v1.0.0
-        <br />
-        <br />
+        <br>
+        <br>
         // Remotely
-        <br />
+        <br>
         git push origin --delete tag v1.0.0
       </p>
       <p class="comment">
@@ -1500,7 +1512,7 @@
 
       <p class="code">
         git checkout v1.0.0
-        <br />
+        <br>
         git checkout -b hotfix/v1.0.1
       </p>
       <p class="comment">
@@ -1509,7 +1521,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="cleaning-up">
       <h2 class="title">Cleaning up</h2>
 
       <p class="code">
@@ -1521,17 +1533,17 @@
 
       <p class="code">
         // Remove untracked files
-        <br />
+        <br>
         git clean -f
-        <br />
-        <br />
+        <br>
+        <br>
         // Also remove untracked directories
-        <br />
+        <br>
         git clean -fd
-        <br />
-        <br />
+        <br>
+        <br>
         // Also remove ignored files
-        <br />
+        <br>
         git clean -xfd
       </p>
       <p class="comment">
@@ -1540,7 +1552,7 @@
 
       <p class="code">
         git reset --hard
-        <br />
+        <br>
         git clean -fd
       </p>
       <p class="comment">
@@ -1549,17 +1561,17 @@
 
       <p class="code">
         // List them
-        <br />
+        <br>
         git stash list
-        <br />
-        <br />
+        <br>
+        <br>
         // Remove one
-        <br />
+        <br>
         git stash drop stash@{0}
-        <br />
-        <br />
+        <br>
+        <br>
         // Remove all stashes
-        <br />
+        <br>
         git stash clear
       </p>
       <p class="comment">
@@ -1578,7 +1590,7 @@
     <div style="width: 100%; text-align: center; margin-top: 50px;">
       <p>
         This document's home with other cheat sheets you might be interested in:
-        <br />
+        <br>
         <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
       </p>
     </div>
@@ -1586,24 +1598,24 @@
     <div style="width: 100%; text-align: center;">
       <p>
         Sources:
-        <br />
+        <br>
         <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://dev.to/">https://dev.to/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://git-scm.com/docs">https://git-scm.com/docs</a>
-        <br />
+        <br>
       </p>
     </div>
 
     <div style="width: 100%; text-align: center;">
       <p>
         License:
-        <br />
+        <br>
         GNU General Public License v3.0 or later
       </p>
     </div>
@@ -1635,6 +1647,24 @@
           event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
         });
       });
+
+      // Anchors click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('title')) return;
+
+        const blockId = event.target.closest('.block').id;
+
+        const currentUrlWithoutAnchor = window.location.href.replace(/#.*$/, "");
+
+        const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
+
+        navigator.clipboard.writeText(newUrlWithAnchor);
+      });
+
+      // Anchors highlight
+      if (window.location.hash) {
+        document.querySelector(`${window.location.hash}`)?.style.setProperty('background-color', 'rgb(55,55,55)'); 
+      }
     </script>
   </body>
 </html>
