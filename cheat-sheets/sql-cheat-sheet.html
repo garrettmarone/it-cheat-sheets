@@ -15,6 +15,19 @@
         padding: 1vh 1vw;
       }
 
+      #table-of-contents {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+
+      #table-of-contents a {
+        color: white;
+        margin: 5px 0;
+      }
+
       .block {
         padding: 0 10px;
         width: 25%;
@@ -98,6 +111,60 @@
   </head>
 
   <body>
+    <div id="table-of-contents">
+      <h2>Table of contents</h2>
+      <a href="#select">SELECT</a>
+      <a href="#insert">INSERT</a>
+      <a href="#update">UPDATE</a>
+      <a href="#delete">DELETE</a>
+      <a href="#create">CREATE</a>
+      <a href="#drop">DROP</a>
+      <a href="#alter">ALTER</a>
+      <a href="#truncate">TRUNCATE</a>
+      <a href="#primary-key">PRIMARY KEY</a>
+      <a href="#foreign-key">FOREIGN KEY</a>
+      <a href="#unique">UNIQUE</a>
+      <a href="#not-null">NOT NULL</a>
+      <a href="#check">CHECK</a>
+      <a href="#default">DEFAULT</a>
+      <a href="#inner-join">INNER JOIN</a>
+      <a href="#left-join">LEFT JOIN</a>
+      <a href="#right-join">RIGHT JOIN</a>
+      <a href="#full-outer-join">FULL OUTER JOIN</a>
+      <a href="#cross-join">CROSS JOIN</a>
+      <a href="#self-join">SELF JOIN</a>
+      <a href="#union">UNION</a>
+      <a href="#count--">COUNT()</a>
+      <a href="#sum--">SUM()</a>
+      <a href="#avg--">AVG()</a>
+      <a href="#min--">MIN()</a>
+      <a href="#max--">MAX()</a>
+      <a href="#group-by">GROUP BY</a>
+      <a href="#having">HAVING</a>
+      <a href="#coalesce">COALESCE</a>
+      <a href="#subqueries-and-nested-queries">Subqueries and nested queries</a>
+      <a href="#indexes">Indexes</a>
+      <a href="#stored-procedures-and-functions">Stored procedures and functions</a>
+      <a href="#views">Views</a>
+      <a href="#transactions-and-concurrency-control">Transactions and concurrency control</a>
+      <a href="#normalization-and-database-design">Normalization and database design</a>
+      <a href="#first-normal-form--1nf-">First Normal Form (1NF)</a>
+      <a href="#second-normal-form--2nf-">Second Normal Form (2NF)</a>
+      <a href="#third-normal-form--3nf-">Third Normal Form (3NF)</a>
+      <a href="#boyce-codd-normal-form--bcnf-">Boyce-Codd Normal Form (BCNF)</a>
+      <a href="#denormalization">Denormalization</a>
+      <a href="#sql-performance-optimization">SQL performance optimization</a>
+      <a href="#common-table-expressions--cte--and-recursive-queries">Common Table Expressions (CTE) and recursive queries</a>
+      <a href="#window-functions">Window functions</a>
+      <a href="#json-and-xml-handling">JSON and XML handling</a>
+      <a href="#case">CASE</a>
+      <a href="#operators">Operators</a>
+      <a href="#like">LIKE</a>
+      <a href="#in">IN</a>
+      <a href="#aliases">Aliases</a>
+      <a href="#triggers">Triggers</a>
+    </div>
+
     <div class="block" id="select">
       <h2 class="title">SELECT</h2>
 
@@ -4970,8 +5037,39 @@
 
       // Anchors highlight
       if (window.location.hash) {
-        document.querySelector(`${window.location.hash}`)?.style.setProperty('background-color', 'rgb(55,55,55)');
+        const targetElement = document.querySelector(`${window.location.hash}`);
+        
+        setTimeout(function() {
+          targetElement?.style.setProperty('background-color', 'rgb(55,55,55)');
+        }, 500);
+
+        setTimeout(function() {
+          targetElement?.style.removeProperty('background-color');
+        }, 5000);
       }
+
+      // Table-of-contents link click
+      document.querySelectorAll('#table-of-contents a')?.forEach(function(item) {
+        item.addEventListener('click', function(event) {
+          event.preventDefault();
+
+          const href = event.target.getAttribute('href');
+          if (!href) return;
+
+          const targetElement = document.querySelector(href);
+          if (!targetElement) return;
+
+          document.querySelector(href).scrollIntoView({ behavior: "smooth", block: "start" });
+
+          setTimeout(function() {
+            targetElement.style.setProperty('background-color', 'rgb(55,55,55)');
+          }, 1000);
+
+          setTimeout(function() {
+            targetElement.style.removeProperty('background-color');
+          }, 5000);
+        });
+      });
     </script>
   </body>
 </html>
