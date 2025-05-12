@@ -22,4 +22,4 @@ The only two things I ask are:
 * If you make improvements, please send them to me in one of the ways described in the Contributing section.
 
 ## Project status
-Just like languages and tools in IT, this project is always a work in progress. Documents for Git and Docker are coming soon, and I'm also working on Java and PHP versions, which will hopefully be added later this year.
+Just like languages and tools in IT, this project is always a work in progress. I recently added documents for Git and Docker, and I'm also working on Java and PHP versions, which will hopefully be published later this year.
