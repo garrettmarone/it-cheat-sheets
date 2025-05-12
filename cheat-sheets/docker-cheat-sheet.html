@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker cheat sheet</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      #table-of-contents {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+
+      #table-of-contents a {
+        color: white;
+        margin: 5px 0;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .chapter-block {
+        width: 100%;
+        margin-top: 50px;
+
+        &:nth-of-type(1) {
+          margin-top: 0px;
+        }
+      }
+
+      h2.title {
+        cursor: pointer;
+        --after-content: "🔗";
+      }
+
+      h2.title::after {
+        content: var(--after-content);
+        color: gray;
+        margin-left: 10px;
+      }
+
+      .code {
+        position: relative;
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+        --after-content: "📋";
+        --scroll-offset: 0px;
+      }
+
+      .code::after {
+        display: none;
+        content: var(--after-content);
+        position: absolute;
+        top: 0;
+        right: var(--scroll-offset);
+        cursor: pointer;
+      }
+
+      .code:hover::after {
+        display: block;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="table-of-contents">
+      <h2>Table of contents</h2>
+      <a href="#basics">Basics</a>
+      <a href="#images">Images</a>
+      <a href="#containers">Containers</a>
+      <a href="#dockerfiles">Dockerfiles</a>
+      <a href="#volumes">Volumes</a>
+      <a href="#networks">Networks</a>
+      <a href="#docker-compose">Docker compose</a>
+      <a href="#cleanup">Cleanup</a>
+      <a href="#docker-hub---registries">Docker Hub & registries</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </div>
+
+    <div id="basics" class="block">
+      <h2 class="title">Basics</h2>
+
+      <p class="code">
+        docker --version
+      </p>
+      <p class="comment">
+        Shows the installed Docker version.
+      </p>
+
+      <p class="code">
+        docker info
+      </p>
+      <p class="comment">
+        Displays detailed system-wide information, including running containers, images, and storage drivers.
+      </p>
+
+      <p class="code">
+        docker help
+      </p>
+      <p class="comment">
+        Shows the list of available Docker commands with brief descriptions.
+        You can also use "docker &lt;command&gt; --help" for help on a specific command.
+      </p>
+
+      <p class="code">
+        docker &lt;command&gt; [OPTIONS]
+        <br />
+        <br />
+        // Example
+        <br />
+        docker exec -it http-server bash
+      </p>
+      <p class="comment">
+        Basic Docker cli structure.
+      </p>
+
+      <p class="comment">
+        Docker core components:
+        <ul>
+          <li>Images: Read-only templates used to create containers.</li>
+          <li>Containers: Running instances of images — isolated processes.</li>
+          <li>Volumes: Persistent storage shared between container and host.</li>
+          <li>Networks: Allow communication between containers.</li>
+          <li>Dockerfile: Script to build Docker images.</li>
+          <li>Docker Compose: Tool for defining and running multi-container Docker apps.</li>
+        </ul>
+      </p>
+    </div>
+    
+    <div id="images" class="block">
+      <h2 class="title">Images</h2>
+
+      <p class="code">
+        docker images
+      </p>
+      <p class="comment">
+        Shows a list of images on your local machine including repository, tag, image id and size.
+      </p>
+
+      <p class="code">
+        docker pull &lt;image&gt;:&lt;tag&gt;
+      </p>
+      <p class="comment">
+        Pulls an image from Docker Hub.
+        If no tag is provided Docker uses latest by default.
+      </p>
+
+      <p class="code">
+        docker build -t &lt;name&gt;:&lt;tag&gt; &lt;path&gt;
+        <br>
+        <br>
+        // Example
+        <br>
+        docker build -t myapp:1.0 .
+      </p>
+      <p class="comment">
+        Builds an image from a Dockerfile.
+        . refers to the current directory (where the Dockerfile lives).
+      </p>
+
+      <p class="code">
+        docker tag &lt;image_id&gt; &lt;repo/name&gt;:&lt;tag&gt;
+      </p>
+      <p class="comment">
+        This adds a tag to an image.
+        It's useful for versioning or preparing to push to a registry.
+      </p>
+
+      <p class="code">
+        docker rmi &lt;image_id or name&gt;
+      </p>
+      <p class="comment">
+        Removes an image.
+        If you add "-f" it forces the removal.
+      </p>
+
+      <p class="code">
+        docker inspect &lt;image&gt;
+      </p>
+      <p class="comment">
+        Inspects image details.
+        This gives JSON output with layers, config, environment vars, etc.
+      </p>
+
+      <p class="code">
+        docker history &lt;image&gt;
+      </p>
+      <p class="comment">
+        Shows the commands used to build the image layers.
+      </p>
+
+      <p class="code">
+        docker push &lt;repo/image&gt;:&lt;tag&gt;
+      </p>
+      <p class="comment">
+        Pushes an image to the registry.
+        To use this first you need to be logged in with docker login.
+      </p>
+
+      <p class="code">
+        docker run &lt;image&gt;
+      </p>
+      <p class="comment">
+        This adds a container layer over the image and starts it.
+      </p>
+    </div>
+    
+    <div id="containers" class="block">
+      <h2 class="title">Containers</h2>
+
+      <p class="code">
+        docker run [OPTIONS] &lt;image&gt;
+      </p>
+      <p class="comment">
+        Creates and starts a new container from the specified image.
+        <br>
+        <br>
+        Common options:
+      </p>
+      <ul>
+        <li>-d : Run in background (detached)</li>
+        <li>-it : Interactive + terminal (great for shells)</li>
+        <li>--rm : Automatically remove when stopped</li>
+        <li>--name : Give the container a name</li>
+        <li>-p &lt;host&gt;:&lt;container&gt; : Port mapping</li>
+        <li>-v &lt;host&gt;:&lt;container&gt; : Mount volume</li>
+      </ul>
+
+      <p class="code">
+        // Only running containers
+        <br>
+        docker ps
+        <br>
+        <br>
+        // All (including stopped)
+        <br>
+        docker ps -a
+      </p>
+      <p class="comment">
+        Lists containers.
+      </p>
+
+      <p class="code">
+        docker start &lt;container&gt;
+      </p>
+      <p class="comment">
+        Starts an existing (stopped) container that was created earlier (e.g., via "docker run").
+      </p>
+
+      <p class="code">
+        docker stop &lt;container&gt;
+      </p>
+      <p class="comment">
+        Stops a container.
+      </p>
+
+      <p class="code">
+        docker restart &lt;container&gt;
+      </p>
+      <p class="comment">
+        Restarts a container.
+      </p>
+
+      <p class="code">
+        docker rm &lt;container&gt;
+      </p>
+      <p class="comment">
+        Deletes a container.
+      </p>
+
+      <p class="code">
+        docker exec -it &lt;container&gt; &lt;command&gt;
+        <br>
+        <br>
+        // Example
+        <br>
+        docker exec -it myapp bash
+      </p>
+      <p class="comment">
+        Runs a command inside a running container.
+      </p>
+
+      <p class="code">
+        docker attach &lt;container&gt;
+      </p>
+      <p class="comment">
+        Attaches your terminal to a running container's main process (usually the one started with CMD or ENTRYPOINT in the Dockerfile).
+        You'll see live output and can interact if it's an interactive process (like a shell or a server running in the foreground).
+        Detach with "Ctrl + P + Q".
+      </p>
+
+      <p class="code">
+        docker logs &lt;container&gt;
+        <br>
+        <br>
+        // In real time
+        <br>
+        docker logs -f &lt;container&gt;
+      </p>
+      <p class="comment">
+        Shows container logs.
+      </p>
+
+      <p class="code">
+        docker inspect &lt;container&gt;
+      </p>
+      <p class="comment">
+        Shows detailed info in JSON format about a container, like network, mounts, config, etc.
+      </p>
+
+      <p class="code">
+        docker stats
+      </p>
+      <p class="comment">
+        Shows real-time usage (CPU, memory, I/O) for running containers.
+      </p>
+
+      <p class="code">
+        docker container prune
+      </p>
+      <p class="comment">
+        Removes all stopped containers.
+      </p>
+    </div>
+    
+    <div id="dockerfiles" class="block">
+      <h2 class="title">Dockerfiles</h2>
+
+      <p class="comment">
+        A Dockerfile is a script that automates the creation of a Docker image by specifying:
+      </p>
+      <ul>
+        <li>the base image</li>
+        <li>what files to copy</li>
+        <li>what commands to run</li>
+        <li>environment configuration</li>
+      </ul>
+
+      <p class="comment">
+        Common instructions:
+      </p>
+      <ul>
+        <li>FROM : Base image to use (must be first line)</li>
+        <li>RUN : Executes commands in a new image layer</li>
+        <li>CMD : Default command to run when container starts</li>
+        <li>COPY : Copies files/directories from host to image</li>
+        <li>ADD : Like COPY but can also extract tar files or download URLs</li>
+        <li>WORKDIR : Sets the working directory inside the container</li>
+        <li>ENV : Sets environment variables</li>
+        <li>EXPOSE : Documents which port the container will listen on</li>
+        <li>ENTRYPOINT : Configures the container to run as an executable</li>
+      </ul>
+
+      <p class="code">
+        # Use base image
+        <br>
+        FROM node:18
+        <br>
+        <br>
+        # Set working directory
+        <br>
+        WORKDIR /app
+        <br>
+        <br>
+        # Copy files
+        <br>
+        COPY package*.json ./
+        <br>
+        RUN npm install
+        <br>
+        <br>
+        COPY . .
+        <br>
+        <br>
+        # Expose port
+        <br>
+        EXPOSE 3000
+        <br>
+        <br>
+        # Default command
+        <br>
+        CMD ["npm", "start"]
+      </p>
+      <p class="comment">
+        An example of a Dockerfile.
+        This builds a Node.js app image that starts from a clean Node.js 18 environment, installs dependencies, adds the app's source code, runs the app on port 3000 using "npm start".
+      </p>
+
+      <p class="code">
+        docker build -t myapp:1.0 .
+      </p>
+      <p class="comment">
+        Builds an image.
+      </p>
+
+      <p class="code">
+        # Stage 1 - Builder
+        <br>
+        FROM node:18 AS builder
+        <br>
+        WORKDIR /app
+        <br>
+        COPY package*.json ./
+        <br>
+        RUN npm install
+        <br>
+        COPY . .
+        <br>
+        RUN npm run build
+        <br>
+        <br>
+        # Stage 2 - Minimal runtime
+        <br>
+        FROM nginx:alpine
+        <br>
+        COPY --from=builder /app/build /usr/share/nginx/html
+      </p>
+      <p class="comment">
+        This is an example of a multi-stage build.
+        A multi-stage build uses multiple FROM statements in one Dockerfile.
+        Each FROM starts a new stage, and you can copy only what you need from earlier stages into the final image.
+        It's useful because it keeps the final image small (no dev tools, compilers, or source code), reduces attack surface and makes builds cleaner and more modular.
+        In the example above the final image only contains the compiled application (e.g., Vue or React), no Node.js or source code.
+      </p>
+    </div>
+    
+    <div id="volumes" class="block">
+      <h2 class="title">Volumes</h2>
+
+      <p class="code">
+        docker volume create &lt;volume_name&gt;
+      </p>
+      <p class="comment">
+        Creates a volume.
+      </p>
+
+      <p class="code">
+        docker volume ls
+      </p>
+      <p class="comment">
+        Lists volumes.
+      </p>
+
+      <p class="code">
+        docker volume rm &lt;volume_name&gt;
+      </p>
+      <p class="comment">
+        Removes a volume.
+        (Only works if the volume is not being used by any container)
+      </p>
+
+      <p class="code">
+        docker volume prune
+      </p>
+      <p class="comment">
+        Deletes all unused volumes.
+      </p>
+
+      <p class="code">
+        docker run -v &lt;volume_name&gt;:&lt;container_path&gt; &lt;image&gt;
+      </p>
+      <p class="comment">
+        Uses a volume in a container.
+      </p>
+
+      <p class="code">
+        docker volume inspect &lt;volume_name&gt;
+      </p>
+      <p class="comment">
+        Shows details of a volume such as path on host, mountpoint, etc.
+      </p>
+
+      <p class="code">
+        docker run -v /home/user/app:/usr/src/app node
+      </p>
+      <p class="comment">
+        Example of a bind mount.
+        It's great for local development as changes in the code editor reflect instantly inside the container.
+        It's not managed by Docker.
+      </p>
+
+      <p class="code">
+        docker volume create pgdata
+        <br>
+        docker run -v pgdata:/var/lib/postgresql/data postgres        
+      </p>
+      <p class="comment">
+        Example of a named volume.
+        Data remains even if the container is deleted.
+        Easy to back up and manage via Docker CLI as it is managed by Docker.
+        It's useful in situations where you want Docker-managed, persistent, and portable data.
+      </p>
+
+      <p class="code">
+        services:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;frontend:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: node:lts
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;volumes:
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- myapp:/home/node/app
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        volumes:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;myapp:
+      </p>
+      <p class="comment">
+        Example of how to use a volume with Docker Compose.
+      </p>
+    </div>
+    
+    <div id="networks" class="block">
+      <h2 class="title">Networks</h2>
+
+      <p class="comment">
+        Common network types:
+      </p>
+      <ul>
+        <li>bridge : Default for standalone containers. Isolated, local container network.</li>
+        <li>host : Shares the host's network stack. No network isolation.</li>
+        <li>none : Completely disables networking for a container.</li>
+        <li>overlay : Used for multi-host (swarm) networks. Spans across multiple Docker daemons.</li>
+        <li>macvlan : Assigns a MAC address to a container, like a physical device on the LAN.</li>
+      </ul>
+
+      <p class="code">
+        docker network ls
+      </p>
+      <p class="comment">
+        Lists networks.
+      </p>
+
+      <p class="code">
+        docker network inspect &lt;network_name&gt;
+      </p>
+      <p class="comment">
+        Gives detailed information of a network, such as driver, scope, IP address details, list of containers connected to this network etc.
+      </p>
+
+      <p class="code">
+        docker network create &lt;network_name&gt;
+        <br>
+        <br>
+        // Example
+        <br>
+        docker network create \
+        <br>
+        --driver bridge \
+        <br>
+        --subnet 192.168.100.0/24 \
+        <br>
+        --gateway 192.168.100.1 \
+        <br>
+        my_custom_net
+      </p>
+      <p class="comment">
+        Creates a network.
+      </p>
+
+      <p class="code">
+        docker network rm &lt;network_name&gt;
+      </p>
+      <p class="comment">
+        Removes a network.
+      </p>
+
+      <p class="code">
+        docker network create mynet
+        <br>
+        docker run -d --name db --network mynet postgres
+        <br>
+        docker run -d --name app --network mynet myapp        
+      </p>
+      <p class="comment">
+        This is an example of using a custom network.
+        Creating and attaching containers to the same custom bridge network allows automatic name-based DNS resolution between them.
+        In this example "app" can access "db" using "db:5432".
+      </p>
+
+      <p class="code">
+        services:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;app:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: myapp
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;networks:
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- frontend
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;db:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: postgres
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;networks:
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- backend
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        
+        networks:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;frontend:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;backend:      
+      </p>
+      <p class="comment">
+        Docker Compose automatically creates a custom network for the services, but you can still specify your own network if needed.
+      </p>
+    </div>
+    
+    <div id="docker-compose" class="block">
+      <h2 class="title">Docker compose</h2>
+
+      <p class="code">
+        version: "3.8"
+        <br>
+        services:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;web:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;build: ./web
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;ports:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "3000:3000"
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;depends_on:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- db
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;db:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;image: postgres:14
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;environment:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;POSTGRES_PASSWORD: secret
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;volumes:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- dbdata:/var/lib/postgresql/data
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        volumes:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;dbdata:
+      </p>
+      <p class="comment">
+        Example of a docker-compose.yml file.
+        Services part contains each containerized app you run.
+        Volumes part contains the shared persistent storage.
+        Networks part contains the custom container communication layer.
+      </p>
+
+      <p class="comment">
+        Most common commands:
+      </p>
+      <ul>
+        <li>docker compose up : Start all services</li>
+        <li>docker compose up -d : Start in detached mode</li>
+        <li>docker compose down : Stop and remove containers, network, volumes</li>
+        <li>docker compose ps : List running services</li>
+        <li>docker compose logs : Show logs for all services</li>
+        <li>docker compose build : Build services from Dockerfiles</li>
+        <li>docker compose restart : Restart one or more services</li>
+      </ul>
+
+      <p class="code">
+        // .env file
+        <br>
+        POSTGRES_PASSWORD=secret
+        <br>
+        <br>
+        // Reference in Docker Compose file
+        <br>
+        environment:
+        <br>
+        - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      </p>
+      <p class="comment">
+        It's a good practice to use .env files for secrets and configs.
+      </p>
+    </div>
+    
+    <div id="cleanup" class="block">
+      <h2 class="title">Cleanup</h2>
+
+      <p class="code">
+        docker stop $(docker ps -q)
+      </p>
+      <p class="comment">
+        Stops all running containers.
+      </p>
+
+      <p class="code">
+        docker rm $(docker ps -a -q)
+      </p>
+      <p class="comment">
+        Removes all containers.
+      </p>
+
+      <p class="code">
+        docker image prune
+      </p>
+      <p class="comment">
+        Removes all unused images.
+      </p>
+
+      <p class="code">
+        docker rmi $(docker images -q)
+      </p>
+      <p class="comment">
+        Removes all images.
+      </p>
+
+      <p class="code">
+        docker volume prune
+      </p>
+      <p class="comment">
+        Removes unused volumes.
+      </p>
+
+      <p class="code">
+        docker volume rm $(docker volume ls -q)
+      </p>
+      <p class="comment">
+        Removes all volumes.
+      </p>
+
+      <p class="code">
+        docker network prune
+      </p>
+      <p class="comment">
+        Removes unused networks.
+      </p>
+
+      <p class="code">
+        docker system prune
+      </p>
+      <p class="comment">
+        Removes everything not in use.
+        Add "-a" to also remove unused images, not just dangling (images not tagged and not referenced by any container).
+        Add "--volumes" to clean up volumes as well.
+      </p>
+
+      <p class="code">
+        docker system df
+      </p>
+      <p class="comment">
+        This shows space used by containers, images, volumes, build cache and what's reclaimable.
+      </p>
+    </div>
+    
+    <div id="docker-hub---registries" class="block">
+      <h2 class="title">Docker Hub & registries</h2>
+
+      <p class="code">
+        docker pull nginx
+      </p>
+      <p class="comment">
+        When you run a command like this Docker looks for the image "nginx" on Docker Hub by default.
+        Docker Hub is the default public registry which has thousands of official images (e.g., postgres, node, ubuntu), user and organization accounts, public & private repositories, automated builds (connected to GitHub/GitLab) and a web UI for browsing images and tags.
+      </p>
+
+      <p class="code">
+        // Tag the image
+        <br>
+        docker tag myapp myusername/myapp:latest
+        <br>
+        <br>
+        // Log in
+        <br>
+        docker login
+        <br>
+        <br>
+        // Push the image
+        <br>
+        docker push myusername/myapp:latest
+      </p>
+      <p class="comment">
+        This is the common procedure to push to a registry.
+      </p>
+
+      <p class="code">
+        docker pull myusername/myapp:latest
+        <br>
+        <br>
+        // From a specific registry
+        <br>
+        docker pull ghcr.io/myorg/myapp:1.0.0
+      </p>
+      <p class="comment">
+        Pulls from a registry.
+      </p>
+
+      <p class="code">
+        services:
+        <br>
+        web:
+        <br>
+        &nbsp;&nbsp;image: nginx:latest
+      </p>
+      <p class="comment">
+        This pulls from Docker Hub (unless otherwise specified) in Docker Compose.
+      </p>
+
+      <p class="code">
+        docker run -d -p 5000:5000 --name registry registry:2
+      </p>
+      <p class="comment">
+        Hosts a private registry.
+      </p>
+
+      <p class="code">
+        docker tag myapp localhost:5000/myapp
+        <br>
+        docker push localhost:5000/myapp        
+      </p>
+      <p class="comment">
+        Pushes to a private registry.
+      </p>
+    </div>
+    
+    <div id="troubleshooting" class="block">
+      <h2 class="title">Troubleshooting</h2>
+
+      <p class="code">
+        docker logs &lt;container_name&gt;
+      </p>
+      <p class="comment">
+        Shows logs from a container.
+        Add "-f" to follow logs live.
+        It's great for checking startup issues or errors in services.
+      </p>
+
+      <p class="code">
+        docker inspect &lt;container_name&gt;
+      </p>
+      <p class="comment">
+        Outputs JSON with useful informatipn about a container: mounts, IPs, environment, restart policy, etc.
+      </p>
+
+      <p class="code">
+        docker exec -it &lt;container_name&gt; bash
+      </p>
+      <p class="comment">
+        Provides access to a running container's shell.
+        Use "sh" if "bash" isn't available.
+      </p>
+
+      <p class="code">
+        docker build --progress=plain .
+      </p>
+      <p class="comment">
+        Builds with verbose output.
+      </p>
+
+      <p class="code">
+        docker history &lt;image_name&gt;
+      </p>
+      <p class="comment">
+        Shows intermediate image layers.
+      </p>
+
+      <p class="code">
+        docker run -it &lt;image_name&gt; /bin/sh
+      </p>
+      <p class="comment">
+        Provides interactive mode for testing.
+      </p>
+
+      <p class="code">
+        docker inspect &lt;container_name&gt; | grep IPAddress
+      </p>
+      <p class="comment">
+        Shows the IP address of the container.
+      </p>
+
+      <p class="code">
+        docker exec -it &lt;container_name&gt; ping google.com
+      </p>
+      <p class="comment">
+        Tests the DNS of the network.
+      </p>
+
+      <p class="code">
+        docker network ls
+      </p>
+      <p class="comment">
+        Shows Docker networks.
+      </p>
+
+      <p class="code">
+        docker network inspect &lt;network_name&gt;
+      </p>
+      <p class="comment">
+        Shows detailed information of a network.
+      </p>
+
+      <p class="code">
+        docker inspect &lt;container_name&gt;
+      </p>
+      <p class="comment">
+        Shows attached volumes.
+      </p>
+
+      <p class="code">
+        docker exec -it &lt;container_name&gt; ls /mounted/path
+      </p>
+      <p class="comment">
+        Shows if files are missing inside a container.
+      </p>
+
+      <p class="code">
+        docker build --no-cache -t myapp .
+      </p>
+      <p class="comment">
+        Rebuilds an image without using a cache layer.
+      </p>
+
+      <p class="code">
+        docker inspect --format='{{.State.ExitCode}}' &lt;container_name&gt;
+      </p>
+      <p class="comment">
+        Shows last exit code of a container.
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br />
+        <a target="_blank" href="https://dev.to/">https://dev.to/</a>
+        <br />
+        <a target="_blank" href="https://docs.docker.com/">https://docs.docker.com/</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+
+    <script>
+      // Click-to-copy click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('code')) return;
+
+        const boxWidth = event.target.offsetWidth;
+        const clickedPositionX = event.layerX;
+        if (clickedPositionX < boxWidth - 20) return;
+        
+        const clickedPositionY = event.layerY;
+        if (clickedPositionY > 20) return;
+
+        let processedInnerText = event.target.innerText;
+        // Remove all non-breaking space character
+        processedInnerText = processedInnerText.replaceAll(' ', ' ');
+        // Remove trailing white space characters
+        processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
+
+        navigator.clipboard.writeText(processedInnerText);
+
+        event.target.style.setProperty('--after-content', '"code copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"📋"');
+        }, 3000);
+      });
+
+      // Click-to-copy icon reposition on scroll
+      document.querySelectorAll('p.code').forEach(function(item) {
+        item.addEventListener('scroll', function(event) {
+          event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
+        });
+      });
+
+      // Anchors click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('title')) return;
+
+        const blockId = event.target.closest('.block').id;
+
+        const currentUrlWithoutAnchor = window.location.href.replace(/#.*$/, "");
+
+        const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
+
+        navigator.clipboard.writeText(newUrlWithAnchor);
+
+        event.target.style.setProperty('--after-content', '"link copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"🔗"');
+        }, 3000);
+      });
+
+      // Anchors highlight
+      if (window.location.hash) {
+        const targetElement = document.querySelector(`${window.location.hash}`);
+        
+        setTimeout(function() {
+          targetElement?.style.setProperty('background-color', 'rgb(55,55,55)');
+        }, 500);
+
+        setTimeout(function() {
+          targetElement?.style.removeProperty('background-color');
+        }, 5000);
+      }
+
+      // Table-of-contents link click
+      document.querySelectorAll('#table-of-contents a')?.forEach(function(item) {
+        item.addEventListener('click', function(event) {
+          event.preventDefault();
+
+          const href = event.target.getAttribute('href');
+          if (!href) return;
+
+          const targetElement = document.querySelector(href);
+          if (!targetElement) return;
+
+          document.querySelector(href).scrollIntoView({ behavior: "smooth", block: "start" });
+
+          setTimeout(function() {
+            targetElement.style.setProperty('background-color', 'rgb(55,55,55)');
+          }, 1000);
+
+          setTimeout(function() {
+            targetElement.style.removeProperty('background-color');
+          }, 5000);
+        });
+      });
+    </script>
+  </body>
+</html>
