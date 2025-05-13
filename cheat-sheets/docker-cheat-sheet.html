@@ -568,7 +568,7 @@
       <ul>
         <li>bridge : Default for standalone containers. Isolated, local container network.</li>
         <li>host : Shares the host's network stack. No network isolation.</li>
-        <li>none : Completely disables networking for a container.</li>
+        <li>none : Completely isolates the networking stack of a container. Within the container, only the loopback device is created.</li>
         <li>overlay : Used for multi-host (swarm) networks. Spans across multiple Docker daemons.</li>
         <li>macvlan : Assigns a MAC address to a container, like a physical device on the LAN.</li>
       </ul>
