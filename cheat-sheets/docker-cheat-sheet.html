@@ -719,10 +719,10 @@
       </ul>
 
       <p class="code">
-        docker compose -f docker-compose.yaml -p stackname up -d
+        docker compose -f docker-compose.yaml --env-file env.env -p stackname up -d
       </p>
       <p class="comment">
-        This is an example of a docker compose command which starts all services defined in a file called "docker-compose.yaml", using "stackname" as the project name (which prefixes container, volume, and network names), and runs them in the background because "-d" is defined (detached mode).
+        This is an example of a docker compose command which starts all services defined in a file called "docker-compose.yaml", using environment variables from the "env.env" file and "stackname" as the project name (which prefixes container, volume, and network names),  and runs them in the background because "-d" is defined (detached mode).
         It's a way to launch a full multi-container application with custom naming.
       </p>
 
