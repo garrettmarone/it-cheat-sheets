@@ -119,23 +119,38 @@
       <a href="#variables">Variables</a>
       <a href="#primitive-types">Primitive types</a>
       <a href="#non-primitive-types">Non-Primitive types</a>
-      <a href="#numbers">Numbers</a><a href="#strings">Strings</a>
-      <a href="#objects">Objects</a><a href="#arrays">Arrays</a>
-      <a href="#functions">Functions</a><a href="#scope">Scope</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#strings">Strings</a>
+      <a href="#objects">Objects</a>
+      <a href="#arrays">Arrays</a>
+      <a href="#functions">Functions</a>
+      <a href="#scope">Scope</a>
       <a href="#closures">Closures</a>
       <a href="#conditional-statements">Conditional statements</a>
-      <a href="#loops">Loops</a><a href="#prototypes">Prototypes</a>
+      <a href="#loops">Loops</a>
+      <a href="#prototypes">Prototypes</a>
       <a href="#classes">Classes</a>
       <a href="#call----apply----bind--">call(), apply(), bind()</a>
-      <a href="#hoisting">Hoisting</a><a href="#date---time">Date &amp; time</a>
-      <a href="#callbacks">Callbacks</a><a href="#promises">Promises</a>
-      <a href="#modules">Modules</a><a href="#buffers">Buffers</a>
-      <a href="#streams">Streams</a><a href="#sets">Sets</a><a href="#maps">Maps</a>
-      <a href="#proxy">Proxy</a><a href="#errors">Errors</a>
-      <a href="#console">Console</a><a href="#fetch-api">Fetch API</a>
+      <a href="#hoisting">Hoisting</a>
+      <a href="#date---time">Date &amp; time</a>
+      <a href="#callbacks">Callbacks</a>
+      <a href="#promises">Promises</a>
+      <a href="#modules">Modules</a>
+      <a href="#buffers">Buffers</a>
+      <a href="#streams">Streams</a>
+      <a href="#sets">Sets</a>
+      <a href="#weaksets">WeakSets</a>
+      <a href="#maps">Maps</a>
+      <a href="#weakmaps">WeakMaps</a>
+      <a href="#proxy">Proxy</a>
+      <a href="#errors">Errors</a>
+      <a href="#console">Console</a>
+      <a href="#fetch-api">Fetch API</a>
       <a href="#iterators-and-iterables">Iterators and iterables</a>
-      <a href="#generators">Generators</a><a href="#event-loop">Event loop</a>
-      <a href="#clustering">Clustering</a><a href="#web-workers">Web workers</a>
+      <a href="#generators">Generators</a>
+      <a href="#event-loop">Event loop</a>
+      <a href="#clustering">Clustering</a>
+      <a href="#web-workers">Web workers</a>
       <a href="#node-js-worker-threads">Node.js worker threads</a>
       <a href="#expressions-and-operators">Expressions and operators</a>
       <a href="#urlsearchparams">URLSearchParams</a>
@@ -153,7 +168,8 @@
       <a href="#using-npm--node-js-">Using npm (Node.js)</a>
       <a href="#updating-npm-dependencies">Updating npm dependencies</a>
       <a href="#local-storage-and-session-storage">Local storage and session storage</a>
-      <a href="#cookies">Cookies</a><a href="#sessions">Sessions</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#sessions">Sessions</a>
       <a href="#websockets-and-polling">Websockets and polling</a>
       <a href="#server-sent-events--sse-">Server-Sent Events (SSE)</a>
     </div>
@@ -2534,6 +2550,71 @@
       </p>
     </div>
 
+    <div class="block" id="weaksets">
+      <h2 class="title">WeakSets</h2>
+
+      <p class="comment">
+        A WeakSet is a special collection that stores only objects and non-registered symbols, using weak references.
+        This means its entries can be garbage collected when no other references exist.
+        Unlike a regular Set, a WeakSet is not iterable, has no size property, and is typically used to track object presence without preventing memory cleanup.
+      </p>
+
+      <p class="code">
+        const ws = new WeakSet();
+      </p>
+      <p class="comment">
+        This example shows how to create a WeakSet.
+      </p>
+
+      <p class="code">
+        const obj1 = {};
+        <br>
+        ws.add(obj1);
+      </p>
+      <p class="comment">
+        Adds an object to the WeakSet.
+      </p>
+
+      <p class="code">
+        ws.has(obj1); // true
+      </p>
+      <p class="comment">
+        Checks if it has a value.
+      </p>
+
+      <p class="code">
+        ws.delete(obj1);
+      </p>
+      <p class="comment">
+        Removes a value.
+      </p>
+
+      <p class="code">
+        const visited = new WeakSet();
+        <br>
+        <br>
+        function trackElement(el) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (!visited.has(el)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;visited.add(el);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;el.addEventListener('click', () => {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Clicked!');
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;});
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A possible use case might be tracking which DOM elements have had event listeners added without risking memory leaks.
+        This way, once a DOM element is removed from the document and no other references exist, it can be garbage collected even though it's in the WeakSet.
+      </p>
+    </div>
+
     <div class="block" id="maps">
       <h2 class="title">Maps</h2>
 
@@ -2634,6 +2715,81 @@
         low [{"name":"oranges","quantity":200},{"name":"kiwi","quantity":150}]
         <br>
         ok [{"name":"apples","quantity":300},{"name":"bananas","quantity":500}]
+      </p>
+    </div>
+
+    <div class="block" id="weakmaps">
+      <h2 class="title">WeakMaps</h2>
+
+      <p class="comment">
+        A WeakMap is a special type of Map where the keys must be objects or non-registered symbols, and the values can be anything.
+        The keys are held weakly, meaning if there are no other references to a key object, both the key and its associated value can be garbage collected.
+        WeakMaps are not iterable, and have no size or clear() method.
+        They are useful for private data storage, like storing metadata or state related to DOM nodes or class instances
+      </p>
+
+      <p class="code">
+        const wm = new WeakMap();
+      </p>
+      <p class="comment">
+        This example shows how to create a WeakMap.
+      </p>
+
+      <p class="code">
+        const obj = {};
+        <br>
+        <br>
+        wm.set(obj, 'some value');
+      </p>
+      <p class="comment">
+        Associates value with object.
+      </p>
+
+      <p class="code">
+        wm.get(obj); // 'some value'
+      </p>
+      <p class="comment">
+        Returns the value associated with the object.
+      </p>
+
+      <p class="code">
+        wm.has(obj); // true
+      </p>
+      <p class="comment">
+        Checks if an entry exists.
+      </p>
+
+      <p class="code">
+        wm.delete(obj);
+      </p>
+      <p class="comment">
+        Removes entry.
+      </p>
+
+      <p class="code">
+        const privateData = new WeakMap();
+        <br>
+        <br>
+        class Example {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;constructor(secret) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;privateData.set(this, secret);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;revealSecret() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return privateData.get(this);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In this example, privateData holds sensitive information tied to instances of Example.
+        It won't prevent garbage collection when an instance is no longer used.
       </p>
     </div>
 
@@ -4743,7 +4899,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;});
         &nbsp;&nbsp;<br>
-        }        
+        }
       </p>
       <p class="comment">
         For POST and PUT requests, you usually want to read the request body.
@@ -5174,7 +5330,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;console.error(`Error: ${error.message}`);
         &nbsp;&nbsp;<br>
-        }        
+        }
       </p>
       <p class="comment">
         If you need to wait for a command to finish, use execSync.
@@ -5272,7 +5428,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;"start": "cross-env NODE_ENV=production node app.js"
         &nbsp;&nbsp;<br>
-        }        
+        }
       </p>
       <p class="comment">
         On Windows, NODE_ENV=production doesn't work directly in scripts. Use cross-env to fix this.
