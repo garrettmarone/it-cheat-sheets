@@ -166,6 +166,7 @@
       <a href="#in">IN</a>
       <a href="#aliases">Aliases</a>
       <a href="#triggers">Triggers</a>
+      <a href="#n---1-problem">N+1 problem</a>
     </div>
 
     <div class="block" id="select">
@@ -4952,6 +4953,50 @@
           <li>OLD: Refers to the old row values (for UPDATE or DELETE)</li>
         </ul>
       <p></p>
+    </div>
+
+    <div class="block" id="n---1-problem">
+      <h2 class="title">N+1 problem</h2>
+
+      <p class="comment">
+        The N+1 problem happens when a code or query ends up executing 1 query to get a list of records, and then 1 additional query for each of those records to fetch related data.
+        So instead of 1 efficient query with a JOIN, it's 1 query to get N rows, and then N queries, 1 for each row, to fetch related data.
+        This means a total of N + 1 queries, hence the name.
+      </p>
+
+      <p class="comment">
+        It's very inefficient, especially as N grows, because it can kill performance, leading to hundreds or thousands of unnecessary database calls.
+      </p>
+
+      <p class="code">
+        -- Step 1: Get all authors
+        <br>
+        SELECT * FROM Authors;
+        <br>
+        <br>
+        -- Step 2: For each author, get their books
+        <br>
+        SELECT * FROM Books WHERE AuthorID = 1;
+        <br>
+        SELECT * FROM Books WHERE AuthorID = 2;
+        <br>
+        -- And so on...
+      </p>
+      <p class="comment">
+        This is an example of the N+1 problem.
+        If there are a 100 authors, this results in 1 + 100 = 101 queries.
+      </p>
+
+      <p class="code">
+        SELECT Authors.Name, Books.Title
+        <br>
+        FROM Authors
+        <br>
+        JOIN Books ON Authors.AuthorID = Books.AuthorID;
+      </p>
+      <p class="comment">
+        This is a solution to the N+1 problem, as it is just 1 query that gets all the data at once.
+      </p>
     </div>
 
     <div style="width: 100%; text-align: center; margin-top: 50px;">
