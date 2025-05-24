@@ -172,6 +172,7 @@
       <a href="#sessions">Sessions</a>
       <a href="#websockets-and-polling">Websockets and polling</a>
       <a href="#server-sent-events--sse-">Server-Sent Events (SSE)</a>
+      <a href="#cross-origin-resource-sharing-cors">Cross-Origin Resource Sharing (CORS)</a>
     </div>
 
     <div class="block" id="variables">
@@ -6314,6 +6315,103 @@
       <p class="comment">
         Client side (in the browser).
         Browsers handle reconnection automatically.
+      </p>
+    </div>
+
+    <div class="block" id="cross-origin-resource-sharing-cors">
+      <h2 class="title">Cross-Origin Resource Sharing (CORS)</h2>
+
+      <p class="comment">
+        CORS is a security feature built into web browsers that controls how resources (like APIs or fonts) are shared between different origins (i.e., different domains, protocols, or ports).
+        By default the browser blocks requests made by a webpage to a different origin than the one that served the page, unless the target server explicitly allows it.
+      </p>
+
+      <p class="code">
+        scheme://domain:port
+      </p>
+      <p class="comment">
+        An origin is defined by these three parts.
+        For example:
+        <br>
+        https://example.com and http://example.com : different origins (different schemes)
+        <br>
+        https://api.example.com and https://example.com : different origins (different subdomains)
+      </p>
+
+      <p class="comment">
+        How CORS works:
+      </p>
+      <ul>
+        <li>A frontend (e.g., https://frontend.com) makes a request to an API (e.g., https://api.backend.com).</li>
+        <li>The browser checks if this is a cross-origin request.</li>
+        <li>If it is, it sends a CORS preflight request (an OPTIONS request) to ask the server for permission.</li>
+        <li>
+          The server must respond with the right CORS headers, such as
+          <br>
+          Access-Control-Allow-Origin: https://frontend.com
+        </li>
+        <li>If allowed, the browser proceeds with the actual request.</li>
+      </ul>
+
+      <p class="comment">
+        Key CORS Headers (Server-Side):
+      </p>
+      <ul>
+        <li>Access-Control-Allow-Origin: Specifies which origin is allowed.</li>
+        <li>Access-Control-Allow-Methods: Lists allowed HTTP methods (e.g., GET, POST).</li>
+        <li>Access-Control-Allow-Headers: Lists allowed request headers.</li>
+        <li>Access-Control-Allow-Credentials: Allows cookies or credentials to be sent.</li>
+      </ul>
+
+      <p class="code">
+        app.use(function (req, res, next) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;const clientOrigin = req.headers.origin;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;const allowedOrigins = [config.adminUrl, 'http://localhost:3000'];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (clientOrigin && allowedOrigins.includes(clientOrigin)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;res.header("Access-Control-Allow-Origin", clientOrigin);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;res.header("Access-Control-Allow-Credentials", "true");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;res.header(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"Access-Control-Allow-Headers",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"Origin, X-Requested-With, Content-Type, Accept, Authorization"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;res.header(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"Access-Control-Allow-Methods",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"OPTIONS, GET, PUT, POST, DELETE"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (req.method === 'OPTIONS') {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return res.sendStatus(200); // Quick response to preflight
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;next();
+        });
+      </p>
+      <p class="comment">
+        This Express middleware example sets CORS headers for incoming HTTP requests.
+        It checks the request's Origin header and if it matches a trusted domain (config.adminUrl), it allows that origin by setting the Access-Control-Allow-Origin header.
+        It also enables credentials (like cookies) to be shared, and specifies allowed headers and HTTP methods.
+        This setup ensures that only approved clients can interact with the server across origins, while supporting common HTTP operations.
       </p>
     </div>
 
