@@ -173,6 +173,7 @@
       <a href="#websockets-and-polling">Websockets and polling</a>
       <a href="#server-sent-events--sse-">Server-Sent Events (SSE)</a>
       <a href="#cross-origin-resource-sharing-cors">Cross-Origin Resource Sharing (CORS)</a>
+      <a href="#timing-functions">Timing functions</a>
     </div>
 
     <div class="block" id="variables">
@@ -5200,7 +5201,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
-        });        
+        });
       </p>
       <p class="comment">
         You can check the error type or add custom logic.
@@ -5211,7 +5212,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;res.status(404).json({ error: 'Route not found' });
         &nbsp;&nbsp;<br>
-        });        
+        });
       </p>
       <p class="comment">
         Handle unknown routes like this — before the error handler.
@@ -6413,6 +6414,138 @@
         It checks the request's Origin header and if it matches a trusted domain (config.adminUrl), it allows that origin by setting the Access-Control-Allow-Origin header.
         It also enables credentials (like cookies) to be shared, and specifies allowed headers and HTTP methods.
         This setup ensures that only approved clients can interact with the server across origins, while supporting common HTTP operations.
+      </p>
+    </div>
+    
+    <div class="block" id="timing-functions">
+      <h2 class="title">Timing functions</h2>
+
+      <p class="code">
+        // Basic syntax
+        <br>
+        const timeOut = setTimeout(() => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;console.log('This runs after 2 seconds');
+        &nbsp;&nbsp;<br>
+        }, 2000);
+        <br>
+        <br>
+        clearTimeout(timeOut); // stops a scheduled setTimeout
+        <br>
+        <br>
+        // Debouncing user input (e.g., search bar)
+        <br>
+        let timeout;
+        <br>
+        searchInput.addEventListener('input', () => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;clearTimeout(timeout);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;timeout = setTimeout(() => {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;performSearch(searchInput.value);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}, 500); // wait for user to stop typing
+        &nbsp;&nbsp;<br>
+        });
+      </p>
+      <p class="comment">
+        This runs a function once after a delay.
+        Returns a timeout ID, which you can use to cancel it with clearTimeout(id).
+        Used for delayed execution.
+      </p>
+
+      <p class="code">
+        // Basic syntax
+        <br>
+        const intervalId = setInterval(() => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;console.log('This runs every 1 second');
+        &nbsp;&nbsp;<br>
+        }, 1000);
+        <br>
+        <br>
+        clearInterval(intervalId); // stops a repeating setInterval
+        <br>
+        <br>
+        // Update a clock every second
+        <br>
+        setInterval(() => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;const now = new Date();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;clockElement.textContent = now.toLocaleTimeString();
+        &nbsp;&nbsp;<br>
+        }, 1000);
+      </p>
+      <p class="comment">
+        Runs a function repeatedly at a specified interval.
+        Returns an interval ID, which you can stop with clearInterval(id).
+        Used for repeating tasks like polling or animations.
+      </p>
+
+      <p class="code">
+        // Basic syntax
+        <br>
+        setImmediate(() => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;console.log('Runs immediately after the current event loop phase');
+        &nbsp;&nbsp;<br>
+        });
+        <br>
+        <br>
+        // Run cleanup of low-priority tasks after current operations finish
+        <br>
+        fs.readFile('bigfile.txt', () => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;console.log('File read');
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;setImmediate(() => {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;console.log('Log saved after I/O is done');
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;});
+        &nbsp;&nbsp;<br>
+        });
+      </p>
+      <p class="comment">
+        The setImmediate() (Node.js only) function runs code immediately after I/O events, before setTimeout.
+        Similar to setTimeout(..., 0) but more precise in timing.
+      </p>
+
+      <p class="code">
+        // Basic syntax
+        <br>
+        function animate() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// update frame...
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;requestAnimationFrame(animate);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        requestAnimationFrame(animate);
+        <br>
+        <br>
+        // Smoothly animate a box moving across the screen
+        <br>
+        let pos = 0;
+        <br>
+        function moveBox() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;pos += 2;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;box.style.left = pos + 'px';
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (pos &lt; 300) requestAnimationFrame(moveBox);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        requestAnimationFrame(moveBox);
+      </p>
+      <p class="comment">
+        The requestAnimationFrame() (browser only) schedules a function to run before the next repaint.
+        Used for smooth animations.
       </p>
     </div>
 
