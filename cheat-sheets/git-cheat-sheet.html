@@ -136,7 +136,7 @@
       <p class="code">
         git config --global user.name "Your Name"
         <br>
-        git config --global user.email "you@example.com"        
+        git config --global user.email "you@example.com"
       </p>
       <p class="comment">
         This sets your identity.
@@ -175,6 +175,18 @@
       </p>
       <p class="comment">
         This sets up the default branch name (optional but recommended)
+      </p>
+
+      <p class="code">
+        cd ~/projects/repo
+        <br>
+        <br>
+        git config user.name "Special Name"
+        <br>
+        git config user.email "special@email.com"
+      </p>
+      <p class="comment">
+        This sets separate identity for a specific repository, so it won't use the global settings.
       </p>
     </div>
 
@@ -604,6 +616,23 @@
         This fetches updates from all remotes (like git fetch --all) and then removes (prunes) references to any remote-tracking branches that no longer exist on the remote.
         It's useful when you developed a feature, pushed it to remote, merged it into the main branch and deleted the branch on the remote repository and now you want to clean up.
       </p>
+
+      <p class="code">
+        // Clone repository 1
+        <br>
+        git clone --mirror https://gitlab.com/username/repo1.git
+        <br>
+        cd repo1.git
+        <br>
+        <br>
+        // Push to repository 2
+        <br>
+        git push --mirror https://gitlab.com/username/repo2.git
+      </p>
+      <p class="comment">
+        In this example we make repository 2 equal to repository 1.
+        It's useful when we want to clone a remote repository to another remote repository.
+      </p>
     </div>
 
     <div class="block" id="undoing-things">
@@ -785,7 +814,7 @@
       <p class="code">
         git merge --squash feature-branch
         <br>
-        git commit -m "Add feature in one clean commit"        
+        git commit -m "Add feature in one clean commit"
       </p>
       <p class="comment">
         This combines all commits from a branch into a single commit, but doesn't create a merge commit or record the branch merge.
@@ -1204,7 +1233,7 @@
       <p class="code">
         git add libs/library
         <br>
-        git commit -m "Update submodule to latest commit"        
+        git commit -m "Update submodule to latest commit"
       </p>
       <p class="comment">
         If you update a submodule (e.g., checkout a newer commit), you need to commit the new reference in the main repo.
