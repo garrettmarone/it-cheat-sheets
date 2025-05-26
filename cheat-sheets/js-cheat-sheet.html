@@ -314,6 +314,19 @@
 
       <p class="code">Math.abs(-1)</p>
       <p class="comment">Converts negative number to positive, returns 1</p>
+      
+      <p class="code">
+        const num = 1000000;
+        <br>
+        <br>
+        num.toLocaleString('en-US'); // "1,000,000"
+        <br>
+        <br>
+        num.toLocaleString("en-US", {style:"currency", currency:"USD"}); // "$1,000,000.00"
+      </p>
+      <p class="comment">
+        Returns a string with a language-sensitive representation of this number.
+      </p>
 
       <p class="code">
         function getRandomInt(max) {
@@ -1862,6 +1875,20 @@
 
       <p class="code">customDate.setDate(customDate.getDate() + 7);</p>
       <p class="comment">Adds a week to a date.</p>
+
+      <p class="code">
+        const event = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
+        <br>
+        <br>
+        event.toLocaleString(); // "19/12/2012, 21:00:00"
+        <br>
+        <br>
+        event.toLocaleString("hu-HU", { timeZone: "UTC" }); // "2012. 12. 20. 3:00:00"
+      </p>
+      <p class="comment">
+        The toLocaleString() method returns a Date object as a string, using locale settings.
+        The default language depends on the locale setup on your computer.
+      </p>
 
       <p class="code">
         console.log('asd');
