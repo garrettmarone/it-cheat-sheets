@@ -488,13 +488,21 @@
       <p class="code">product.size = "large";</p>
       <p class="comment">Adds "size" property to the object.</p>
 
+      <p class="code">delete product.size;</p>
+      <p class="comment">Removes "size" property from the object.</p>
+
       <p class="code">product.hasOwnProperty("color");</p>
       <p class="comment">
         Checks if the object has the given property. Returns false if not found
         or inherited.
       </p>
 
-      <p class="code">if ("color" in product)</p>
+      <p class="code">
+        if ("color" in product)
+        <br>
+        <br>
+        if ("color" in product === false)
+      </p>
       <p class="comment">
         Same as hasOwnProperty()
       </p>
