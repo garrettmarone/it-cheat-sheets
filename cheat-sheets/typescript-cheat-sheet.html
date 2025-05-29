@@ -1184,6 +1184,47 @@
       <p class="comment">
         Same as "satisfies User", but makes the user object immutable.
       </p>
+
+      <p class="code">
+        type TypeOfObject = {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;firstName: string,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;lastName: string
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        const myObject: TypeOfObject = {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;firstName: "John",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;lastName: "Doe"
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        Object.keys(myObject).map((item) => {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Gives error: "Element implicitly has an 'any' type because expression of ..."
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;myObject[item];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// When the type of the object is known
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;myObject[item as keyof TypeOfObject];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// When the type of the object is not known
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;myObject[item as keyof typeof myObject];
+        &nbsp;&nbsp;<br>
+        });
+      </p>
+      <p class="comment">
+        In this example we explicitly tell TypeScript the type of the items of an object during iteration.
+      </p>
     </div>
 
     <div class="block" id="literal-types">
