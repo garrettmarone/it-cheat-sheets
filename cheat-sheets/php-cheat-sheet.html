@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHP cheat sheet - work in progress</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="block">
+      <h2 class="title">Basic syntax and tags</h2>
+      
+      <p class="code">
+        &lt;?php
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;// PHP code here
+        &nbsp;&nbsp;<br />
+        ?&gt;
+      </p>
+      <p class="comment">
+        This tells the server where PHP code starts and ends.
+      </p>
+      
+      <p class="code">
+        echo "Hello World!";
+        <br />
+        print "Hello again!";
+        <br />
+        <br />
+        // echo is slightly faster, and can output multiple strings.
+        <br />
+        echo "One ", "Two";
+      </p>
+      <p class="comment">
+        Displays data (HTML, variables, etc.).
+      </p>
+      
+      <p class="code">
+        &lt;?= "Hello" ?&gt; // same as &lt;?php echo "Hello"; ?&gt;
+      </p>
+      <p class="comment">
+        This is the short echo tag (shorthand for echo).
+        It's good for templating, but make sure short_open_tag is enabled (it's usually fine in modern environments).
+      </p>
+      
+      <p class="code">
+        // Single line
+        <br />
+        # Also single line
+        <br />
+        /* Multi-line
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;comment */
+      </p>
+      <p class="comment">
+        Comments.
+      </p>
+      
+      <p class="code">
+        $a = 5;
+        <br />
+        $b = 10;  
+      </p>
+      <p class="comment">
+        Every statement ends with a semicolon.
+      </p>
+      
+      <p class="code">
+        // Variables are case-sensitive
+        <br />
+        $name != $Name
+        <br />
+        <br />
+        // Functions, keywords, and class names are not
+        <br />
+        ECHO "Hello"; // valid
+      </p>
+      <p class="comment">
+        Case sensitivity.
+      </p>
+      
+      <p class="code">
+        &lt;html&gt;
+        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&lt;body&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Welcome&lt;/h1&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&lt;?php echo "Today is " . date("l"); ?&gt;&lt;/p&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&lt;/body&gt;
+        &nbsp;&nbsp;<br />
+        &lt;/html&gt;  
+      </p>
+      <p class="comment">
+        PHP is often embedded in HTML files.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Variables</h2>
+
+      <p class="code">
+        $name = "Alice";
+        <br />
+        $age = 25;
+      </p>
+      <p class="comment">
+        All variables in PHP start with a dollar sign.
+      </p>
+
+      <p class="code">
+        $1name = "No"; // starts with number
+        <br />
+        $name-with-hyphen = "No"; // invalid character        
+      </p>
+      <p class="comment">
+        Valid variable names:
+        <ul>
+          <li>Must start with a letter or underscore</li>
+          <li>Cannot start with a number</li>
+          <li>Only contain letters, numbers, and underscores</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        $Name = "Alice";
+        <br />
+        $name = "Bob";
+        <br />
+        echo $Name; // Alice
+        <br />
+        echo $name; // Bob        
+      </p>
+      <p class="comment">
+        Variables are case-sensitive.
+      </p>
+
+      <p class="code">
+        $var = 5; // Integer
+        <br />
+        $var = "text"; // Now it's a string
+      </p>
+      <p class="comment">
+        PHP is loosely typed, meaning that it's not necessary to declare the type of a variable.
+      </p>
+
+      <p class="code">
+        $foo = "bar";
+        <br />
+        $$foo = "Hello!";
+        <br />
+        echo $bar; // Outputs: Hello!
+      </p>
+      <p class="comment">
+        You can use the value of a variable as the name of another.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Primitive types</h2>
+
+      <p class="comment">
+        In PHP, primitive types are simple, indivisible values (not objects or arrays).
+        They're passed by value (copied when assigned or passed into functions).
+      </p>
+
+      <p class="code">
+        $name = "Alice";
+      </p>
+      <p class="comment">
+        String: a series of characters, where a character is the same as a byte.
+      </p>
+
+      <p class="code">
+        $age = 30;
+      </p>
+      <p class="comment">
+        Integer: whole numbers, positive or negative.
+      </p>
+
+      <p class="code">
+        $price = 19.99;
+      </p>
+      <p class="comment">
+        Float / Double: decimal (floating point) numbers.
+      </p>
+
+      <p class="code">
+        $isLoggedIn = true;
+        <br>
+        $hasAccess = false;
+      </p>
+      <p class="comment">
+        Boolean: True or false values.
+      </p>
+
+      <p class="code">
+        $user = null;
+      </p>
+      <p class="comment">
+        NULL: represents a variable with no value.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Non-primitive types</h2>
+
+      <p class="comment">
+        Non-primitive types are data structures or objects that can store multiple values or represent custom behavior.
+        They're often passed by reference (especially objects).
+      </p>
+
+      <p class="code">
+        // Indexed array
+        <br>
+        $colors = ["red", "green", "blue"];
+        <br>
+        echo $colors[0]; // red
+        <br>
+        <br>
+        // Associative array
+        <br>
+        $user = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"name" => "Alice",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"age" => 30
+        &nbsp;&nbsp;<br>
+        ];
+        <br>
+        echo $user["name"]; // Alice
+      </p>
+      <p class="comment">
+        Array: a collection of values stored under keys (numeric or associative).
+        By default, arrays in PHP are passed by value, not by reference, but you can explicitly pass an array by reference using the reference operator (&), such as "function modifyArray(&$arr)".
+      </p>
+
+      <p class="code">
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name = "Alice";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function greet() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, $this->name";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $user = new User();
+        <br>
+        echo $user->greet(); // Hello, Alice        
+      </p>
+      <p class="comment">
+        Object: an instance of a class, representing custom structured data and behavior.
+        Objects allow for OOP features like inheritance, encapsulation, and polymorphism.
+        Objects are passed by reference, meaning changes inside a function affect the original object.
+      </p>
+
+      <p class="code">
+        function sayHi() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "Hi!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $func = "sayHi";
+        <br>
+        echo $func(); // Hi!        
+      </p>
+      <p class="comment">
+        Callable: a reference to a function, method, or anonymous function.
+        Can also be closures or methods passed around like variables.
+      </p>
+
+      <p class="code">
+        function loopItems(iterable $items) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($items as $item) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $item;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Iterable: anything that can be looped over using foreach. This includes arrays, objects implementing Traversable (e.g. Iterator, Generator).
+      </p>
+
+      <p class="code">
+        $file = fopen("data.txt", "r");
+        <br>
+        echo get_resource_type($file); // stream        
+      </p>
+      <p class="comment">
+        Resource: A special variable holding a reference to external resources (like file handles, DB connections, etc.)
+        Resources are not strings or objects; they're internally managed by PHP.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Numbers</h2>
+
+      <p class="code">
+        $age = 30;
+        <br>
+        is_int($age); // true
+      </p>
+      <p class="comment">
+        Returns whether the type of a variable is integer.
+      </p>
+
+      <p class="code">
+        intval("42.7"); // 42
+      </p>
+      <p class="comment">
+        Returns the integer value of a variable.
+      </p>
+
+      <p class="code">
+        $price = 19.99;
+        <br>
+        is_float($price); // true
+      </p>
+      <p class="comment">
+        Returns whether the type of a variable is float.
+      </p>
+
+      <p class="code">
+        floatval("3.14"); // 3.14
+      </p>
+      <p class="comment">
+        Returns the float value of a variable.
+      </p>
+
+      <p class="code">
+        $sum = "10" + 5; // 15 (string becomes integer)
+      </p>
+      <p class="comment">
+        PHP automatically converts between types during operations.
+      </p>
+
+      <p class="code">
+        $price = 9.5;
+        <br>
+        echo "$" . number_format($price, 2); // $9.50
+      </p>
+      <p class="comment">
+        Formats a number with grouped thousands.
+      </p>
+
+      <p class="code">
+        abs(-10); // 10
+      </p>
+      <p class="comment">
+        Returns absolute value.
+      </p>
+
+      <p class="code">
+        round(4.3); // 4
+        <br>
+        round(4.6); // 5
+      </p>
+      <p class="comment">
+        Rounds to the nearest integer.
+      </p>
+
+      <p class="code">
+        ceil(4.1); // 5
+      </p>
+      <p class="comment">
+        Rounds down.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br>
+        pow(2, 3); // 8
+        <br>
+        <br>
+        // Method 2
+        <br>
+        2 ** 3; // 8
+      </p>
+      <p class="comment">
+        Returns x to the power of y.
+      </p>
+
+      <p class="code">
+        sqrt(16); // 4
+      </p>
+      <p class="comment">
+        Returns the square root.
+      </p>
+
+      <p class="code">
+        // Older method
+        <br>
+        rand(1, 10); // Random between 1 and 10
+        <br>
+        <br>
+        // Better method (Mersenne Twister, it's faster and more secure than rand())
+        <br>
+        mt_rand(1, 100); // Random between 1 and 100
+      </p>
+      <p class="comment">
+        Returns a random integer
+      </p>
+
+      <p class="code">
+        max(3, 7, 2); // 7
+        <br>
+        <br>
+        max(array(3, 7, 2)); // 7
+      </p>
+      <p class="comment">
+        Returns the maximum value.
+      </p>
+
+      <p class="code">
+        min(3, 7, 2); // 2
+        <br>
+        <br>
+        min(array(3, 7, 2)); // 2
+      </p>
+      <p class="comment">
+        Returns the minimum value.
+      </p>
+
+      <p class="code">
+        $number = 42;
+        <br>
+        $binary = decbin($number); // 101010
+      </p>
+      <p class="comment">
+        Converts integer to its binary representation.
+      </p>
+
+      <p class="code">
+        $binary = 101010;
+        <br>
+        $number = bindec($binary); // 42
+      </p>
+      <p class="comment">
+        Converts binary to integer.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Strings</h2>
+
+      <p class="code">
+        $name = "Alice";
+        <br>
+        <br>
+        // Double quotes (parse variables)
+        <br>
+        echo "Hello $name"; // Hello Alice
+        <br>
+        <br>
+        // Single quotes (literal text)
+        <br>
+        echo 'Hello $name'; // Hello $name
+      </p>
+      <p class="comment">
+        Example of using strings.
+      </p>
+
+      <p class="code">
+        $name = "Alice";
+        <br>
+        echo "Hello $name"; // Hello Alice
+        <br>
+        <br>
+        // For complex variables or arrays
+        <br>
+        echo "Hello {$user['name']}";
+      </p>
+      <p class="comment">
+        String interpolation works with double quotes.
+      </p>
+
+      <p class="code">
+        $first = "Hello";
+        <br>
+        $second = "World";
+        <br>
+        echo $first . " " . $second; // Hello World
+      </p>
+      <p class="comment">
+        You can join strings using the . operator.
+      </p>
+
+      <p class="code">
+        $name = "Alice";
+        <br>
+        <br>
+        $text = &lt;&lt;&lt;EOD
+        <br>
+        Hello, $name
+        <br>
+        This is a heredoc string.\n
+        <br>
+        EOD;
+        <br>
+        <br>
+        echo $text;
+      </p>
+      <p class="comment">
+        Heredoc behaves like double-quoted strings, parses variables, escapes sequences like \n, and complex expressions.
+        <br>
+        The above example outputs:
+        <br>
+        Hello, Alice
+        <br>
+        This is a heredoc string.
+      </p>
+
+      <p class="code">
+        $name = "Alice";
+        <br>
+        <br>
+        $text = &lt;&lt;&lt;'EOD'
+        <br>
+        Hello, $name
+        <br>
+        This is a nowdoc string.\n
+        <br>
+        EOD;
+        <br>
+        <br>
+        echo $text;  
+      </p>
+      <p class="comment">
+        Nowdoc behaves like single-quoted strings, does not parse variables, no escape sequence interpretation (everything is literal).
+        <br>
+        The above example outputs:
+        <br>
+        Hello, $name
+        <br>
+        This is a nowdoc string.\n
+      </p>
+
+      <p class="code">
+        strlen("PHP"); // 3
+      </p>
+      <p class="comment">
+        Returns the number of bytes (characters in ASCII).
+      </p>
+
+      <p class="code">
+        strtoupper("php"); // "PHP"
+      </p>
+      <p class="comment">
+        Converts to uppercase.
+      </p>
+
+      <p class="code">
+        strtolower("HeLLo"); // "hello"
+      </p>
+      <p class="comment">
+        Converts to lowercase.
+      </p>
+
+      <p class="code">
+        ucfirst("hello"); // "Hello"
+      </p>
+      <p class="comment">
+        Converts the first character to uppercase.
+      </p>
+
+      <p class="code">
+        ucwords("hello world"); // "Hello World"
+      </p>
+      <p class="comment">
+        Converts first letter of each word to uppercase.
+      </p>
+
+      <p class="code">
+        strrev("PHP"); // "PHP" → "PHP" (same)
+        <br>
+        strrev("abc"); // "cba"
+      </p>
+      <p class="comment">
+        Reverses a string.
+      </p>
+
+      <p class="code">
+        trim("  hello  "); // "hello"
+      </p>
+      <p class="comment">
+        Removes whitespace from both ends.
+      </p>
+
+      <p class="code">
+        ltrim("  hello"); // "hello"
+      </p>
+      <p class="comment">
+        Removes whitespace from the left.
+      </p>
+
+      <p class="code">
+        rtrim("hello  "); // "hello"
+      </p>
+      <p class="comment">
+        Removes whitespace from the right.
+      </p>
+
+      <p class="code">
+        substr("abcdef", 1, 3); // "bcd"
+      </p>
+      <p class="comment">
+        Returns a substring.
+        <br>
+        1 = start position
+        <br>
+        3 = length (optional)
+      </p>
+
+      <p class="code">
+        strpos("hello", "e"); // 1
+      </p>
+      <p class="comment">
+        Finds position of first occurrence.
+        Returns false if not found.
+      </p>
+
+      <p class="code">
+        str_replace("world", "PHP", "Hello world"); // "Hello PHP"
+      </p>
+      <p class="comment">
+        Replaces all occurrences of a string in another string. It's case sensitive.
+      </p>
+
+      <p class="code">
+        str_ireplace("WORLD", "PHP", "Hello world"); // "Hello PHP"
+      </p>
+      <p class="comment">
+        Case-insensitive replace.
+      </p>
+
+      <p class="code">
+        explode(",", "a,b,c"); // ['a', 'b', 'c']
+      </p>
+      <p class="comment">
+        Splits a string into array.
+      </p>
+
+      <p class="code">
+        implode("-", ['a', 'b', 'c']); // "a-b-c"
+      </p>
+      <p class="comment">
+        Joins array into string.
+      </p>
+
+      <p class="code">
+        str_repeat("ha", 3); // "hahaha"
+      </p>
+      <p class="comment">
+        Repeats a string.
+      </p>
+
+      <p class="code">
+        str_split("abc"); // ['a', 'b', 'c']
+      </p>
+      <p class="comment">
+        Splits a string into array of characters.
+      </p>
+
+      <p class="code">
+        nl2br("Hello\nWorld"); // Hello&lt;br /&gt;World
+      </p>
+      <p class="comment">
+        Converts newlines to &lt;br&gt;.
+      </p>
+
+      <p class="code">
+        htmlspecialchars("&lt;div&gt;"); // "&lt;div&gt;"
+      </p>
+      <p class="comment">
+        Escapes HTML special characters.
+      </p>
+
+      <p class="code">
+        addslashes("John's book"); // "John\'s book"
+      </p>
+      <p class="comment">
+        Returns a string with backslashes added before characters that need to be escaped, such as single quote ('), double quote ("), backslash (\), NUL (the NUL byte).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Arrays</h2>
+
+      <p class="comment">
+        All arrays in PHP are actually implemented as ordered hash maps.
+        Which means that keys (string or integer) are hashed, values are stored with references to these keys and the order is preserved.
+        So, technically there's one array type in PHP, it just behaves differently based on how you structure your keys and values.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br>
+        $colors = ["red", "green", "blue"];
+        <br>
+        <br>
+        // Method 2
+        <br>
+        $colors = array("red", "green", "blue");
+      </p>
+      <p class="comment">
+        An example of declaring an indexed array.
+      </p>
+
+      <p class="code">
+        $user = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"name" => "Alice",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"age" => 25
+        &nbsp;&nbsp;<br>
+        ];
+      </p>
+      <p class="comment">
+        An example of declaring an associative array.
+      </p>
+
+      <p class="code">
+        $users = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;["name" => "Alice", "age" => 25],
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;["name" => "Bob", "age" => 30]
+        &nbsp;&nbsp;<br>
+        ];
+      </p>
+      <p class="comment">
+        An example of declaring a multidimensional array.
+      </p>
+
+      <p class="code">
+        echo $colors[0]; // red
+        <br>
+        echo $user["name"]; // Alice
+        <br>
+        echo $users[1]["name"]; // Bob
+      </p>
+      <p class="comment">
+        Retrieves elements.
+      </p>
+
+      <p class="code">
+        $colors[] = "yellow";
+        <br>
+        $user["email"] = "a@example.com";
+      </p>
+      <p class="comment">
+        Adds/updates elements.
+      </p>
+
+      <p class="code">
+        unset($colors[1]);
+      </p>
+      <p class="comment">
+        Removes elements.
+      </p>
+
+      <p class="code">
+        // Indexed
+        <br>
+        foreach ($colors as $color) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $color;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Associative
+        <br>
+        foreach ($user as $key => $value) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "$key: $value";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Multidimensional
+        <br>
+        foreach ($users as $user) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($user as $key => $value) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$key: $value\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "---\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through arrays.
+      </p>
+
+      <p class="code">
+        $fruits = ["apple", "banana", "cherry"];
+        <br>
+        count($fruits); // 3
+      </p>
+      <p class="comment">
+        Counts elements in an array.
+      </p>
+
+      <p class="code">
+        array_push($fruits, "orange", "grape");
+        <br>
+        <br>
+        // Equivalent to
+        <br>
+        $fruits[] = "orange";
+      </p>
+      <p class="comment">
+        Adds one or more elements to the end.
+      </p>
+
+      <p class="code">
+        $last = array_pop($fruits);
+        <br>
+        $last; // "grape"
+      </p>
+      <p class="comment">
+        Removes and returns the last element.
+      </p>
+
+      <p class="code">
+        $first = array_shift($fruits);
+        <br>
+        $first; // "apple"
+      </p>
+      <p class="comment">
+        Removes and returns the first element.
+      </p>
+
+      <p class="code">
+        array_unshift($fruits, "kiwi", "lemon");
+      </p>
+      <p class="comment">
+        Adds elements to the beginning.
+      </p>
+
+      <p class="code">
+        if (in_array("banana", $fruits)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Found!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if a value exists.
+      </p>
+
+      <p class="code">
+        $user = ["name" => "Alice"];
+        <br>
+        if (array_key_exists("name", $user)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Key exists!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if a key exists.
+      </p>
+
+      <p class="code">
+        array_keys($user); // ["name"]
+      </p>
+      <p class="comment">
+        Gets all keys.
+      </p>
+
+      <p class="code">
+        array_values($user); // ["Alice"]
+      </p>
+      <p class="comment">
+        Gets all values.
+      </p>
+
+      <p class="code">
+        sort($fruits);
+      </p>
+      <p class="comment">
+        Sorts values (indexed, ascending) by reindexing the array (keys reset to 0, 1, 2...).
+      </p>
+
+      <p class="code">
+        rsort($fruits);
+      </p>
+      <p class="comment">
+        Sort an array in descending order.
+      </p>
+
+      <p class="code">
+        asort($user);
+      </p>
+      <p class="comment">
+        Sorts by value (preserves keys).
+      </p>
+
+      <p class="code">
+        ksort($user);
+      </p>
+      <p class="comment">
+        Sorts by key.
+      </p>
+
+      <p class="code">
+        $colors1 = ["red", "green"];
+        <br>
+        $colors2 = ["blue", "yellow"];
+        <br>
+        $all = array_merge($colors1, $colors2);        
+      </p>
+      <p class="comment">
+        Merges arrays.
+      </p>
+
+      <p class="code">
+        $slice = array_slice($fruits, 1, 2); // elements at 1 and 2
+      </p>
+      <p class="comment">
+        Extracts part of an array.
+      </p>
+
+      <p class="code">
+        $numbers = [1, 2, 3];
+        <br>
+        $squared = array_map(fn($n) => $n * $n, $numbers); // [1, 4, 9]
+      </p>
+      <p class="comment">
+        Applies a function to each element.
+      </p>
+
+      <p class="code">
+        $numbers = [1, 2, 3];
+        <br>
+        $filtered = array_filter($numbers, fn($n) => $n > 1); // [2, 3]
+      </p>
+      <p class="comment">
+        Filters an array using a callback.
+      </p>
+
+      <p class="code">
+        $numbers = [1, 2, 3];
+        <br>
+        $sum = array_reduce($numbers, fn($carry, $n) => $carry + $n, 0); // 6
+      </p>
+      <p class="comment">
+        Reduces to a single value.
+      </p>
+
+      <p class="code">
+        $unique = array_unique([1, 2, 2, 3]); // [1, 2, 3]
+      </p>
+      <p class="comment">
+        Removes duplicate values.
+      </p>
+
+      <p class="code">
+        $numbers = [1, 2, 3];
+        <br>
+        $reversed = array_reverse($numbers); // [3, 2, 1]
+      </p>
+      <p class="comment">
+        Reverses the order.
+      </p>
+
+      <p class="code">
+        $first = [1, 2, 3];
+        <br>
+        $second = [4, 5, 6];
+        <br>
+        <br>
+        $combined = [...$first, ...$second];
+        <br>
+        print_r($combined); // [1, 2, 3, 4, 5, 6]
+      </p>
+      <p class="comment">
+        Merges arrays or combines values without array_merge() using the spread operator (...).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Superglobals</h2>
+
+      <p class="comment">
+        Superglobals are associative arrays.
+        It's best to always validate and sanitize user input ($_GET, $_POST, etc.) to prevent XSS and injection attacks.
+        You should avoid relying heavily on $_REQUEST or $GLOBALS.
+        Use $_GET, $_POST, etc., explicitly so the code stays clear and secure.
+        $_REQUEST can be confusing and insecure, it mixes sources, so use it carefully.
+        $_SESSION requires session_start() at the beginning of the script.
+      </p>
+      
+      <p class="comment">
+        Common superglobals:
+      </p>
+      <ul>
+        <li>$_GET - Query string parameters from URL (e.g. ?id=1)</li>
+        <li>$_POST - Form data sent via HTTP POST</li>
+        <li>$_REQUEST - Contains data from $_GET, $_POST, and $_COOKIE</li>
+        <li>$_SERVER - Server and execution environment info</li>
+        <li>$_FILES - File upload data</li>
+        <li>$_ENV - Environment variables</li>
+        <li>$_COOKIE - HTTP cookies sent by the client</li>
+        <li>$_SESSION - Session variables (must call session_start())</li>
+        <li>$GLOBALS - References all variables that are globally available</li>
+      </ul>
+
+      <p class="code">
+        // URL: script.php?name=John
+        <br>
+        $_GET['name']; // John
+      </p>
+      <p class="comment">
+        Example of $_GET.
+      </p>
+
+      <p class="code">
+        // Form POST input
+        <br>
+        $_POST['email'];        
+      <p class="comment">
+        Example of $_POST.
+      </p>
+
+      <p class="code">
+        $_SERVER['HTTP_USER_AGENT'];
+        <br>
+        $_SERVER['REQUEST_METHOD'];        
+      </p>
+      <p class="comment">
+        Example of $_SERVER.
+      </p>
+
+      <p class="code">
+        // Upload field named 'myfile'
+        <br>
+        $_FILES['myfile']['name'];        
+      </p>
+      <p class="comment">
+        Example of $_FILES.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Constants</h2>
+
+      <p class="comment">
+        Unlike variables constants don't start with $, they are global by default and their values cannot be changed or unset.
+        It's conventional to use ALL_CAPS for constant names (e.g. API_KEY, MAX_LIMIT) and to utilise constants for app configuration, environment info and fixed values like roles or error codes.
+      </p>
+
+      <p class="code">
+        define("SITE_NAME", "MyCoolSite");
+        <br>
+        echo SITE_NAME; // MyCoolSite
+      </p>
+      <p class="comment">
+        Creates a constant using "define()".
+        The first argument is the constant name (by convention, uppercase).
+        The second is the value.
+        The constant name is case-sensitive by default.
+      </p>
+
+      <p class="code">
+        define("COLORS", ["red", "green", "blue"]);
+        <br>
+        echo COLORS[0]; // red
+      </p>
+      <p class="comment">
+        Creates a constant with arrays using "define()".
+        Prior to PHP 7, "define()" couldn't be used with arrays.
+      </p>
+
+      <p class="code">
+        const MAX_USERS = 100;
+        <br>
+        echo MAX_USERS; // 100        
+      </p>
+      <p class="comment">
+        Creates a constant using "const".
+        Only valid at the top level of code (not inside if statements or loops).
+        Can also be used inside classes.
+      </p>
+
+      <p class="code">
+        class Config {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;const VERSION = "1.0.0";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo Config::VERSION;      
+      </p>
+      <p class="comment">
+        This is an example of a class constant.
+        Can be accessed without creating an instance.
+        Cannot be changed.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Functions</h2>
+
+      <p class="code">
+        // Defining a function
+        <br>
+        function greet() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, world!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Calling a function
+        <br>
+        greet(); // Hello, world!
+      </p>
+      <p class="comment">
+        Basic syntax of a function.
+      </p>
+
+      <p class="code">
+        function greetUser($name) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        greetUser("Alice"); // Hello, Alice!
+      </p>
+      <p class="comment">
+        Function with parameters.
+      </p>
+
+      <p class="code">
+        function greetUser($name = "Guest") {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        greetUser(); // Hello, Guest!
+      </p>
+      <p class="comment">
+        Function with default values.
+      </p>
+
+      <p class="code">
+        function add($a, $b) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $a + $b;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $result = add(3, 5); // $result = 8
+      </p>
+      <p class="comment">
+        Returned values can be reused later.
+      </p>
+
+      <p class="code">
+        $hello = function($name) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        echo $hello("World"); // Hello, World!    
+        <br>
+        <br>
+        // Can also be passed as arguments
+        <br>
+        function process($callback) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $callback("PHP");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        process(function($lang) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "I love $lang!";
+        &nbsp;&nbsp;<br>
+        }); // I love PHP!
+      </p>
+      <p class="comment">
+        Examples of anonymous functions (closures).
+      </p>
+
+      <p class="code">
+        $square = fn($n) => $n * $n;
+        <br>
+        echo $square(4); // 16        
+      </p>
+      <p class="comment">
+        Arrow functions (PHP 7.4+) have a shorter syntax and automatically inherit variables from the parent scope.
+      </p>
+
+      <p class="code">
+        $greeting = "Hi";
+        <br>
+        <br>
+        function sayHi() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $greeting // returns "Undefined variable $greeting" becasue $greeting is not accessible here unless made global
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        function sayGlobalHi() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;global $greeting;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $greeting; // Hi
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Variables inside functions are local by default.
+      </p>
+
+      <p class="code">
+        function multiply(int $a, int $b): int {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $a * $b;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Type declarations (parameter type hints) help catch bugs early and make the code clearer.
+      </p>
+
+      <p class="code">
+        function logMessage($level, ...$messages) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($messages as $msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "[$level] $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        logMessage("INFO", "Started", "Running", "Finished");
+        <br>
+        // [INFO] Started
+        <br>
+        // [INFO] Running
+        <br>
+        // [INFO] Finished
+      </p>
+      <p class="comment">
+        A variadic function can accept an arbitrary number of arguments.
+        This is useful when you don't know in advance how many parameters will be passed.
+        Behind the scenes the $messages variable becomes an array of all arguments passed.
+      </p>
+
+      <p class="code">
+        function addOne(&$num) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$num += 1;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $value = 10;
+        <br>
+        addOne($value);
+        <br>
+        echo $value; // Output: 11      
+      </p>
+      <p class="comment">
+        You can pass variables by reference so that the function modifies the original variable.
+        Without "&", PHP passes by value (a copy), and the original would remain unchanged.
+      </p>
+
+      <p class="code">
+        function &getElement(&$array, $index) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $array[$index];
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $arr = [1, 2, 3];
+        <br>
+        $ref = &getElement($arr, 1);
+        <br>
+        $ref = 99;
+        <br>
+        <br>
+        print_r($arr); // [1, 99, 3]
+      </p>
+      <p class="comment">
+        It's also possible to return by reference.
+        This is rarely used but can be powerful in certain optimization cases.
+      </p>
+
+      <p class="code">
+        function incrementAll(&...$nums) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($nums as &$n) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$n++;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $a = 1; $b = 2; $c = 3;
+        <br>
+        incrementAll($a, $b, $c);
+        <br>
+        echo "$a, $b, $c"; // Output: 2, 3, 4
+      </p>
+      <p class="comment">
+        Reference and variadic works well together.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Conditional statements</h2>
+
+      <p class="code">
+        $age = 20;
+        <br>
+        <br>
+        if ($age &gt;= 18) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "You are an adult.";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An example to an if statement.
+      </p>
+
+      <p class="code">
+        $age = 16;
+        <br>
+        <br>
+        if ($age &gt;= 18) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "You are an adult.";
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "You are a child.";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An example to an if-else statement.
+      </p>
+
+      <p class="code">
+        $score = 85;
+        <br>
+        <br>
+        if ($score &gt;= 90) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Grade: A";
+        &nbsp;&nbsp;<br>
+        } elseif ($score &gt;= 80) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Grade: B";
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Grade: C or below";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An example to an if-elseif-else chain.
+      </p>
+
+      <p class="code">
+        $isLoggedIn = true;
+        <br>
+        echo $isLoggedIn ? "Welcome back!" : "Please log in."; // Welcome back!
+      </p>
+      <p class="comment">
+        The ternary operator provides a compact syntax for simple if-else.
+      </p>
+
+      <p class="code">
+        $name = $_GET['name'] ?? 'Guest';
+        <br>
+        echo "Hello, $name!";
+      </p>
+      <p class="comment">
+        The null coalescing operator (??) (PHP 7+) returns the left operand if it exists and is not null, otherwise returns the right operand.
+      </p>
+
+      <p class="code">
+        $day = "Monday";
+        <br>
+        <br>
+        switch ($day) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case "Monday":
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Start of the week!";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case "Friday":
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Almost weekend!";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "It's just another day.";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A switch statement is used when there are multiple specific values to compare.
+        "break" is required to prevent fall-through. "default" is optional but useful.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Loops</h2>
+      
+      <p class="code">
+        for ($i = 0; $i &lt; 5; $i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Number: $i\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A for loop is best when you know exactly how many times to loop.
+        <br>
+        Initialization: $i = 0
+        <br>
+        Condition: $i &lt; 5
+        <br>
+        Increment: $i++
+      </p>
+      
+      <p class="code">
+        $i = 0;
+        <br>
+        while ($i &lt; 5) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Number: $i\n";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$i++;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A while loop loops as long as the condition is true.
+        Useful when the number of iterations isn't known in advance.
+      </p>
+      
+      <p class="code">
+        $i = 0;
+        <br>
+        do {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Number: $i\n";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$i++;
+        &nbsp;&nbsp;<br>
+        } while ($i &lt; 5);
+      </p>
+      <p class="comment">
+        A do...while loop is like a "while" loop, but executes at least once, even if the condition is false.
+      </p>
+      
+      <p class="code">
+        // Without keys
+        <br>
+        $colors = ["red", "green", "blue"];
+        <br>
+        foreach ($colors as $color) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Color: $color\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // With keys
+        <br>
+        $person = ["name" => "Alice", "age" => 30];
+        <br>
+        foreach ($person as $key => $value) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "$key: $value\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A foreach loop is best for iterating over arrays and objects.
+      </p>
+      
+      <p class="code">
+        for ($i = 1; $i &lt;= 10; $i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if ($i === 5) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break; // Exit the loop when $i is 5
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Number: $i\n";
+        &nbsp;&nbsp;<br>
+      }
+      </p>
+      <p class="comment">
+        The "break" statement terminates the loop entirely when a condition is met.
+      </p>
+      
+      <p class="code">
+        for ($i = 1; $i &lt;= 5; $i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if ($i === 3) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;continue; // Skip when $i is 3
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Number: $i\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "continue" statement skips the rest of the current iteration and moves to the next one.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Classes and objects</h2>
+
+      <p class="code">
+        class Car {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $color;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $brand;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function drive() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "The car is driving.\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A class is a blueprint for creating objects.
+        It defines properties (variables) and methods (functions) that describe the behavior and characteristics of the object.
+      </p>
+
+      <p class="code">
+        $myCar = new Car(); // Create object
+        <br>
+        $myCar->color = "Red";
+        <br>
+        $myCar->brand = "Toyota";
+        <br>
+        <br>
+        echo $myCar->brand; // Outputs: Toyota
+        <br>
+        $myCar->drive(); // Outputs: The car is driving.
+      </p>
+      <p class="comment">
+        An object is an instance of a class, a real, usable version of the blueprint.
+      </p>
+
+      <p class="code">
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $username;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct($username) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->username = $username;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $user = new User("john_doe");
+        <br>
+        echo $user->username; // Output: john_doe
+      </p>
+      <p class="comment">
+        A constructor (__construct()) is a special method that runs automatically when an object is created.
+      </p>
+
+      <p class="code">
+        public function greet() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, I am " . $this->name;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "this" keyword refers to the current object instance.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Inheritance</h2>
+      
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct($name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->name = $name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function speak() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name makes a sound.\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function speak() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name says: Woof!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $dog = new Dog("Buddy");
+        <br>
+        $dog->speak(); // Buddy says: Woof!
+      </p>
+      <p class="comment">
+        Inheritance (using the "extends" keyword) allows a class to inherit properties and methods from another class.
+      </p>
+
+      <p class="code">
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function speak() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;parent::speak(); // Calls Animal's speak()
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name barks!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Using "parent::" you can call the parent's methods explicitly.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Access modifiers</h2>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name = "Generic Animal"; // Accessible anywhere
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;protected $type = "Mammal"; // Accessible in class & subclasses
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $secret = "Hidden info"; // Accessible only within this class
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function showPublic() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Name: {$this->name}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;protected function showProtected() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Type: {$this->type}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private function showPrivate() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Secret: {$this->secret}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function revealAll() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Can access all inside the class
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPublic();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showProtected();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPrivate();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function bark() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->name} barks!\n"; // public - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->type} dog.\n"; // protected - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->secret}"; // Error: private - NOT accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function revealFromChild() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPublic(); // public method - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showProtected(); // protected method - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPrivate(); // Error: private method - NOT accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $dog = new Dog();
+        <br>
+        $dog->showPublic(); // public method
+        <br>
+        $dog->revealAll(); // public method accessing all internally
+        <br>
+        $dog->bark(); // public - accessible
+        <br>
+        $dog->revealFromChild(); // public - accessible
+        <br>
+        <br>
+        echo $dog->type; // Error: protected property
+        <br>
+        echo $dog->secret; // Error: private property
+        <br>
+        $dog->showPrivate(); // Error: private method
+      </p>
+      <p class="comment">
+        Access modifiers are used to control visibility of class members:
+        <br>
+        public: Accessible from anywhere
+        <br>
+        protected: Accessible within the class and subclasses
+        <br>
+        private: Accessible only within the class
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">static keyword</h2>
+
+      <p class="comment">
+        The static keyword is used to declare:
+        <br>
+        Static properties - shared across all instances of a class.
+        <br>
+        Static methods - callable without creating an object.
+        <br>
+        Late static binding - advanced usage with inheritance.
+      </p>
+
+      <p class="code">
+        class Counter {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static $count = 0;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function increment() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self::$count++;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $obj1 = new Counter();
+        <br>
+        $obj2 = new Counter();
+        <br>
+        <br>
+        $obj1->increment();
+        <br>
+        $obj2->increment();
+        <br>
+        <br>
+        echo Counter::$count; // Output: 2
+      </p>
+      <p class="comment">
+        A static property belongs to the class itself, not to any object.
+        In the example above both $obj1 and $obj2 share the same static $count.
+      </p>
+
+      <p class="code">
+        class Math {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function square($n) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $n * $n;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo Math::square(5); // Output: 25
+      </p>
+      <p class="comment">
+        A static method can be called without an object, and it can only access static properties/methods, meaning that you can't use "$this" in a static method.
+      </p>
+
+      <p class="code">
+        // Without late static binding
+        <br>
+        class ParentClass {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function who() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "ParentClass\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function test() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;self::who(); // Bound to ParentClass
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class ChildClass extends ParentClass {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function who() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "ChildClass\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        ChildClass::test(); // Output: ParentClass (Expected: ChildClass)
+        <br>
+        <br>
+        // With late static binding
+        <br>
+        class ParentClass {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function who() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "ParentClass\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function test() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;static::who(); // Late static binding
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class ChildClass extends ParentClass {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function who() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "ChildClass\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        ChildClass::test(); // Output: ChildClass
+      </p>
+      <p class="comment">
+        Late static binding allows you to reference the called class in a static inheritance context, even if the method you're in was defined in a parent class.
+        This is done using the "static::" keyword instead of "self::".
+        By default, "self::"" in a class refers to that exact class, not the class that may be calling the method via inheritance.
+        This can be limiting.
+        Using "static::"" allows PHP to defer resolution to the class that made the call, not where the method is defined.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">final keyword</h2>
+
+      <p class="comment">
+        The final keyword is used to restrict inheritance and method overriding, helping enforce OOP design rules where needed.
+        <br>
+        You can apply final to:
+        <br>
+        Classes: to prevent them from being extended.
+        <br>
+        Methods: to prevent them from being overridden in child classes.
+      </p>
+
+      <p class="code">
+        final class Logger {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log($msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Log: $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class FileLogger extends Logger {} // Fatal error
+      </p>
+      <p class="comment">
+        A final class cannot be extended.
+        Use this when you want to seal a class and prevent subclassing (e.g. for security, stability, or performance).
+      </p>
+
+      <p class="code">
+        class Base {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;final public function connect() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Connecting...\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Database extends Base {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// public function connect() {} // Fatal error
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A final method cannot be overridden in child classes.
+        It's used when you want to ensure that core behavior remains unchanged in all subclasses.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Abstract classes and methods</h2>
+
+      <p class="comment">
+        The "abstract" keyword is fundamental to object-oriented design when you want to define a blueprint for other classes without implementing everything yourself.
+        <br>
+        The abstract keyword is used for:
+        <br>
+        Abstract classes: cannot be instantiated.
+        <br>
+        Abstract methods: declared without a body, must be implemented by subclasses.
+      </p>
+      
+      <p class="code">
+        abstract class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct($name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->name = $name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Abstract method, must be implemented by subclasses
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;abstract public function makeSound();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Regular method
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function sleep() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name is sleeping.\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An abstract class:
+        <br>
+        Cannot be instantiated directly.
+        <br>
+        Can contain both defined methods and abstract methods.
+        <br>
+        Is meant to be extended by child classes.
+      </p>
+
+      <p class="code">
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name says: Woof!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $dog = new Dog("Buddy");
+        <br>
+        $dog->makeSound(); // Buddy says: Woof!
+        <br>
+        $dog->sleep(); // Buddy is sleeping.
+      </p>
+      <p class="comment">
+        An abstract method:
+        <br>
+        Is declared in an abstract class.
+        <br>
+        Has no body.
+        <br>
+        Must be implemented by the subclass using the same signature.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Interfaces</h2>
+
+      <p class="comment">
+        An interface defines a contract: it declares methods that any class implementing the interface must define.
+        No method bodies (implementation).
+        All methods must be public.
+        Classes can implement multiple interfaces.
+      </p>
+
+      <p class="code">
+        interface Logger {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log(string $message);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This says: "Any class that implements Logger must have a log() method that takes a string."
+      </p>
+
+      <p class="code">
+        class FileLogger implements Logger {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log(string $message) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Logging to file: $message\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $logger = new FileLogger();
+        <br>
+        $logger->log("System started."); // Output: Logging to file: System started.
+      </p>
+      <p class="comment">
+        If the class fails to implement any method from the interface, PHP will throw a fatal error.
+      </p>
+
+      <p class="code">
+        interface Logger {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log(string $message);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        interface Notifier {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function notify(string $message);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class SystemService implements Logger, Notifier {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log(string $message) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Log: $message\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function notify(string $message) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Notify: $message\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        PHP doesn't support multiple inheritance (i.e., a class can't extend two classes), but you can implement multiple interfaces.
+      </p>
+
+      <p class="code">
+        function process(Logger $logger) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$logger->log("Processing...");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Interfaces are great for dependency injection and type hinting.
+        In this example you can pass in any object that implements Logger, allowing for loose coupling and easy testing.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Traits</h2>
+
+      <p class="comment">
+        A trait is a collection of methods and properties that can be injected into one or more classes.
+        Traits cannot be instantiated.
+        Traits cannot extend classes or implement interfaces.
+        Classes can use multiple traits, even if they already extend a class.
+        Traits are a powerful feature that allow you to reuse code across multiple classes without using inheritance.
+        Think of traits as "horizontal" code sharing, compared to the "vertical" sharing you get with class inheritance.
+      </p>
+
+      <p class="comment">
+        Traits are best used when:
+        <br>
+        You need shared behavior across unrelated classes.
+        <br>
+        You want to avoid duplicating code.
+        <br>
+        You want to keep modularity and flexibility.
+        <br>
+        Traits should not be abused to replace good design. Use them for shared behavior, not as a dumping ground for random methods.
+      </p>
+
+      <p class="code">
+        trait LoggerTrait {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log($msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "[LOG]: $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class App {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;use LoggerTrait;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $app = new App();
+        <br>
+        $app->log("Application started."); // Output: [LOG]: Application started.
+      </p>
+      <p class="comment">
+        Basic trait example.
+      </p>
+
+      <p class="code">
+        trait LoggerTrait {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log($msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "[LOG]: $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        trait NotifierTrait {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function notify($msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "[NOTIFY]: $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class App {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;use LoggerTrait, NotifierTrait;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $app = new App();
+        <br>
+        $app->log("Hello");
+        <br>
+        $app->notify("You have a message.");
+      </p>
+      <p class="comment">
+        Example of using multiple traits.
+      </p>
+
+      <p class="code">
+        trait A {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function talk() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "A says hi\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        trait B {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function talk() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "B says hi\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Speaker {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;use A, B {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;B::talk insteadof A; // Use B's version
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;A::talk as talkFromA; // Alias A's version
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $s = new Speaker();
+        <br>
+        $s->talk(); // B says hi
+        <br>
+        $s->talkFromA(); // A says hi
+      </p>
+      <p class="comment">
+        If two traits have methods with the same name, you must resolve the conflict using "insteadof" and "as".
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Namespaces</h2>
+
+      <p class="comment">
+        A namespace is a container for classes, interfaces, functions, and constants.
+        It helps prevent naming collisions by grouping related code under a unique name.
+        Think of it like a folder in a file system.
+        A label that says, "This belongs to a specific group."
+      </p>
+
+      <p class="code">
+        namespace MyApp\Utils;
+        <br>
+        <br>
+        class Logger {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log($msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "[LOG]: $msg\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Basic syntax of a namespace.
+        Save this in a file like "MyApp/Utils/Logger.php".
+        The namespace declaration must be the first line in the file (before any other code, except declare()) and only one is allowed per file (unless using bracketed syntax).
+      </p>
+
+      <p class="code">
+        // Fully qualified name
+        <br>
+        $logger = new \MyApp\Utils\Logger();
+        <br>
+        <br>
+        // Using "use" keyword (import)
+        <br>
+        use MyApp\Utils\Logger;
+        <br>
+        $logger = new Logger();
+        <br>
+        <br>
+        // Aliasing the class name
+        <br>
+        use MyApp\Utils\Logger as Log;
+        <br>
+        $log = new Log();
+      </p>
+      <p class="comment">
+        Example of using a class from a namespace.
+      </p>
+
+      <p class="code">
+        namespace MyApp;
+        <br>
+        <br>
+        function test() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Inside MyApp namespace\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        namespace {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Global namespace
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "This is in the global namespace.\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of mixing global and namespaced code.
+      </p>
+
+      <p class="code">
+        // Without namespace (conflict)
+        <br>
+        class Logger {}
+        <br>
+        class Mailer {}
+        <br>
+        // You include a library with another Logger class = conflict
+        <br>
+        <br>
+        // With Namespace:
+        <br>
+        namespace MyApp;
+        <br>
+        class Logger {}
+        <br>
+        class Mailer {}
+        <br>
+        <br>
+        // Now you can use both
+        <br>
+        use MyApp\Logger;
+        <br>
+        use ThirdParty\Logger as ExternalLogger;
+      </p>
+      <p class="comment">
+        An example of the usefulness of namespaces.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Scope</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Handling HTTP requests</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Working with files</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Modules</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Errors</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Sessions</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Cookies</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Database connection</h2>
+      MySQLi
+      <br>
+      PDO
+    </div>
+
+    <div class="block">
+      <h2 class="title">Expressions and operators</h2>
+      reference operator
+    </div>
+
+    <div class="block">
+      <h2 class="title">Debugging</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Shell commands</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Date & time</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Traversables</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Iterators</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Generators</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Composer & autoloading</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Type declarations</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Anonymous functions / closures</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Attributes</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Working with APIs</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Security</h2>
+    </div>
+
+
+    <div class="block">
+      <h2 class="title">Monitoring</h2>
+      memory_get_usage()
+    </div>
+
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br />
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br />
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br />
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br />
+        <a target="_blank" href="https://dev.to/">https://dev.to/</a>
+        <br />
+        <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br />
+        <a target="_blank" href="https://www.php.net/manual/en/index.php">https://www.php.net/manual/en/index.php</a>
+        <br />
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br />
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
