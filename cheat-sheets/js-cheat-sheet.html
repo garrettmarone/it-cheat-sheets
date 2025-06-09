@@ -776,8 +776,14 @@
         const fruitsClone = fruits.toSorted(); // Creates deep copy
       </p>
       <p class="comment">
-        Sorts alphabetically, fruits array becomes [ "apple", "banana", "orange"
-        ]
+        Sorts alphabetically, fruits array becomes [ "apple", "banana", "orange" ]
+      </p>
+
+      <p class="code">
+        fruits.sort((a, b) => a.localeCompare(b, 'en', {'sensitivity': 'base'}));
+      </p>
+      <p class="comment">
+        Sorts alphabetically in a case-sensitive way.
       </p>
 
       <p class="code">
