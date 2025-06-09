@@ -1,0 +1,4230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java cheat sheet - work in progress</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #1f1f1f;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 1vh 1vw;
+      }
+
+      .block {
+        padding: 0 10px;
+        width: 25%;
+        box-sizing: border-box;
+      }
+
+      .code {
+        background-color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0;
+        padding: 5px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .comment {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      table {
+        width: 100%;
+        text-align: center;
+      }
+
+      th, td {
+        border: 1px solid gray;
+        word-break: break-all;
+      }
+
+      @media screen and (max-width: 809px) {
+        .block {
+          width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 810px) and (max-width: 1279px) {
+        .block {
+          width: 50%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="block">
+      <h2 class="title">Variables</h2>
+
+      <p class="code">String name = "Hello World";</p>
+      <p class="comment">Creates variable that can be reassigned.</p>
+      
+      <p class="code">final String name = "Hello World";</p>
+      <p class="comment">Creates variable that cannot be reassigned.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Primitive types</h2>
+      <p class="comment">
+        Primitive data types are the most basic types of data that are not objects.
+        They are stored directly in memory for efficiency.
+      </p>
+
+      <p class="code">byte smallNumber = 100;</p>
+      <p class="comment">
+        Used to save memory in large arrays where values are small. Its range is from -128 to 127.
+      </p>
+
+      <p class="code">short mediumNumber = 30000;</p>
+      <p class="comment">
+        Rarely used but useful for memory efficiency. Its range is from -32 768 to 32 767.
+      </p>
+
+      <p class="code">int age = 25;</p>
+      <p class="comment">
+        The most commonly used integer type. Its range is from -2 147 483 648 to 2 147 483 647.
+      </p>
+
+      <p class="code">long bigNumber = 9223372036854775807L;</p>
+      <p class="comment">
+        Used when int is not enough for large numbers. Needs an L suffix.
+        Its range is from -9 223 372 036 854 775 808 to 9 223 372 036 854 775 807
+      </p>
+
+      <p class="code">float price = 10.99f;</p>
+      <p class="comment">
+        Less precise, used for saving memory. Needs an f suffix. 6-7 decimal digits precision.
+      </p>
+
+      <p class="code">double pi = 3.141592653589793;</p>
+      <p class="comment">
+        More precise, preferred for decimal calculations. 15-16 decimal digits precision.
+      </p>
+
+      <p class="code">
+        char letter = 'A';
+        <br>
+        char unicodeChar = '\u00A9'; // '©'
+      </p>
+      <p class="comment">
+        Stores a single character using Unicode.
+      </p>
+
+      <p class="code">boolean isJavaFun = true;</p>
+      <p class="comment">
+        Stores only true or false.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Non-Primitive types</h2>
+      <p class="comment">
+        Non-primitive types (also called reference types) are more complex than primitive types because they refer to objects rather than storing raw values.
+        Unlike primitive types, non-primitive types store references (memory addresses) to objects.
+        They can be null (meaning they don't reference any object).
+        Non-primitive types are created using classes.
+      </p>
+
+      <p class="code">
+        String name = "Hello"; // String literal
+        <br>
+        OR
+        <br>
+        String name = new String("Hello"); // Explicit object creation
+      </p>
+      <p class="comment">
+        Strings are sequences of characters and are objects in Java (not primitive like char).
+      </p>
+
+      <p class="code">
+        int[] numbers = {1, 2, 3, 4}; // Array of integers
+        <br>
+        String[] names = new String[3]; // Array of Strings (default values: null)
+        <br>
+        String[] names = {"Alice", "Bob", "Charlie"}; // Predefined values
+      </p>
+      <p class="comment">
+        Arrays are fixed-size containers for elements of the same type.
+        They can hold both primitive and non-primitive types.
+      </p>
+
+      <p class="code">
+        class Car {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String model;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int year;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Car myCar = new Car(); // Creating an object
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;myCar.model = "Tesla"; // Assigning values
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;myCar.year = 2024;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A class is a blueprint for objects.
+        An object is an instance of a class.
+        Can have attributes (variables) and methods (functions).
+        Objects are created using new.
+      </p>
+
+      <p class="code">
+        int x = 10;
+        <br>
+        Integer y = Integer.valueOf(x); // Wrapping int into an object
+        <br>
+        int z = y.intValue(); // Unwrapping (getting primitive value back)
+      </p>
+      <p class="comment">
+        Java provides wrapper classes to treat primitive types as objects.
+        <br>
+        <br>
+        Common wrapper classes:
+        <br>
+        Integer (for int)
+        <br>
+        Double (for double)
+        <br>
+        Boolean (for boolean)
+        <br>
+        <br>
+        It's useful in collections (like ArrayList&lt;Integer&gt;).
+        <br>
+        It provides utility methods (Integer.parseInt("100")).
+      </p>
+
+      <p class="code">
+        import java.util.ArrayList;
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.add("Alice");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.add("Bob");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(names.get(0)); // Alice
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Collections are dynamic data structures that store objects.
+        Unlike arrays, collections can grow or shrink dynamically.
+        Common types: ArrayList, LinkedList, HashSet, HashMap.
+      </p>
+
+      <p class="comment">
+        Important Notes on Reference Types:
+        <br>
+        <ul>
+          <li>Passing objects to methods: Objects are passed by reference, meaning changes inside a method affect the original object.</li>
+          <li>
+            <p class="code">
+              String a = new String("Hello");
+              <br>
+              String b = new String("Hello");
+              <br>
+              System.out.println(a == b);      // false (different memory locations)
+              <br>
+              System.out.println(a.equals(b)); // true (same content)
+              <br>
+            </p>
+            Comparing objects: Use .equals() instead of == (because == checks reference equality, not value equality).
+          </li>
+          <li>Memory management: Java has garbage collection, which automatically removes unreferenced objects.</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Numbers</h2>
+
+      <p class="code">
+        Math.abs(-10);
+      </p>
+      <p class="comment">
+        Returns 10
+      </p>
+
+      <p class="code">
+        Math.round(4.7);
+      </p>
+      <p class="comment">
+        Returns 5
+      </p>
+
+      <p class="code">
+        Math.floor(4.9);
+      </p>
+      <p class="comment">
+        Returns 4.0 (Rounds down)
+      </p>
+
+      <p class="code">
+        Math.ceil(4.1);
+      </p>
+      <p class="comment">
+        Returns 5.0 (Rounds up)
+      </p>
+
+      <p class="code">
+        Math.pow(2, 3);
+      </p>
+      <p class="comment">
+        Returns 8.0 (2^3)
+      </p>
+
+      <p class="code">
+        Math.sqrt(16);
+      </p>
+      <p class="comment">
+        Returns 4.0
+      </p>
+
+      <p class="code">
+        Math.max(10, 20);
+      </p>
+      <p class="comment">
+        Returns 20
+      </p>
+
+      <p class="code">
+        Math.min(10, 20);
+      </p>
+      <p class="comment">
+        Returns 10
+      </p>
+
+      <p class="code">
+        Math.random();
+      </p>
+      <p class="comment">
+        Returns a random value between 0.0 and 1.0
+      </p>
+
+      <p class="code">
+        (int) (Math.random() * 10);
+      </p>
+      <p class="comment">
+        Returns a random integer (0-9)
+      </p>
+
+      <p class="code">
+        int num = Integer.parseInt("123");   // 123
+        <br>
+        double d = Double.parseDouble("3.14"); // 3.14
+      </p>
+      <p class="comment">
+        Converts strings to numbers.
+      </p>
+
+      <p class="code">
+        char x = '10';
+        <br>
+        int y = x - '0'; // 10
+      </p>
+      <p class="comment">
+        Converts char to int.
+      </p>
+
+      <p class="code">
+        String str = Integer.toString(456); // "456"
+        <br>
+        String str2 = String.valueOf(3.14); // "3.14"
+      </p>
+      <p class="comment">
+        Converts numbers to strings.
+      </p>
+
+      <p class="code">
+        import java.math.BigInteger;
+        <br>
+        <br>
+        BigInteger bigNum1 = new BigInteger("999999999999999999999");
+        <br>
+        BigInteger bigNum2 = new BigInteger("2");
+        <br>
+        BigInteger result = bigNum1.multiply(bigNum2);
+        <br>
+        System.out.println(result); // 1999999999999999999998
+      </p>
+      <p class="comment">
+        For extremely large values beyond long, use BigInteger or BigDecimal.
+      </p>
+
+      <p class="code">
+        import java.math.BigDecimal;
+        <br>
+        <br>
+        BigDecimal num1 = new BigDecimal("0.1");
+        <br>
+        BigDecimal num2 = new BigDecimal("0.2");
+        <br>
+        System.out.println(num1.add(num2)); // 0.3
+      </p>
+      <p class="comment">
+        BigDecimal is useful because floating-point arithmetic has precision issues (0.1 + 0.2 != 0.3 exactly in double).
+      </p>
+
+      <p class="code">
+        int num = 100;
+        <br>
+        double d = num; // 100.0 (No problem (int - double))
+      </p>
+      <p class="comment">
+        Implicit (Widening) Casting (Safe)
+      </p>
+
+      <p class="code">
+        double pi = 3.14159;
+        <br>
+        int approx = (int) pi; // 3 (Loses decimal part)
+      </p>
+      <p class="comment">
+        Explicit (Narrowing) Casting (Risky)
+      </p>
+
+      <p class="code">
+        int num = 25;
+        <br>
+        String binary = Integer.toBinaryString(num);
+        <br>
+        System.out.println(binary); // Output: 11001
+      </p>
+      <p class="comment">
+        Converts integer to its binary representation.
+      </p>
+
+      <p class="code">
+        String binaryStr = "11001";
+        <br>
+        int num = Integer.parseInt(binaryStr, 2);
+        <br>
+        System.out.println(num); // Output: 25
+      </p>
+      <p class="comment">
+        Converts binary to integer.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Strings</h2>
+
+      <p class="code">
+        String str1 = "Hello, World!";
+      </p>
+      <p class="comment">
+        String literals are stored in the String Pool, which optimizes memory usage by reusing existing string values.
+      </p>
+
+      <p class="code">
+        String str2 = new String("Hello, World!");
+      </p>
+      <p class="comment">
+        Creates a new object in heap memory, even if an identical string exists in the pool.
+        Not recommended unless needed.
+      </p>
+
+      <p class="code">
+        String name = "Java";
+        <br>
+        name = name + " 17"; // Creates a new String object ("Java 17"), old one is discarded
+        <br>
+        System.out.println(name); // Output: Java 17
+      </p>
+      <p class="comment">
+        Strings are immutable (cannot be changed after creation).
+        Any modification creates a new object, rather than modifying the original.
+        Use StringBuilder for efficiency if modifying strings frequently.
+      </p>
+
+      <p class="code">
+        String text = "Hello";
+        <br>
+        text.length();
+      </p>
+      <p class="comment">
+        Returns the length of the text, in this case 5
+      </p>
+
+      <p class="code">
+        String text = "Hello";
+        <br>
+        text.charAt(1);
+      </p>
+      <p class="comment">
+        Returns character at a certain position, in this case 'e'
+      </p>
+
+      <p class="code">
+        String s = "Java Programming";
+        <br>
+        s.substring(5); // Output: "Programming"
+        <br>
+        s.substring(0, 4); // Output: "Java" (exclusive end index)
+      </p>
+      <p class="comment">
+        Extracts substrings
+      </p>
+
+      <p class="code">
+        String word = "Java";
+        <br>
+        word.toUpperCase(); // JAVA
+        <br>
+        word.toLowerCase(); // java
+      </p>
+      <p class="comment">
+        Changes case
+      </p>
+
+      <p class="code">
+        String sentence = "I love Java!";
+        <br>
+        sentence.indexOf("Java"); // 7
+        <br>
+        sentence.contains("love"); // true
+      </p>
+      <p class="comment">
+        Searches in strings
+      </p>
+
+      <p class="code">
+        String file = "document.pdf";
+        <br>
+        file.startsWith("doc"); // true
+        <br>
+        file.endsWith(".pdf"); // true
+      </p>
+      <p class="comment">
+        Checks start and end of string
+      </p>
+
+      <p class="code">
+        String text2 = "I like Java";
+        <br>
+        text2.replace("Java", "Python"); // "I like Python"
+      </p>
+      <p class="comment">
+        Replaces parts of the string
+      </p>
+
+      <p class="code">
+        String csv = "Apple,Banana,Cherry";
+        <br>
+        String[] fruits = csv.split(",");
+        <br>
+        fruits[1]; // "Banana"
+      </p>
+      <p class="comment">
+        Splits a string into an array
+      </p>
+
+      <p class="code">
+        String[] words = {"Java", "Python", "C++"};
+        <br>
+        String result = String.join(", ", words);
+        <br>
+        <br>
+        System.out.println(result); // Output: Java, Python, C++
+      </p>
+      <p class="comment">
+        Joins a string array to a string. Only works with String[].
+      </p>
+
+      <p class="code">
+        String a = "Java";
+        <br>
+        String b = "Java";
+        <br>
+        a.equals(b); // true
+      </p>
+      <p class="comment">
+        Checks if the two strings are equal.
+        It's case-sensitive.
+        Use .equalsIgnoreCase() for case-insensitive comparison.
+      </p>
+
+      <p class="code">
+        String a = "Hello";
+        <br>
+        String b = new String("Hello");
+        <br>
+        a == b; // false (different objects in memory)
+      </p>
+      <p class="comment">
+        Using == is not always reliable as it compares memory references, not values.
+      </p>
+
+      <p class="code">
+        String first = "Hello";
+        <br>
+        String second = "World";
+        <br>
+        <br>
+        // Method 1
+        <br>
+        String result = first + " " + second; // "Hello World"
+        <br>
+        <br>
+        // Method 2
+        <br>
+        String result = first.concat(" ").concat(second); // "Hello World"
+        <br>
+        <br>
+        // Method 3
+        <br>
+        StringBuilder sb = new StringBuilder("Hello");
+        <br>
+        sb.append(" World");
+        <br>
+        System.out.println(sb.toString()); // "Hello World"
+      </p>
+      <p class="comment">
+        Concatenation can be done using the + operator or the concat() method or StringBuilder.
+        StringBuilder is faster than + for multiple concatenations.
+      </p>
+
+      <p class="code">
+        int num = 100;
+        <br>
+        String str = String.valueOf(num); // "100"
+      </p>
+      <p class="comment">
+        Converts number to string
+      </p>
+
+      <p class="code">
+        int number = Integer.parseInt("123"); // 123
+        <br>
+        double d = Double.parseDouble("3.14"); // 3.14
+      </p>
+      <p class="comment">
+        Converts string to number
+      </p>
+
+      <p class="code">
+        String formatted = String.format("Hello %s, your score is %d", "Alice", 90);
+        <br>
+        System.out.println(formatted); // "Hello Alice, your score is 90"
+      </p>
+      <p class="comment">
+        Formats string.
+        <ul>
+          <li>%s = String</li>
+          <li>%d = Integer</li>
+          <li>%f = Float/Double</li>
+          <li>%.2f = Float (2 decimal places)</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        String a = "Java";
+        <br>
+        String b = "Java";
+        <br>
+        System.out.println(a == b); // true (both refer to the same object in the String Pool)
+        <br>
+        <br>
+        String c = new String("Java").intern();
+        <br>
+        System.out.println(a == c); // true (intern() moves it to the pool)
+      </p>
+      <p class="comment">
+        The String Pool avoids duplicate objects, saving memory.
+      </p>
+      
+      <p class="code">
+        char letter = 'A';
+        <br>
+        String str = Character.toString(letter); // "A"
+      </p>
+      <p class="comment">
+        Converts char to string
+      </p>
+
+      <p class="code">
+        char[] letters = {'J', 'a', 'v', 'a'};
+        <br>
+        String word = new String(letters); // "Java"
+      </p>
+      <p class="comment">
+        Converts char[] to string
+      </p>
+
+      <p class="code">
+        String str = "Java";
+        <br>
+        char[] letters = str.toCharArray();
+      </p>
+      <p class="comment">
+        Converts string to char[].
+      </p>
+
+      <p class="code">
+        String str1 = "Hello";
+        <br>
+        String str2 = "";
+        <br>
+        <br>
+        str1.isEmpty(); // true
+        <br>
+        str2.isEmpty(); // false
+      </p>
+      <p class="comment">
+        Checks if a string is empty.
+      </p>
+
+      <p class="code">
+        String str1 = "   ";
+        <br>
+        String str2 = "Hello, World!";
+        <br>
+        <br>
+        str1.isBlank(); // true
+        <br>
+        str2.isBlank(); // false
+      </p>
+      <p class="comment">
+        Checks if a string is empty or only has whitespace.
+      </p>
+
+      <p class="code">
+        String str = "       Java       ";
+        <br>
+        <br>
+        str; // "       Java       "
+        <br>
+        str.trim(); // "Java"
+      </p>
+      <p class="comment">
+        Removes whitespace from both side of a string.
+      </p>
+
+      <p class="code">
+        for (int i = 0; i &lt; str.length(); i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Print current character
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.print(str.charAt(i) + " ");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Iterates over the characters of a string.
+      </p>
+
+      <p class="code">
+        String message = """
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Hello,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;This is a multi-line string.
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;It preserves line breaks and formatting!
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;""";
+        <br>
+        <br>
+        // Example with JSON
+        <br>
+        String json = """
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;{
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"name": "Java",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"version": 17,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"features": ["Text Blocks", "Records", "Pattern Matching"]
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;""";
+        <br>
+        <br>
+        System.out.println(json);
+      </p>
+      <p class="comment">
+        A text block (Java 15+) is a multi-line string enclosed in triple double quotes: """.
+        No need to escape newlines or double quotes.
+        Indentation is handled smartly.
+        Line breaks are preserved automatically.
+        """ must be on its own line.
+        The closing """ must also be on its own line, but can be indented.
+        Content inside preserves whitespace and formatting, which is great for HTML, SQL, JSON, etc.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Arrays</h2>
+
+      <p class="comment">
+        An array in Java is a fixed-size data structure that stores multiple elements of the same type in a contiguous memory location.
+      </p>
+
+      <p class="code">
+        int[] numbers; // Recommended
+        <br>
+        int numbers2[]; // Also valid, but less common        
+      </p>
+      <p class="comment">
+        This declares an array, but it doesn't allocate memory yet (declaration without initialization).
+      </p>
+
+      <p class="code">
+        int[] numbers = new int[5]; // Creates an array with 5 elements (default: 0)
+      </p>
+      <p class="comment">
+        Using this method an array is initialized with default values:
+        <ul>
+          <li>int - 0</li>
+          <li>double - 0.0</li>
+          <li>boolean - false</li>
+          <li>String / Object - null</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        int[] numbers = {10, 20, 30, 40, 50};
+      </p>
+      <p class="comment">
+        This creates and initializes an array in one step.
+      </p>
+
+      <p class="code">
+        int[] arr = {5, 10, 15};
+        <br>
+        System.out.println(arr[0]); // Output: 5
+        <br>
+        arr[1] = 20; // Modify element at index 1
+        <br>
+        System.out.println(arr[1]); // Output: 20        
+      </p>
+      <p class="comment">
+        In this example we access and modify elements of an array.
+        Arrays use zero-based indexing (0 is the first element).
+        Accessing an out-of-bounds index causes ArrayIndexOutOfBoundsException.
+      </p>
+
+      <p class="code">
+        int[] numbers = {10, 20, 30, 40};
+        <br>
+        System.out.println(numbers.length); // Output: 4
+      </p>
+      <p class="comment">
+        In this example we find the length of an array.
+        .length gives the number of elements in the array (not the last index).
+      </p>
+
+      <p class="code">
+        // Using a for loop
+        <br>
+        int[] numbers = {10, 20, 30};
+        <br>
+        for (int i = 0; i &lt; numbers.length; i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(numbers[i]);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Using enhanced for loop (for-each)
+        <br>
+        for (int num : numbers) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(num);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through arrays.
+        Using enhanced for loop is simpler and avoids index errors but cannot modify elements directly.
+      </p>
+
+      <p class="code">
+        // Declaring a 2D Array
+        <br>
+        int[][] matrix = new int[2][3]; // 2 rows, 3 columns
+        <br>
+        <br>
+        // Initializing a 2D Array
+        <br>
+        int[][] matrix = {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;{1, 2, 3},
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;{4, 5, 6}
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        // Accessing Elements in a 2D Array
+        <br>
+        System.out.println(matrix[1][2]); // Output: 6
+        <br>
+        <br>
+        // Looping Through a 2D Array
+        <br>
+        for (int i = 0; i &lt; matrix.length; i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for (int j = 0; j &lt; matrix[i].length; j++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.print(matrix[i][j] + " ");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Multidimensional arrays.
+      </p>
+
+      <p class="code">
+        import java.util.Arrays;
+        <br>
+        <br>
+        int[] numbers = {5, 1, 4, 3, 2};
+        <br>
+        Arrays.sort(numbers);
+        <br>
+        System.out.println(Arrays.toString(numbers)); // Output: [1, 2, 3, 4, 5]        
+      </p>
+      <p class="comment">
+        Sorts an array.
+      </p>
+
+      <p class="code">
+        int[] original = {1, 2, 3};
+        <br>
+        int[] copy = Arrays.copyOf(original, original.length);
+        <br>
+        System.out.println(Arrays.toString(copy)); // Output: [1, 2, 3]        
+      </p>
+      <p class="comment">
+        Copies an array.
+      </p>
+
+      <p class="code">
+        int[] arr = new int[5];
+        <br>
+        Arrays.fill(arr, 100);
+        <br>
+        System.out.println(Arrays.toString(arr)); // Output: [100, 100, 100, 100, 100]        
+      </p>
+      <p class="comment">
+        Fills an array with a value.
+      </p>
+
+      <p class="code">
+        int[] arr = {10, 20, 30, 40, 50};
+        <br>
+        int index = Arrays.binarySearch(arr, 30);
+        <br>
+        System.out.println(index); // Output: 2        
+      </p>
+      <p class="comment">
+        Searches in a sorted array (binarySearch).
+      </p>
+
+      <p class="code">
+        import java.util.Arrays;
+        <br>
+        <br>
+        int[] numbers = {1, 2, 3};
+        <br>
+        System.out.println(Arrays.toString(numbers)); // Output: [1, 2, 3]        
+      </p>
+      <p class="comment">
+        Converts arrays to strings.
+        Use Arrays.deepToString() for multi-dimensional arrays.
+      </p>
+
+      <p class="code">
+        import java.util.ArrayList;
+        <br>
+        <br>
+        ArrayList&lt;Integer&gt; list = new ArrayList&LT;&GT;();
+        <br>
+        list.add(10);
+        <br>
+        list.add(20);
+        <br>
+        list.add(30);
+        <br>
+        System.out.println(list); // Output: [10, 20, 30]        
+      </p>
+      <p class="comment">
+        Resizes an array (using ArrayList).
+        Since arrays have a fixed size, you can use ArrayLists for dynamic resizing.
+        It's more flexible than arrays.
+      </p>
+
+      <p class="code">
+        public static void printArray(int[] arr) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for (int num : arr) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.print(num + " ");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        int[] numbers = {1, 2, 3};
+        <br>
+        printArray(numbers); // Output: 1 2 3
+      </p>
+      <p class="comment">
+        Passes an array as an argument.
+      </p>
+
+      <p class="code">
+        public static int[] createArray() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return new int[]{10, 20, 30};
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        int[] newArr = createArray();
+        <br>
+        System.out.println(Arrays.toString(newArr)); // Output: [10, 20, 30]
+      </p>
+      <p class="comment">
+        Returns an array from a method.
+      </p>
+
+      <p class="code">
+        import java.util.Arrays;
+        <br>
+        <br>
+        // Incorrect way of comparing arrays
+        <br>
+        public class ArrayComparisonIncorrect {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[] arr1 = {1, 2, 3};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[] arr2 = {1, 2, 3};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(arr1 == arr2); // Output: false
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Correct way of comparing arrays
+        <br>
+        public class ArrayComparisonCorrect {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[] arr1 = {1, 2, 3};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[] arr2 = {1, 2, 3};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(Arrays.equals(arr1, arr2)); // Output: true
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Use Arrays.equals(arr1, arr2) instead of arr1 == arr2 to compare arrays.
+        Arrays.equals(arr1, arr2) compares each element in both arrays.
+        If all elements are equal and in the same order, it returns true.
+      </p>
+
+      <p class="code">
+        import java.util.Arrays;
+        <br>
+        <br>
+        public class MultiDimensionalArrayComparison {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[][] matrix1 = { {1, 2}, {3, 4} };
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int[][] matrix2 = { {1, 2}, {3, 4} };
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(Arrays.equals(matrix1, matrix2)); // Output: false
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(Arrays.deepEquals(matrix1, matrix2)); // Output: true
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }  
+      </p>
+      <p class="comment">
+        For 2D or multi-dimensional arrays, use Arrays.deepEquals(), not Arrays.equals():
+        Arrays.equals(matrix1, matrix2) compares outer array references, so it returns false.
+        Arrays.deepEquals(matrix1, matrix2) compares nested elements correctly.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Collections</h2>
+
+      <p class="comment">
+        A collection is a container for objects, a way to group and manage multiple elements as a single unit (like a list of names, a set of IDs, or a map of user data).
+        The Java Collections Framework (JCF) is a set of interfaces and classes in the java.util package that makes it super easy to work with data structures
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Interface</th>
+            <th>What It Represents</th>
+            <th>Example Classes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Collection</td>
+            <td>The root interface</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>List</td>
+            <td>Ordered collection (duplicates OK)</td>
+            <td>
+              ArrayList,
+              LinkedList
+            </td>
+          </tr>
+          <tr>
+            <td>Set</td>
+            <td>Unique elements (no duplicates)</td>
+            <td>
+              HashSet,
+              TreeSet,
+              LinkedHashSet
+            </td>
+          </tr>
+          <tr>
+            <td>Queue</td>
+            <td>Elements in a specific order (FIFO)</td>
+            <td>
+              LinkedList,
+              PriorityQueue
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Map
+              <em>(not part of Collection)</em>
+            </td>
+            <td>Key-value pairs</td>
+            <td>
+              HashMap,
+              TreeMap,
+              LinkedHashMap
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        add(element)
+        <br>
+        remove(element)
+        <br>
+        contains(element)
+        <br>
+        isEmpty()
+        <br>
+        size()
+        <br>
+        clear()
+      </p>
+      <p class="comment">
+        These come from the Collection interface.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">ArrayLists</h2>
+
+      <p class="comment">
+        An ArrayList is a resizable array from Java's java.util package. Unlike normal arrays, it can grow or shrink dynamically as you add or remove elements.
+        It can store objects only (but autoboxing helps).
+      </p>
+
+      <p class="code">
+        import java.util.ArrayList;
+        <br>
+        <br>
+        // Method 1
+        <br>
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        <br>
+        <br>
+        // Method 2: explicit
+        <br>
+        ArrayList&lt;String&gt; names = new ArrayList&lt;String&gt;();
+      </p>
+      <p class="comment">
+        Declares and initializes list.
+      </p>
+
+      <p class="code">
+        // Method 1 (Java 9+)
+        <br>
+        List&lt;Character&gt; letters = new ArrayList&lt;&gt;(List.of('a', 'b', 'c'));
+        <br>
+        List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;(List.of(1, 2, 3, 4));
+        <br>
+        List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("string1", "string2", "string3"));
+        <br>
+        <br>
+        // Method 2 (Java 8)
+        <br>
+        List&lt;Character&gt; letters = new ArrayList&lt;&gt;(Arrays.asList('a', 'b', 'c'));
+        <br>
+        List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;(Arrays.asList(1, 2, 3, 4));
+        <br>
+        List&lt;String&gt; list = new ArrayList&lt;&gt;(Arrays.asList("string1", "string2", "string3"));
+      </p>
+      <p class="comment">
+        This initializes an ArrayList from a known set of items.
+      </p>
+
+      <p class="code">
+        names.add("Alice");
+      </p>
+      <p class="comment">
+        Adds elements.
+      </p>
+
+      <p class="code">
+        String first = names.get(0); // "Alice"
+      </p>
+      <p class="comment">
+        Gets elements.
+      </p>
+
+      <p class="code">
+        names.set(1, "Charlie"); // Replace "Bob" with "Charlie"
+      </p>
+      <p class="comment">
+        Replaces an element.
+      </p>
+
+      <p class="code">
+        names.remove(0); // Removes "Alice"
+      </p>
+      <p class="comment">
+        Removes element.
+      </p>
+
+      <p class="code">
+        int size = names.size(); // Number of elements
+      </p>
+      <p class="comment">
+        Gets the size of the list.
+      </p>
+
+      <p class="code">
+        boolean isEmpty = names.isEmpty(); // true or false
+      </p>
+      <p class="comment">
+        Checks if the list is empty.
+      </p>
+
+      <p class="code">
+        // Traditional for loop
+        <br>
+        for (int i = 0; i &lt; names.size(); i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(names.get(i));
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Enhanced for loop
+        <br>
+        for (String name : names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through a list.
+      </p>
+
+      <p class="code">
+        ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        <br>
+        numbers.add(10); // int is autoboxed to Integer
+        <br>
+        numbers.add(20);  
+      </p>
+      <p class="comment">
+        Example of autoboxing.
+        Even though ArrayList can't store primitives directly, Java automatically converts them to objects.
+      </p>
+
+      <p class="code">
+        names.contains("Alice"); // Returns true
+      </p>
+      <p class="comment">
+        Finds if a list contains an item.
+      </p>
+
+      <p class="code">
+        names.indexOf("Charlie"); // Returns index or -1
+      </p>
+      <p class="comment">
+        Finds the index of an item.
+      </p>
+
+      <p class="code">
+        names.clear();
+      </p>
+      <p class="comment">
+        Removes all elements from the list.
+      </p>
+
+      <p class="code">
+        String[] array = {"a", "b", "c"};
+        <br>
+        ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;(Arrays.asList(array));
+      </p>
+      <p class="comment">
+        Converts an array to ArrayList.
+      </p>
+
+      <p class="code">
+        String[] newArray = list.toArray(new String[0]);
+      </p>
+      <p class="comment">
+        Converts an ArrayList to an array.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br>
+        ArrayList&lt;Object&gt; mixed = new ArrayList&lt;&gt;();
+        <br>
+        <br>
+        mixed.add("Hello");
+        <br>
+        mixed.add(123); // autoboxed to Integer
+        <br>
+        mixed.add(true); // autoboxed to Boolean
+        <br>
+        mixed.add(3.14); // autoboxed to Double
+        <br>
+        <br>
+        // Method 2
+        <br>
+        public class PersonData {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int age;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;boolean isMember;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public PersonData(String name, int age, boolean isMember) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.age = age;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.isMember = isMember;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        ArrayList&lt;PersonData&gt; people = new ArrayList&lt;&gt;();
+        <br>
+        people.add(new PersonData("Alice", 30, true));
+      </p>
+      <p class="comment">
+        Normally, ArrayList in Java is type-safe, it stores elements of a single type, like ArrayList&lt;String&gt; or ArrayList&lt;Integer&gt;.
+        But if you want to store different types in the same list (like String, Integer, Boolean, etc.) you can do it these ways.
+
+        <ul>
+          <li>Method 1 is easy to implement and supports any data type (even custom objects) but you lose type safety, you'll need to cast if you want to treat elements as specific types.</li>
+          <li>Method 2 is clean, organized, type-safe and structured.</li>
+        </ul>
+      </p>
+
+      <p class="code">
+        ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        <br>
+        numbers.add(5);
+        <br>
+        numbers.add(1);
+        <br>
+        numbers.add(3);
+        <br>
+        <br>
+        Collections.sort(numbers); // Sorts in ascending order
+        <br>
+        System.out.println(numbers); // [1, 3, 5]
+        <br>
+        <br>
+        Collections.sort(numbers, Collections.reverseOrder()); // Sorts in descending order
+        <br>
+        System.out.println(numbers); // [5, 3, 1]
+      </p>
+      <p class="comment">
+        Sorts a list of numbers.
+      </p>
+
+      <p class="code">
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        <br>
+        names.add("Charlie");
+        <br>
+        names.add("Alice");
+        <br>
+        names.add("Bob");
+        <br>
+        <br>
+        Collections.sort(names);
+        <br>
+        System.out.println(names); // [Alice, Bob, Charlie]          
+      </p>
+      <p class="comment">
+        Sorts strings alphabetically.
+      </p>
+
+      <p class="code">
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        <br>
+        names.add("Charlie");
+        <br>
+        names.add("Alice");
+        <br>
+        names.add("Bob");
+        <br>
+        names.sort((a, b) -&gt; Integer.compare(a.length(), b.length()));
+        <br>
+        System.out.println(names); // [Bob, Alice, Charlie]
+        <br>
+        <br>
+        // Reversing it
+        <br>
+        names.sort((a, b) -&gt; Integer.compare(b.length(), a.length()));
+        <br>
+        System.out.println(names); // [Charlie, Alice, Bob]
+      </p>
+      <p class="comment">
+        Custom sorting with a comparator (e.g., by length).
+      </p>
+
+      <p class="code">
+        // Create a Person class for example
+        <br>
+        class Person {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int age;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Person(String name, int age) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.age = age;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String toString() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return name + " (" + age + ")";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Add Person objects to an ArrayList
+        <br>
+        ArrayList&lt;Person&gt; people = new ArrayList&lt;&gt;();
+        <br>
+        people.add(new Person("Alice", 30));
+        <br>
+        people.add(new Person("Bob", 25));
+        <br>
+        <br>
+        // Then sort by age
+        <br>
+        people.sort((p1, p2) -&gt; Integer.compare(p1.age, p2.age));
+        <br>
+        System.out.println(people); // [Bob (25), Alice (30)]
+      </p>
+      <p class="comment">
+        Sorts objects (e.g., by a field).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">LinkedLists</h2>
+
+      <p class="comment">
+        A LinkedList is a doubly-linked list implementation of the List and Deque interfaces.
+        Unlike ArrayList, where elements are stored in a contiguous block of memory, LinkedList stores elements as nodes where each node points to the next and previous.
+      </p>
+
+      <p class="code">
+        import java.util.LinkedList;
+        <br>
+        <br>
+        // Method 1
+        <br>
+        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();
+        <br>
+        <br>
+        // Method 2
+        <br>
+        List&lt;String&gt; names = new LinkedList&lt;&gt;(); // Interface type (recommended)
+      </p>
+      <p class="comment">
+        Declares and initializes a LinkedList.
+      </p>
+
+      <p class="code">
+        names.add("Alice"); // Add at end
+        <br>
+        names.addFirst("Bob"); // Add at beginning
+        <br>
+        names.addLast("Charlie"); // Add at end
+      </p>
+      <p class="comment">
+        Adds elements.
+      </p>
+
+      <p class="code">
+        String first = names.get(0);
+        <br>
+        String last = names.getLast();
+      </p>
+      <p class="comment">
+        Gets elements.
+      </p>
+
+      <p class="code">
+        names.set(1, "Daniel"); // Replace element at index 1
+      </p>
+      <p class="comment">
+        Replaces elements.
+      </p>
+
+      <p class="code">
+        names.remove(); // Removes first
+        <br>
+        names.remove(1); // Removes at index 1
+        <br>
+        names.removeFirst(); // Removes first
+        <br>
+        names.removeLast(); // Removes last
+      </p>
+      <p class="comment">
+        Removes element.
+      </p>
+
+      <p class="code">
+        int size = names.size();
+      </p>
+      <p class="comment">
+        Gets the size of a LinkedList.
+      </p>
+
+      <p class="code">
+        boolean found = names.contains("Alice");
+        <br>
+        int index = names.indexOf("Charlie");
+      </p>
+      <p class="comment">
+        Searches for a value.
+      </p>
+
+      <p class="code">
+        // Enhanced for-loop
+        <br>
+        for (String name : names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // With iterator
+        <br>
+        Iterator&lt;String&gt; it = names.iterator();
+        <br>
+        while (it.hasNext()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(it.next());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through a LinkedList.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">HashSets</h2>
+
+      <p class="comment">
+        A HashSet is a part of the Java Collections Framework.
+        It implements the Set interface and stores elements in no particular order, using a hash table for storage.
+        No duplicates allowed.
+        It internally uses a HashMap, uses the hash code of elements to decide where to store them and silently ignores duplicate elements.
+      </p>
+
+      <p class="code">
+        // Method 1
+        <br>
+        import java.util.HashSet;
+        <br>
+        HashSet&lt;String&gt; names = new HashSet&lt;&gt;();
+        <br>
+        <br>
+        // Method 2
+        <br>
+        import java.util.HashSet;
+        <br>
+        import java.util.Set;
+        <br>
+        Set&lt;String&gt; names = new HashSet&lt;&gt;(); // Recommended: use the interface type
+      </p>
+      <p class="comment">
+        Creates a HashSet.
+      </p>
+
+      <p class="code">
+        // Method 1 (Java 9+)
+        <br>
+        Set&lt;Character&gt; letters = new HashSet&lt;&gt;(Set.of('a', 'b', 'c'));
+        <br>
+        Set&lt;String&gt; list = new HashSet&lt;&gt;(Set.of("string1", "string2", "string3"));
+        <br>
+        Set&lt;Integer&gt; numbers = new HashSet&lt;&gt;(Set.of(1, 2, 3, 4));
+        <br>
+        <br>
+        // Method 2 (Java 8)
+        <br>
+        Set&lt;Character&gt; letters = new HashSet&lt;&gt;(Arrays.asList('a', 'b', 'c')); // Doesn't compile
+        <br>
+        Set&lt;Character&gt; letters = new HashSet&lt;&gt;(); // Correct way
+        <br>
+        letters.add('a');
+        <br>
+        letters.add('b');
+        <br>
+        letters.add('c');
+        <br>
+        Set&lt;String&gt; list = new HashSet&lt;&gt;(Arrays.asList("string1", "string2", "string3"));
+        <br>
+        Set&lt;Integer&gt; numbers = new HashSet&lt;&gt;(Arrays.asList(1, 2, 3, 4));
+      </p>
+      <p class="comment">
+        This initializes a HashSet from a known set of items.
+      </p>
+
+      <p class="code">
+        names.add("Alice");
+        <br>
+        names.add("Bob");
+        <br>
+        names.add("Alice"); // Duplicate, will not be added        
+      </p>
+      <p class="comment">
+        Adds elements.
+      </p>
+
+      <p class="code">
+        names.remove("Bob");
+      </p>
+      <p class="comment">
+        Removes elements.
+      </p>
+
+      <p class="code">
+        names.contains("Alice"); // true or false
+      </p>
+      <p class="comment">
+        Checks existence of elements.
+      </p>
+
+      <p class="code">
+        int size = names.size();
+      </p>
+      <p class="comment">
+        Returns the size of a HashSet.
+      </p>
+
+      <p class="code">
+        names.clear();
+      </p>
+      <p class="comment">
+        Clears all elements.
+      </p>
+
+      <p class="code">
+        names.isEmpty(); // true or false
+      </p>
+      <p class="comment">
+        Checks if a HashSet is empty.
+      </p>
+
+      <p class="code">
+        for (String name : names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through a HashSet.
+      </p>
+
+      <p class="code">
+        List&lt;String&gt; list = Arrays.asList("a", "b", "a");
+        <br>
+        Set&lt;String&gt; set = new HashSet&lt;&gt;(list); // removes duplicate "a"
+      </p>
+      <p class="comment">
+        Converts a list to a set (removes duplicates).
+      </p>
+
+      <p class="code">
+        List&lt;String&gt; newList = new ArrayList&lt;&gt;(set);
+      </p>
+      <p class="comment">
+        Converts a set to a list (if you need indexing).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">TreeSets</h2>
+
+      <p class="comment">
+        A TreeSet is a sorted set that automatically keeps its elements in ascending order (by default), and ensures that all elements are unique.
+        It is implemented using a Red-Black Tree, which means operations like add, remove, and search all run in O(log n) time.
+        Null not allowed.
+      </p>
+
+      <p class="code">
+        import java.util.TreeSet;
+        <br>
+        <br>
+        // Using it with strings
+        <br>
+        TreeSet&lt;String&gt; names = new TreeSet&LT;&GT;();
+        <br>
+        <br>
+        // Using it with integers
+        <br>
+        TreeSet&lt;Integer&gt; numbers = new TreeSet&LT;&GT;();
+      </p>
+      <p class="comment">
+        Creates a TreeSet.
+      </p>
+
+      <p class="code">
+        names.add("Alice");
+        <br>
+        names.add("Charlie");
+        <br>
+        names.add("Bob");
+        <br>
+        names.add("Alice"); // Duplicate, will not be added
+        <br>
+        <br>
+        System.out.println(names); // Output: [Alice, Bob, Charlie]
+        <br>
+        <br>
+        System.out.println(names.higher("Bob")); // Returns the next element bigger than "Bob": Charlie
+        <br>
+        System.out.println(names.lower("Charlie")); // Returns the next element smaller than "Charlie": Bob
+        <br>
+        System.out.println(names.first()); // Returns the smallest element: Alice
+        <br>
+        System.out.println(names.last()); // Returns the largest element: Charlie
+        <br>
+        <br>
+        names.remove("Charlie");
+        <br>
+        System.out.println(names.contains("Bob")); // true
+        <br>
+        System.out.println(names.size()); // 2
+        <br>
+        <br>
+        names.clear(); // Removes all elements
+      </p>
+      <p class="comment">
+        Common operations.
+      </p>
+
+      <p class="code">
+        for (String name : names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Iterates through a TreeSet.
+        Since it's sorted, a simple for-each gives you elements in order.
+      </p>
+
+      <p class="code">
+        TreeSet&lt;String&gt; reverseOrder = new TreeSet&LT;&GT;(Collections.reverseOrder());
+        <br>
+        reverseOrder.add("Java");
+        <br>
+        reverseOrder.add("Python");
+        <br>
+        reverseOrder.add("C++");
+        <br>
+        <br>
+        System.out.println(reverseOrder); // [Python, Java, C++]          
+      </p>
+      <p class="comment">
+        You can also sort TreeSet elements in reverse order or by a custom comparator.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">LinkedHashSets</h2>
+
+      <p class="comment">
+        A LinkedHashSet is a collection that:
+
+        <ul>
+          <li>Only stores unique elements (like a HashSet)</li>
+          <li>Maintains insertion order (unlike HashSet)</li>
+          <li>Offers constant-time performance for basic operations (add, remove, contains)</li>
+        </ul>
+        It's implemented using a hash table with a linked list running through it.
+      </p>
+
+      <p class="code">
+        import java.util.LinkedHashSet;
+        <br>
+        <br>
+        LinkedHashSet&lt;String&gt; languages = new LinkedHashSet&LT;&GT;();
+      </p>
+      <p class="comment">
+        Creates a LinkedHashSet.
+      </p>
+
+      <p class="code">
+        languages.add("Java");
+        <br>
+        languages.add("Python");
+        <br>
+        languages.add("C++");
+        <br>
+        languages.add("Java"); // Won't be added again
+        <br>
+        <br>
+        System.out.println(languages); // [Java, Python, C++]
+        <br>
+        <br>
+        System.out.println(languages.contains("Python")); // true
+        <br>
+        <br>
+        languages.remove("C++");
+        <br>
+        System.out.println(languages); // [Java, Python]
+        <br>
+        <br>
+        System.out.println(languages.size()); // 2
+        <br>
+        System.out.println(languages.isEmpty()); // false
+      </p>
+      <p class="comment">
+        Common operations.
+      </p>
+
+      <p class="code">
+        for (String lang : languages) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(lang);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Iterates through a LinkedHashSet.
+        Insertion order is preserved, nice and predictable!
+      </p>
+
+      <p class="code">
+        Iterator&lt;String&gt; iterator = languages.iterator();
+        <br>
+        while (iterator.hasNext()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String lang = iterator.next();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(lang);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Uses an iterator.
+        Gives you more control (e.g., if you want to remove items while iterating).
+      </p>
+
+      <p class="code">
+        List&lt;String&gt; reversed = new ArrayList&lt;&gt;(languages);
+        <br>
+        Collections.reverse(reversed);
+        <br>
+        for (String lang : reversed) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(lang);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        LinkedHashSet doesn't support reverse iteration out of the box, since it's not index-based like a list.
+        Use LinkedList or TreeSet for reverse iteration, or convert it to a list like in this example.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">PriorityQueues</h2>
+
+      <p class="comment">
+        A PriorityQueue is a special type of queue where elements are ordered by priority, not just insertion order.
+        By default, natural ordering is used (e.g., lowest number first).
+        You can define custom order using a Comparator.
+        It's part of the java.util package and implements the Queue interface and uses a binary heap under the hood.
+        Think of it like a to-do list that always gives you the most important task first.
+        It's not thread-safe, use PriorityBlockingQueue for concurrency.
+        Null elements are not allowed but duplicates are.
+      </p>
+
+      <p class="code">
+        import java.util.PriorityQueue;
+        <br>
+        <br>
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+      </p>
+      <p class="comment">
+        Creates a PriorityQueue.
+      </p>
+
+      <p class="code">
+        pq.add(10);
+        <br>
+        pq.add(5);
+        <br>
+        pq.add(20);
+        <br>
+        <br>
+        System.out.println(pq); // Output: [5, 10, 20] (internally organized)
+      </p>
+      <p class="comment">
+        Adds elements.
+      </p>
+
+      <p class="code">
+        pq.offer(15);
+        <br>
+        System.out.println(pq); // Output: [5, 10, 20, 15]
+      </p>
+      <p class="comment">
+        Same as add(), but returns false if it fails instead of throwing an exception.
+      </p>
+
+      <p class="code">
+        pq.peek(); // Output: 5
+      </p>
+      <p class="comment">
+        Returns the element with the highest priority (lowest in a min-heap), without removing it.
+      </p>
+
+      <p class="code">
+        pq.poll(); // Output: 5
+        <br>
+        System.out.println(pq); // Output: [10, 15, 20]
+      </p>
+      <p class="comment">
+        Retrieves and removes the head (smallest element).
+      </p>
+
+      <p class="code">
+        pq.remove(15);
+        <br>
+        System.out.println(pq); // Output: [10, 20]
+      </p>
+      <p class="comment">
+        Removes a specific element.
+      </p>
+
+      <p class="code">
+        pq.contains(10); // true
+        <br>
+        pq.contains(99); // false
+      </p>
+      <p class="comment">
+        Checks if the queue contains a specific value.
+      </p>
+
+      <p class="code">
+        pq.isEmpty(); // false
+      </p>
+      <p class="comment">
+        Checks if the queue is empty.
+      </p>
+
+      <p class="code">
+        pq.size(); // Output: 2
+      </p>
+      <p class="comment">
+        Returns the number of elements in the queue.
+      </p>
+
+      <p class="code">
+        pq.clear();
+        <br>
+        System.out.println(pq); // Output: []
+      </p>
+      <p class="comment">
+        Removes all elements.
+      </p>
+
+      <p class="code">
+        for (Integer num : pq) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(num);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through the queue.
+        This may print elements in any order, because PriorityQueue uses a heap, not a sorted list.
+      </p>
+
+      <p class="code">
+        while (!pq.isEmpty()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(pq.poll()); // Removes and prints smallest each time
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Use poll() in a loop to get elements in priority order.
+        But be careful as it empties the queue.
+      </p>
+
+      <p class="code">
+        PriorityQueue<Integer> copy = new PriorityQueue&LT;&GT;(pq); // Clone it
+        <br>
+        <br>
+        while (!copy.isEmpty()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(copy.poll()); // Priority order
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Clones the queue before polling to keep the original queue intact, but at the same time gets the elements in order.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">HashMaps</h2>
+
+      <p class="comment">
+        A HashMap&lt;K, V&gt; is a part of the Java Collections Framework that lets you store key-value pairs.
+        It uses a hash function to compute a hash code from the key. That hash code decides where the value will be stored in a bucket.
+        If two keys hash to the same bucket, it uses a linked list or tree to resolve collisions.
+      </p>
+
+      <p class="code">
+        import java.util.HashMap;
+        <br>
+        <br>
+        HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+      </p>
+      <p class="comment">
+        Creates a HashMap.
+      </p>
+
+      <p class="code">
+        // Immutable
+        <br>
+        Map&lt;String, Integer&gt; map = Map.of("apple", 3, "banana", 5, "orange", 2);
+        <br>
+        <br>
+        // Mutable, but creates an anonymous subclass (less ideal)
+        <br>
+        Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;() {{
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;put("aapple", 3);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;put("banana", 5);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;put("orange", 2);
+        &nbsp;&nbsp;<br>
+        }};
+        <br>
+        <br>
+        // Classic way, putting values one by one
+        <br>
+        Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+        <br>
+        map.put("apple", 3);
+        <br>
+        map.put("banana", 5);
+        <br>
+        map.put("orange", 2);
+      </p>
+      <p class="comment">
+        This initializes a HashMap from a known set of items.
+      </p>
+
+      <p class="code">
+        map.put("apple", 2);
+        <br>
+        map.put("banana", 5);
+        <br>
+        map.put("apple", 3); // Overwrites previous value
+      </p>
+      <p class="comment">
+        Adds or updates entries.
+      </p>
+
+      <p class="code">
+        int quantity = map.get("apple"); // returns 3
+      </p>
+      <p class="comment">
+        Gets value by key.
+      </p>
+
+      <p class="code">
+        map.containsKey("apple"); // true
+        <br>
+        map.containsValue(5); // true
+      </p>
+      <p class="comment">
+        Checks if key or value exists.
+      </p>
+
+      <p class="code">
+        map.remove("banana");
+      </p>
+      <p class="comment">
+        Removes entry.
+      </p>
+
+      <p class="code">
+        int size = map.size();
+      </p>
+      <p class="comment">
+        Gets size of HashMap.
+      </p>
+
+      <p class="code">
+        map.clear();
+      </p>
+      <p class="comment">
+        Clears all entries.
+      </p>
+
+      <p class="code">
+        for (String key : map.keySet()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(key);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through keys.
+      </p>
+
+      <p class="code">
+        for (Integer value : map.values()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(value);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through values.
+      </p>
+
+      <p class="code">
+        for (Map.Entry&lt;String, Integer&gt; entry : map.entrySet()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(entry.getKey() + " = " + entry.getValue());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through key-value pairs.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">TreeMaps</h2>
+
+      <p class="comment">
+        A TreeMap stores key-value pairs (like HashMaps), automatically sorts the keys in natural order (e.g., alphabetically or numerically).
+        It is implemented using a Red-Black Tree (a type of self-balancing binary search tree).
+        It implements the NavigableMap interface (which extends SortedMap and Map).
+      </p>
+
+      <p class="code">
+        import java.util.TreeMap;
+        <br>
+        <br>
+        TreeMap&lt;String, Integer&gt; map = new TreeMap&lt;&gt;();
+      </p>
+      <p class="comment">
+        Creates a TreeMap.
+      </p>
+
+      <p class="code">
+        map.put("Banana", 2);
+        <br>
+        map.put("Apple", 5);
+        <br>
+        map.put("Cherry", 3);
+        <br>
+        <br>
+        map.put("Date", 4); // Adds "Date" => 4
+        <br>
+        map.put("Apple", 10); // Updates value of "Apple" to 10
+      </p>
+      <p class="comment">
+        Adds or updates a key-value pair.
+      </p>
+
+      <p class="code">
+        map.get("Cherry"); // Output: 3
+      </p>
+      <p class="comment">
+        Gets the value associated with a key.
+      </p>
+
+      <p class="code">
+        map.remove("Banana");
+        <br>
+        System.out.println(map); // Output: {Apple=10, Cherry=3, Date=4}  
+      </p>
+      <p class="comment">
+        Removes a key (and its value).
+      </p>
+
+      <p class="code">
+        map.containsKey("Apple"); // true
+        <br>
+        map.containsKey("Fig"); // false
+      </p>
+      <p class="comment">
+        Checks if key exists.
+      </p>
+
+      <p class="code">
+        map.containsValue(4); // true
+        <br>
+        map.containsValue(99); // false
+      </p>
+      <p class="comment">
+        Checks if a value exists.
+      </p>
+
+      <p class="code">
+        map.size(); // e.g., 3
+      </p>
+      <p class="comment">
+        Gets number of entries.
+      </p>
+
+      <p class="code">
+        map.isEmpty(); // false
+      </p>
+      <p class="comment">
+        Checks if map is empty.
+      </p>
+
+      <p class="code">
+        map.clear();
+        <br>
+        System.out.println(map); // Output: {}  
+      </p>
+      <p class="comment">
+        Removes all entries.
+      </p>
+
+      <p class="code">
+        map.keySet(); // Output: [Apple, Cherry, Date]
+      </p>
+      <p class="comment">
+        Gets all keys (sorted).
+      </p>
+
+      <p class="code">
+        map.values(); // Output: [10, 3, 4]
+      </p>
+      <p class="comment">
+        Gets all values (in key order).
+      </p>
+
+      <p class="code">
+        map.firstKey(); // Output: Apple
+      </p>
+      <p class="comment">
+        Gets the smallest key.
+      </p>
+
+      <p class="code">
+        map.lastKey(); // Output: Date
+      </p>
+      <p class="comment">
+        Gets the largest key.
+      </p>
+
+      <p class="code">
+        map.higherKey("Cherry"); // Output: Date
+      </p>
+      <p class="comment">
+        Gets the next key after given one.
+      </p>
+
+      <p class="code">
+        map.lowerKey("Cherry"); // Output: Apple
+      </p>
+      <p class="comment">
+        Gets the previous key before given one.
+      </p>
+
+      <p class="code">
+        for (Map.Entry&lt;String, Integer&gt; entry : map.entrySet()) {
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;System.out.println(entry.getKey() + " => " + entry.getValue());
+          &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through key-value pairs.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">LinkedHashMaps</h2>
+
+      <p class="comment">
+        LinkedHashMaps store key-value pairs (just like a HashMap), maintain the insertion order of entries.
+        They allow null keys and values, while offering O(1) time for get() and put() operations (like HashMap).
+        They have an optional access-order mode (great for implementing LRU caches).
+      </p>
+
+      <p class="code">
+        import java.util.LinkedHashMap;
+        <br>
+        <br>
+        LinkedHashMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+      </p>
+      <p class="comment">
+        Creates a LinkedHashMap.
+      </p>
+
+      <p class="code">
+        map.put("Apple", 1);
+        <br>
+        map.put("Banana", 2);
+        <br>
+        map.put("Cherry", 3);
+        <br>
+        <br>
+        map.put("Date", 4); // Adds a new key-value pair
+        <br>
+        map.put("Apple", 5); // Updates the value for "Apple"
+      </p>
+      <p class="comment">
+        Adds or updates values.
+      </p>
+
+      <p class="code">
+        map.get("Banana"); // Output: 2
+      </p>
+      <p class="comment">
+        Retrieves the value for a given key.
+      </p>
+
+      <p class="code">
+        map.remove("Cherry"); // Removes "Cherry"
+      </p>
+      <p class="comment">
+        Removes a key and its value.
+      </p>
+
+      <p class="code">
+        map.containsKey("Apple"); // true
+        <br>
+        map.containsKey("Grape"); // false
+      </p>
+      <p class="comment">
+        Checks if a key exists.
+      </p>
+
+      <p class="code">
+        map.containsValue(5); // true (after Apple was updated)
+      </p>
+      <p class="comment">
+        Checks if a value exists.
+      </p>
+
+      <p class="code">
+        map.size(); // e.g., 3
+      </p>
+      <p class="comment">
+        Gets the number of key-value pairs.
+      </p>
+
+      <p class="code">
+        map.isEmpty(); // false
+      </p>
+      <p class="comment">
+        Checks if the map is empty.
+      </p>
+
+      <p class="code">
+        for (String key : map.keySet()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(key);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        // Output: Apple, Banana, Date
+      </p>
+      <p class="comment">
+        Loops through all keys (in insertion order).
+      </p>
+
+      <p class="code">
+        for (Integer value : map.values()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(value);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        // Output: 5, 2, 4
+      </p>
+      <p class="comment">
+        Loops through all values (in insertion order).
+      </p>
+
+      <p class="code">
+        for (var entry : map.entrySet()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(entry.getKey() + " => " + entry.getValue());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Loops through all key-value pairs (in insertion order).
+      </p>
+
+      <p class="code">
+        // Creating a LinkedHashMap for iterating in access order
+        <br>
+        LinkedHashMap&lt;String, Integer&gt; accessMap = new LinkedHashMap&lt;&gt;(16, 0.75f, true);
+        <br>
+        <br>
+        // Accessing an item
+        <br>
+        accessMap.get("Banana"); // Moves "Banana" to end
+      </p>
+      <p class="comment">
+        If you do this iterating with entrySet() will follow access order instead of insertion order.
+        <br>
+        (16, 0.75f, true) is passed to the constructor of LinkedHashMap, and it means:
+        <ul>
+          <li>
+            16 - Initial capacity - 
+            This is how many buckets the map starts with internally.
+            It doesn't limit how many entries you can add, it just sets up internal sizing to reduce early resizing.
+            Think of it as an optimization. If you know you'll store around 100 entries, you might use new LinkedHashMap&lt;&gt;(128).
+          </li>
+          <li>
+            0.75f - Load factor -
+            This determines when the map resizes (doubles in size).
+            A load factor of 0.75f means: when the map is 75% full, it resizes.
+            Lower values = more memory use but faster access.
+            Higher values = more compact but may reduce performance.
+            0.75f is the default and recommended value in most cases.
+          </li>
+          <li>
+            true - Ordering mode -
+            true = access order, false = insertion order
+            So with true, whenever you get() or put() an entry, it's moved to the end of the map.
+            This is super useful if you're building something like an LRU cache, where you want to track the most recently accessed items.
+          </li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Stacks</h2>
+
+      <p class="comment">
+        A Stack is a linear data structure where you add and remove elements from the top.
+        The most recent element added is the first one to be removed.
+        (LIFO = Last In, First Out)
+        It's like undo history, browser back button, or nested function calls.
+        <br>
+        <br>
+        It's often recommended to use Deque (like ArrayDeque) instead, for better performance and flexibility.
+      </p>
+
+      <p class="code">
+        import java.util.Stack;
+        <br>
+        <br>
+        // Method 1
+        <br>
+        Stack&lt;String&gt; stack = new Stack&LT;&GT;();
+        <br>
+        <br>
+        // Method 2
+        <br>
+        Stack&lt;Integer&gt; numbers = new Stack&LT;&GT;();
+      </p>
+      <p class="comment">
+        Creates a Stack.
+      </p>
+
+      <p class="code">
+        stack.push("Java");
+        <br>
+        stack.push("Python");
+        <br>
+        stack.push("C++");
+      </p>
+      <p class="comment">
+        Adds elements to the top.
+      </p>
+
+      <p class="code">
+        stack.pop(); // Removes "C++"
+      </p>
+      <p class="comment">
+        Removes and returns the top element.
+      </p>
+
+      <p class="code">
+        stack.peek();
+      </p>
+      <p class="comment">
+        Returns the top element without removing it.
+      </p>
+
+      <p class="code">
+        stack.isEmpty();
+      </p>
+      <p class="comment">
+        Checks if the stack is empty.
+      </p>
+
+      <p class="code">
+        stack.size();
+      </p>
+      <p class="comment">
+        Gets the number of elements in the stack.
+      </p>
+
+      <p class="code">
+        int position = stack.search("Java");
+        <br>
+        System.out.println("Position from top: " + position); // Output: 2
+        <br>
+        <br>
+        int notFound = stack.search("Ruby");
+        <br>
+        System.out.println(notFound); // Output: -1 (not found)
+      </p>
+      <p class="comment">
+        Finds position of an element (1-based from top).
+      </p>
+
+      <p class="code">
+        stack.clear();
+      </p>
+      <p class="comment">
+        Empties the entire Stack.
+      </p>
+
+      <p class="code">
+        for (int i = stack.size() - 1; i >= 0; i--) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(stack.get(i));
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This returns the elements in the same order they'd be popped.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Conditional statements</h2>
+
+      <p class="code">
+        int age = 18;
+        <br>
+        <br>
+        if (age >= 18) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("You're an adult.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of an if statement.
+      </p>
+
+      <p class="code">
+        int age = 16;
+        <br>
+        <br>
+        if (age >= 18) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Adult");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Child");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of an if-else statement.
+      </p>
+
+      <p class="code">
+        int score = 75;
+        <br>
+        <br>
+        if (score >= 90) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Grade A");
+        &nbsp;&nbsp;<br>
+        } else if (score >= 80) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Grade B");
+        &nbsp;&nbsp;<br>
+        } else if (score >= 70) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Grade C");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Fail");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An example to an if-else-if-else chain. 
+      </p>
+
+      <p class="code">
+        int age = 20;
+        <br>
+        String result = (age >= 18) ? "Adult" : "Minor";
+        <br>
+        System.out.println(result); // Adult        
+      </p>
+      <p class="comment">
+        The rernary operator (?:) provides a compact way to write simple if-else.
+      </p>
+
+      <p class="code">
+        int day = 3;
+        <br>
+        <br>
+        switch (day) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 1:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Monday");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 2:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Tuesday");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 3:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Wednesday");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default:
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Another day");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A switch statement is efficient for checking a variable against many discrete values.
+        "break" prevents fall-through (execution of all cases after a match).
+        "default" is optional, runs if no case matches.
+      </p>
+
+      <p class="code">
+        int day = 3;
+        <br>
+        String result = switch (day) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 1 -> "Monday";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 2 -> "Tuesday";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 3 -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Logging: mid-week");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;yield "Wednesday";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 6, 7 -> "Weekend";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default -> "Unknown";
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        System.out.println(result);
+      </p>
+      <p class="comment">
+        Enhanced switch (Java 14+) has a cleaner syntax, no need for break, and it works as an expression as it can return values directly.
+        "yield" can be used instead of "return" to return a value from a block, which is useful when more logic is needed before determining the value.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Loops</h2>
+
+      <p class="code">
+        for (int i = 0; i &lt; 5; i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("i = " + i);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A for loop is used when you know how many times you want to repeat something.
+        <br>
+        i = 0 - initialization
+        <br>
+        i &lt; 5 - condition
+        <br>
+        i++ - update (increment)
+      </p>
+
+      <p class="code">
+        int i = 0;
+        <br>
+        while (i &lt; 5) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("i = " + i);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;i++;
+        &nbsp;&nbsp;<br>
+        }  
+      </p>
+      <p class="comment">
+        A while loop is used when you don't know ahead of time how many times to loop, but loop while a condition is true.
+        It checks the condition before each iteration.
+      </p>
+
+      <p class="code">
+        int i = 0;
+        <br>
+        do {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("i = " + i);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;i++;
+        &nbsp;&nbsp;<br>
+        } while (i &lt; 5);
+      </p>
+      <p class="comment">
+        A do-while loop is like a "while" loop, but it always runs at least once because the condition is checked after the first run.
+      </p>
+
+      <p class="code">
+        String[] names = {"Alice", "Bob", "Charlie"};
+        <br>
+        <br>
+        for (String name : names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;<br>
+        }  
+      </p>
+      <p class="comment">
+        An enhanced for-each loop is great for iterating through arrays or collections (like ArrayList) in a simpler, cleaner way.
+        It has no index management and read-only access (can't modify elements directly).
+      </p>
+
+      <p class="code">
+        for (int i = 0; i &lt; 10; i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (i == 5) break;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(i);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "break" keyword exits the loop immediately.
+      </p>
+
+      <p class="code">
+        for (int i = 0; i &lt; 5; i++) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (i == 2) continue;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(i);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "continue" keyword skips the current iteration and moves to the next one.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Classes and objects</h2>
+
+      <p class="code">
+        public class Car {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Fields (variables that store data)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String brand;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int year;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructor (special method to initialize objects)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Car(String brand, int year) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// ("this" keyword refers to the current object)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.brand = brand;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.year = year;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Method (functions that perform actions)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void startEngine() { // Access modifiers such as public or private control visibility
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(brand + " engine started.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is an example of a class.
+        A class is a blueprint for creating objects.
+        It defines the properties (fields/attributes) and behaviors (methods) that the objects created from it will have.
+      </p>
+
+      <p class="code">
+        Car myCar = new Car("Toyota", 2020); // Object of class Car
+        <br>
+        myCar.startEngine(); // Calling a method on the object
+      </p>
+      <p class="comment">
+        This is an example of creating an object.
+        An object is an instance of a class, a specific thing you create using the class.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Access modifiers</h2>
+
+      <p class="code">
+        class Counter {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static int count = 0; // One shared counter
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Counter() { count++; }
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Counter a = new Counter();
+        <br>
+        Counter b = new Counter();
+        <br>
+        System.out.println(Counter.count); // 2
+      </p>
+      <p class="comment">
+        The "static" keyword makes a field or method belong to the class, not the instances.
+        A static field is shared by all objects.
+        A static method can be called without an object.
+      </p>
+
+      <p class="code">
+        public class Car {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String brand;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void drive() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Driving...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "public" keyword makes a class, method, constructor, or variable accessible from any other class, regardless of the package it belongs to.
+        It's used when you want that element to be globally available throughout your entire application.
+        For example, a public method in a class can be called from any other class, even in different packages.
+      </p>
+
+      <p class="code">
+        public class BankAccount {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private double balance;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void deposit(double amount) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;balance += amount;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private void logTransaction(String msg) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("LOG: " + msg);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "private" keyword makes a variable, method, or constructor accessible only within the class it is declared in.
+        It's commonly used to enforce encapsulation, ensuring that internal details of a class (like its fields) are hidden from other classes.
+        You typically use private for fields and helper methods that should not be accessed or modified directly from outside.
+      </p>
+
+      <p class="code">
+        class PackageClass {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void display() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Default access");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        if you don't specify any access modifier, it's called default access (also known as package-private).
+        This means the class, method, or variable is only accessible within the same package, not from classes in other packages, even if they are subclasses.
+        It's useful when you want to limit access to internal components of a package without making them public.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;protected void eat() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Animal eats");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void bark() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;eat(); // Allowed: protected method in superclass
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Barks");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The "protected" keyword allows a class member (like a method or variable) to be accessed within the same package and also by subclasses, even if they are in different packages.
+        It's commonly used in inheritance to allow derived classes to reuse or override functionality while still restricting access from unrelated classes.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Getters and setters</h2>
+
+      <p class="comment">
+        Getters and setters are methods used to access and update private fields of a class.
+        They're part of the encapsulation principle in object-oriented programming, keeping fields private and exposing controlled access.
+        <br>
+        <br>
+        They are used to:
+      </p>
+      <ul>
+        <li>Protect internal data</li>
+        <li>Control access (read/write)</li>
+        <li>Add logic (e.g. validation) when getting or setting values</li>
+        <li>Hide implementation details from the user of the class</li>
+      </ul>
+
+      <p class="code">
+        public class Person {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String name; // Private field
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Getter
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String getName() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Setter
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void setName(String newName) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (newName != null && !newName.isEmpty()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.name = newName;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Invalid name");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Usage
+        <br>
+        Person p = new Person();
+        <br>
+        p.setName("Alice"); // Sets the name
+        <br>
+        System.out.println(p.getName()); // Prints: Alice
+      </p>
+      <p class="comment">
+        Example of using getters and setters.
+        <br>
+        <br>
+        It's best to:
+      </p>
+      <ul>
+        <li>Make fields private.</li>
+        <li>Provide public get and/or set methods.</li>
+        <li>Add validation logic in setters if needed.</li>
+        <li>Name them consistently: getFieldName() / setFieldName().</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Inheritance</h2>
+
+      <p class="comment">
+        Inheritance allows a class (called a subclass or child class) to inherit fields and methods from another class (called a superclass or parent class).
+        It promotes code reuse and models "is-a" relationships.
+        A class can only extend one class (Java supports single inheritance only).
+        The super keyword is used to call a parent constructor and access parent methods/fields.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void eat() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("This animal eats food.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void bark() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("The dog barks.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Dog myDog = new Dog();
+        <br>
+        myDog.eat(); // Inherited from Animal
+        <br>
+        myDog.bark(); // Defined in Dog
+      </p>
+      <p class="comment">
+        Example of inheritance.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void sound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Animal makes a sound.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Cat extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void sound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Cat meows.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Subclasses can override inherited methods using the @Override annotation.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">super keyword</h2>
+
+      <p class="comment">
+        The super keyword in Java is used to refer to the immediate parent class of a subclass.
+        It's helpful when working with inheritance.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Animal(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Animal name: " + name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Dog() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;super("Buddy"); // Call the constructor of Animal
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Dog constructor");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can use "super(...)" to call a constructor of the parent class.
+        This must be the first line in the subclass constructor.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void speak() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Animal speaks");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void speak() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;super.speak(); // Call Animal's speak
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Dog barks");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If a subclass overrides a method from the parent, you can use "super.methodName()" to explicitly call the parent's version of the method.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String type = "Animal";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String type = "Dog";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void printType() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(super.type); // Animal
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(this.type); // Dog
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If the parent class has a field that is hidden by a subclass field, you can use "super.fieldName" to access the parent's version.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Constructor overloading</h2>
+
+      <p class="code">
+        // Class with overloaded constructors
+        <br>
+        public class Book {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String title;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String author;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private int year;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private double price;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructor 1: No parameters (default)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Book() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.title = "Untitled";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.author = "Unknown";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.year = 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.price = 0.0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Default constructor called.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructor 2: Title and Author
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Book(String title, String author) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.title = title;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.author = author;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.year = 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.price = 0.0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Constructor with title and author called.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructor 3: Title, Author, and Year
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Book(String title, String author, int year) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.title = title;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.author = author;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.year = year;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.price = 0.0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Constructor with title, author, and year called.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructor 4: All fields
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Book(String title, String author, int year, double price) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.title = title;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.author = author;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.year = year;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.price = price;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Constructor with all fields called.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Method to display book details
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void displayInfo() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Title: " + title + ", Author: " + author +
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;", Year: " + year + ", Price: $" + price);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Usage
+        <br>
+        Book b1 = new Book();
+        <br>
+        b1.displayInfo();
+        <br>
+        <br>
+        Book b2 = new Book("1984", "George Orwell");
+        <br>
+        b2.displayInfo();
+        <br>
+        <br>
+        Book b3 = new Book("The Hobbit", "J.R.R. Tolkien", 1937);
+        <br>
+        b3.displayInfo();
+        <br>
+        <br>
+        Book b4 = new Book("Clean Code", "Robert C. Martin", 2008, 35.99);
+        <br>
+        b4.displayInfo();
+      </p>
+      <p class="comment">
+        Constructor overloading means having multiple constructors in the same class, each with different parameter lists.
+        It allows different ways to initialize an object.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Method overloading</h2>
+
+      <p class="code">
+        // Class with overloaded methods
+        <br>
+        public class Calculator {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// No parameters
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int add() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("No parameters provided. Returning 0.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// One int parameter
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int add(int a) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Adding one number: " + a);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Two int parameters
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int add(int a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Adding two integers: " + a + " + " + b);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Two double parameters
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public double add(double a, double b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Adding two doubles: " + a + " + " + b);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Mixed parameters: int and double
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public double add(int a, double b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Adding int and double: " + a + " + " + b);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Mixed parameters: double and int
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public double add(double a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Adding double and int: " + a + " + " + b);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Usage
+        <br>
+        Calculator calc = new Calculator();
+        <br>
+        calc.add(); // No parameters
+        <br>
+        calc.add(10); // One int
+        <br>
+        calc.add(10, 20); // Two ints
+        <br>
+        calc.add(5.5, 6.3); // Two doubles
+        <br>
+        calc.add(5, 3.2); // int + double
+        <br>
+        calc.add(2.7, 4); // double + int
+      </p>
+      <p class="comment">
+        Method overloading means that multiple methods can exists with the same name but different parameter lists in the same class.
+        It provides multiple ways to call a method.
+        Method overloading is not based on return type alone.
+        You cannot overload only by changing the return type.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Method overriding</h2>
+
+      <p class="comment">
+        Method overriding happens when a subclass provides a new implementation for a method that is already defined in its superclass.
+        The method in the subclass must have the same name, the same parameter list, the same or compatible return type.
+        It is used to customize behavior in a derived class.
+        <br>
+        <br>
+        The @Override annotation tells the compiler: "I'm overriding a method from a superclass."
+        It helps catch errors if you mistype the method name or signature and it also improves readability and code safety.
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Animal makes a sound");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Dog barks");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Usage
+        <br>
+        Animal myDog = new Dog(); // Polymorphism
+        <br>
+        myDog.makeSound(); // Output: Dog barks
+      </p>
+      <p class="comment">
+        In this example the Dog class overrides the makeSound() method from Animal.
+        Even though myDog is declared as an Animal, it uses the Dog's version of makeSound() at runtime.
+        This is runtime polymorphism.
+      </p>
+
+      <p class="code">
+        class Cat extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makesound() { // wrong spelling, no override!
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Cat meows");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If you forget "@Override" there is no compiler error because makesound() is a new method, not an override.
+        If you wrote "@Override void makesound()" you'd get a compile-time error.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Abstract classes</h2>
+
+      <p class="comment">
+        An abstract class is a class that can not be instantiated by itself, it needs to be subclassed by another class to use its properties.
+        It is declared using the "abstract" keyword in its class definition.
+        It serves as a blueprint for its subclasses.
+        It is used when you want to define a common interface and behavior for a group of related classes and when some methods need to be shared, and others must be implemented by subclasses.
+        <br>
+        <br>
+        They can contain:
+      </p>
+
+      <ul>
+        <li>Abstract methods (methods without implementation)</li>
+        <li>Concrete methods (fully implemented methods)</li>
+        <li>Constructors</li>
+        <li>Fields and static blocks</li>
+      </ul>
+
+      <p class="code">
+        abstract class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;abstract void makeSound(); // abstract method (no body)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void breathe() { // concrete method
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Breathing...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Woof!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Usage
+        <br>
+        // Animal a = new Animal(); Cannot instantiate abstract class
+        <br>
+        Animal dog = new Dog(); // Can use abstract type
+        <br>
+        dog.makeSound(); // Woof!
+        <br>
+        dog.breathe(); // Breathing...
+      </p>
+      <p class="comment">
+        Example of an abstract class.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Interfaces</h2>
+
+      <p class="comment">
+        An interface is a contract that specifies what a class must do, but not how.
+        It contains abstract method signatures (and optionally default or static methods) but no implementation for abstract methods.
+        An interface defines method names, parameters, and return types.
+        Classes that implement an interface must provide concrete implementations of all abstract methods.
+        Interfaces allow multiple inheritance (a class can implement multiple interfaces).
+        <br>
+        <br>
+        They can contain:
+      </p>
+
+      <ul>
+        <li>Abstract methods (by default)</li>
+        <li>Default methods (with implementation)</li>
+        <li>Static methods</li>
+        <li>Private methods (for helper methods inside the interface)</li>
+        <li>Public static final constants</li>
+      </ul>
+
+      <p class="code">
+        interface Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound(); // Abstract by default
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog implements Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Woof!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Animal dog = new Dog();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;dog.makeSound(); // Woof!
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Basic example of an interface.
+      </p>
+
+      <p class="code">
+        interface Flyable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void fly();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        interface Swimmable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void swim();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Duck implements Flyable, Swimmable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void fly() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Duck flies.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void swim() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Duck swims.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of using multiple interfaces.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Anonymous classes</h2>
+
+      <p class="comment">
+        An anonymous class is a class without a name, defined and instantiated in a single expression.
+        They're typically used to provide a quick implementation of an interface or extend a class, especially when the implementation is used only once.
+      </p>
+
+      <p class="code">
+        interface Greetable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void greet();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Greetable greeter = new Greetable() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void greet() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hello from an anonymous class!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        greeter.greet(); // Output: Hello from an anonymous class!
+      </p>
+      <p class="comment">
+        Syntax example of an anonymous class (with an interface).
+      </p>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Some sound");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Animal myAnimal = new Animal() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Anonymous Dog barks!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        myAnimal.makeSound(); // Output: Anonymous Dog barks!
+      </p>
+      <p class="comment">
+        Example of extending a class with an anonymous class.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Inheritance vs Association vs Aggregation vs Composition</h2>
+
+      <p class="code">
+        class Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void makeSound() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Generic sound");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Dog extends Animal {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void bark() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Bark!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Inheritance ("is-a" relationship) is when a subclass inherits fields and methods from a superclass.
+        Useful when one class is a more specific version of another and you want to reuse code or extend behavior.
+        Keep in mind that it promotes tight coupling, Java only supports single inheritance, so no multiple parent classes and it's not ideal for modeling every relationship.
+      </p>
+
+      <p class="code">
+        class Patient {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Patient(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Doctor {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Doctor(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void diagnose(Patient patient) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Doctor " + this.name + " is diagnosing " + patient.name + ".");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Association ("uses-a" relationship) is when one object uses or is connected to another.
+        It represents the idea that "object A is associated with object B", without implying ownership.
+        It can be unidirectional, when only one class knows about the other, or bidirectional, when both classes know about each other.
+        It's important that no object stores reference to another, because if it does, the relationship stops being association and becomes aggregation (or composition if the object creates and owns the other object).
+      </p>
+
+      <p class="code">
+        class Engine {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void start() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Engine starts.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Car {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Engine engine; // Aggregation
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Car(Engine engine) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.engine = engine;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Aggregation ("has-a" relationship, weak ownership) is when one class has a reference to another class.
+        The referenced object can exist independently of the owner.
+        In this example you can create and share an Engine among multiple Car objects.
+        If a Car is destroyed, the Engine can still exist.
+      </p>
+
+      <p class="code">
+        class Heart {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void beat() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Heart is beating.");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Human {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private Heart heart = new Heart(); // Composition
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void live() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;heart.beat();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Composition ("part-of" relationship, strong ownership) is when a class creates and controls the lifecycle of another class internally.
+        The composed object cannot exist independently.
+        In this example if the Human object is destroyed, the Heart goes with it.
+        It's a stronger coupling than aggregation.
+      </p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Relationship</th>
+            <th>Object Lifespan</th>
+            <th>Coupling</th>
+            <th>Example Phrase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inheritance</td>
+            <td>
+              <strong>is-a</strong>
+            </td>
+            <td>Subclass depends on superclass</td>
+            <td>Tight</td>
+            <td>A Dog is an Animal</td>
+          </tr>
+          <tr>
+            <td>Association</td>
+            <td>
+              <strong>uses-a</strong>
+            </td>
+            <td>Independent</td>
+            <td>Loose</td>
+            <td>A Doctor is diagnosing in a Patient</td>
+          </tr>
+          <tr>
+            <td>Aggregation</td>
+            <td>
+              <strong>has-a</strong>
+            </td>
+            <td>Independent</td>
+            <td>Loose</td>
+            <td>A Car has an Engine</td>
+          </tr>
+          <tr>
+            <td>Composition</td>
+            <td>
+              <strong>part-of</strong>
+            </td>
+            <td>Dependent</td>
+            <td>Strong</td>
+            <td>A Heart is part of a Human</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <h2 class="title">final keyword</h2>
+
+      <p class="comment">
+        The final keyword is used to restrict modification.
+        Depending on where it's used, it has different effects.
+      </p>
+
+      <p class="code">
+        final int MAX_USERS = 100;
+        <br>
+        // MAX_USERS = 200; // Compilation error
+        <br>
+        <br>
+        // For object references
+        <br>
+        final StringBuilder sb = new StringBuilder("Hello");
+        <br>
+        sb.append(" World"); // Contents can change
+        <br>
+        // sb = new StringBuilder(); // Cannot reassign the reference
+      </p>
+      <p class="comment">
+        A final variable can be assigned only once.
+        Once a value is set, it cannot be changed (i.e., it's a constant).
+      </p>
+
+      <p class="code">
+        final class Utility {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static void sayHi() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hi!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class MyUtility extends Utility {} // Error: cannot inherit from final class      
+      </p>
+      <p class="comment">
+        A final class cannot be extended (no subclassing).
+        Often used for security and performance (e.g., String class).
+      </p>
+
+      <p class="code">
+        class Parent {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;final void display() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("This cannot be overridden");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Child extends Parent {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void display() {} // Not allowed, compilation error
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A final method cannot be overridden in subclasses.
+        Used to prevent changing important logic in derived classes.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Wrapper classes and autoboxing</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Expressions and operators</h2>
+      arithmetic
+      <br>
+      logical
+      <br>
+      bitwise
+    </div>
+
+    <div class="block">
+      <h2 class="title">Input/Output</h2>
+      Scanner
+      <br>
+      System.in
+      <br>
+      System.out
+    </div>
+
+    <div class="block">
+      <h2 class="title">Type Casting (widening, narrowing)</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Exception Handling</h2>
+      try, catch (multiple catch blocks), finally - use with dangerous code such as working with files
+      <br>
+      throw and throws
+      <br>
+      Checked vs Unchecked Exceptions
+      <br>
+      Custom exceptions
+    </div>
+
+    <div class="block">
+      <h2 class="title">File I/O & Streams</h2>
+      Reading/writing files (FileReader, BufferedReader, FileWriter, PrintWriter)
+      <br>
+      Java NIO
+      <br>
+      Serialization
+      <br>
+      Streams API (functional-style processing)
+    </div>
+
+    <div class="block">
+      <h2 class="title">Printf</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Varargs</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Lambda Expressions</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Functional Interfaces</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Stream API</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Optional class</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Method references</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">var (Java 10+)</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Concurrency & Multithreading</h2>
+      Thread class, Runnable interface
+      <br>
+      Thread lifecycle
+      <br>
+      Synchronization
+      <br>
+      ExecutorService, thread pools
+      <br>
+      wait(), notify(), notifyAll()
+    </div>
+
+    <div class="block">
+      <h2 class="title">Generics</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Annotations</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Reflection</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Enums</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Inner/Nested Classes</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Packages and Imports</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Java Modules (JPMS)</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Garbage Collection & Memory Management</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">JVM Internals (Heap, Stack, etc.)</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Unit testing</h2>
+      JUnit Basics
+      <br>
+      Assertions
+      <br>
+      Test Suites and Runners
+      <br>
+      Mocking with Mockito
+    </div>
+
+    <div class="block">
+      <h2 class="title">Dates</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Build tools</h2>
+      Maven
+      <br>
+      Gradle
+    </div>
+
+    <div class="block">
+      <h2 class="title">JavaDoc</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Timers</h2>
+      TimerTask
+    </div>
+
+    <div class="block">
+      <h2 class="title">Monitoring</h2>
+      runtime.totalMemory()
+      <br>
+      runtime.freeMemory();
+    </div>
+    
+    <div style="width: 100%; text-align: center; margin-top: 50px;">
+      <p>
+        This document's home with other cheat sheets you might be interested in:
+        <br>
+        <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        Sources:
+        <br>
+        <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
+        <br>
+        <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
+        <br>
+        <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
+        <br>
+        <a target="_blank" href="https://www.geeksforgeeks.org/">https://www.geeksforgeeks.org/</a>
+        <br>
+      </p>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <p>
+        License:
+        <br>
+        GNU General Public License v3.0 or later
+      </p>
+    </div>
+  </body>
+</html>
