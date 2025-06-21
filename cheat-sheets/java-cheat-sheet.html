@@ -4093,6 +4093,132 @@
 
     <div class="block">
       <h2 class="title">Wrapper classes and autoboxing</h2>
+
+      <p class="comment">
+        Java has primitive types like int, char, boolean, etc. These are not objects.
+        To work with primitives in places that require objects (like collections), Java provides wrapper classes, which are the object representations of primitive types.
+        Wrapper classes allow primitives to be used in collections (like List&lt;Integer&gt;, since List&lt;int&gt; is invalid).
+        They provide utility methods, e.g., Integer.parseInt("123"), Double.isNaN(x).
+        They support nullability, unlike primitives.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Primitive Type</th>
+            <th>Wrapper Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>byte</code>
+            </td>
+            <td>
+              <code>Byte</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>short</code>
+            </td>
+            <td>
+              <code>Short</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>int</code>
+            </td>
+            <td>
+              <code>Integer</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>long</code>
+            </td>
+            <td>
+              <code>Long</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>float</code>
+            </td>
+            <td>
+              <code>Float</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>double</code>
+            </td>
+            <td>
+              <code>Double</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>char</code>
+            </td>
+            <td>
+              <code>Character</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>boolean</code>
+            </td>
+            <td>
+              <code>Boolean</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>      
+
+      <p class="code">
+        int num = 5;
+        <br>
+        Integer boxed = num; // Autoboxing: int → Integer
+      </p>
+      <p class="comment">
+        Autoboxing is Java's feature that automatically converts a primitive to its wrapper class when needed.
+      </p>
+
+      <p class="code">
+        Integer boxed = 10;
+        <br>
+        int num = boxed; // Unboxing: Integer → int
+      </p>
+      <p class="comment">
+        Unboxing is the reverse: Java automatically converts a wrapper object back to a primitive.
+      </p>
+
+      <p class="code">
+        List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        <br>
+        <br>
+        numbers.add(5); // Autoboxing: int → Integer
+        <br>
+        int x = numbers.get(0); // Unboxing: Integer → int
+        <br>
+        <br>
+        System.out.println(x); // 5          
+      </p>
+      <p class="comment">
+        An example of autoboxing & unboxing.
+      </p>
+
+      <p class="code">
+        Integer x = null;
+        <br>
+        int y = x; // NullPointerException
+      </p>
+      <p class="comment">
+        Autoboxing/unboxing is convenient, but comes with performance cost (boxing creates objects).
+        Be cautious with null values.
+      </p>
     </div>
 
     <div class="block">
