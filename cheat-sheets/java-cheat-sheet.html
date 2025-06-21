@@ -782,6 +782,68 @@
     </div>
 
     <div class="block">
+      <h2 class="title">Characters</h2>
+
+      <p class="code">
+        char ch = 'A';
+        <br>
+        Character chObj = ch; // autoboxing
+        <br>
+        char again = chObj; // unboxing
+      </p>
+      <p class="comment">
+        Character is a wrapper class for the primitive type char.
+        It allows you to treat characters as objects, which is useful when working with collections (e.g. List&lt;Character&gt;) or using methods from the Character class.
+      </p>
+
+      <p class="code">
+        Character.isLetter('A'); // true
+        <br>
+        Character.isDigit('3'); // true
+        <br>
+        Character.isLetterOrDigit('7'); // true
+        <br>
+        Character.isWhitespace(' '); // true
+        <br>
+        Character.isUpperCase('Z'); // true
+        <br>
+        Character.isLowerCase('z'); // true
+        <br>
+        Character.toUpperCase('a'); // 'A'
+        <br>
+        Character.toLowerCase('T'); // 't'
+        <br>
+        Character.getNumericValue('5'); // 5
+        <br>
+        Character.forDigit(7, 10); // '7'
+        <br>
+        Character.isDefined('©'); // true
+      </p>
+      <p class="comment">
+        The Character class provides many static utility methods to work with characters.
+      </p>
+
+      <p class="code">
+        char c = 'a';
+        <br>
+        <br>
+        if (Character.isLetter(c)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(c + " is a letter."); // Output: a is a letter.
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        char upper = Character.toUpperCase(c);
+        <br>
+        System.out.println("Uppercase: " + upper); // Output: Uppercase: A
+      </p>
+      <p class="comment">
+        Example of using Character methods.
+      </p>
+    </div>
+
+    <div class="block">
       <h2 class="title">Arrays</h2>
 
       <p class="comment">
@@ -3935,7 +3997,7 @@
             </td>
             <td>Independent</td>
             <td>Loose</td>
-            <td>A Doctor is diagnosing in a Patient</td>
+            <td>A Doctor is diagnosing a Patient</td>
           </tr>
           <tr>
             <td>Aggregation</td>
