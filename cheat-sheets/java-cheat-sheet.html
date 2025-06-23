@@ -4223,11 +4223,393 @@
 
     <div class="block">
       <h2 class="title">Expressions and operators</h2>
-      arithmetic
-      <br>
-      logical
-      <br>
-      bitwise
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>+</code>
+            </td>
+            <td>Addition</td>
+            <td data-col-size="sm" data-start="657" data-end="670">
+              <code data-start="659" data-end="666">a + b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>-</code>
+            </td>
+            <td>Subtraction</td>
+            <td>
+              <code>a - b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>*</code>
+            </td>
+            <td>Multiplication</td>
+            <td>
+              <code>a * b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/</code>
+            </td>
+            <td>Division</td>
+            <td>
+              <code>a / b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>%</code>
+            </td>
+            <td>Modulo (remainder)</td>
+            <td>
+              <code>a % b</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Arithmetic operators are used for basic math.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>=</code>
+            </td>
+            <td>Assignment</td>
+            <td>
+              <code>x = 10</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>+=</code>
+            </td>
+            <td>Add and assign</td>
+            <td>
+              <code>x += 3</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>-=</code>
+            </td>
+            <td>Subtract and assign</td>
+            <td>
+              <code>x -= 2</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>*=</code>
+            </td>
+            <td>Multiply and assign</td>
+            <td>
+              <code>x *= 5</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>/=</code>
+            </td>
+            <td>Divide and assign</td>
+            <td>
+              <code>x /= 2</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>%=</code>
+            </td>
+            <td>Modulo and assign</td>
+            <td>
+              <code>x %= 4</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Assignment operators are used to assign values.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>==</code>
+            </td>
+            <td>Equal to</td>
+            <td>
+              <code>a == b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>!=</code>
+            </td>
+            <td>Not equal to</td>
+            <td>
+              <code>a != b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&gt;</code>
+            </td>
+            <td>Greater than</td>
+            <td>
+              <code>a &gt; b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&lt;</code>
+            </td>
+            <td>Less than</td>
+            <td>
+              <code>a &lt; b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&gt;=</code>
+            </td>
+            <td>Greater or equal</td>
+            <td>
+              <code>a &gt;= b</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>&lt;=</code>
+            </td>
+            <td>Less or equal</td>
+            <td>
+              <code>a &lt;= b</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Relational / comparison operators are used to compare values (return true or false).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>&amp;&amp;</code>
+            </td>
+            <td>Logical AND</td>
+            <td>
+              Returns <code>true</code> if <strong>both</strong> operands are
+              <code>true</code>
+            </td>
+            <td>
+              <code>true &amp;&amp; false → false</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>!!</code></td>
+            <td>Logical OR</td>
+            <td>
+              Returns <code>true</code> if <strong>either</strong> operands are
+              <code>true</code>
+            </td>
+            <td><code>true !! false → true</code></td>
+          </tr>
+          <tr>
+            <td>
+              <code>!</code>
+            </td>
+            <td>Logical NOT</td>
+            <td>Inverts the boolean value</td>
+            <td>
+              <code>!true → false</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Logical operators are used with boolean expressions.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>+</code>
+            </td>
+            <td>Unary plus</td>
+            <td>
+              <code>+a</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>-</code>
+            </td>
+            <td>Unary minus</td>
+            <td>
+              <code>-a</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>++</code>
+            </td>
+            <td>Increment</td>
+            <td>
+              <code>a++</code> or
+              <code>++a</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>--</code>
+            </td>
+            <td>Decrement</td>
+            <td>
+              <code>a--</code> or
+              <code>--a</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>!</code>
+            </td>
+            <td>Logical NOT</td>
+            <td>
+              <code>!flag</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Unary operators operate on a single operand.
+      </p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>&amp;</code>
+            </td>
+            <td>Bitwise AND</td>
+          </tr>
+          <tr>
+            <td>|</td>
+            <td>Bitwise OR</td>
+          </tr>
+          <tr>
+            <td>
+              <code>^</code>
+            </td>
+            <td>Bitwise XOR</td>
+          </tr>
+          <tr>
+            <td>
+              <code>~</code>
+            </td>
+            <td>Bitwise NOT</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&lt;&lt;</code>
+            </td>
+            <td>Left shift</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&gt;&gt;</code>
+            </td>
+            <td>Right shift</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&gt;&gt;&gt;</code>
+            </td>
+            <td>Unsigned right shift</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="comment">
+        Bitwise operators operate on bits (advanced, used less commonly).
+      </p>
+
+      <p class="code">
+        int result = (a > b) ? a : b;
+      </p>
+      <p class="comment">
+        The ternary operator is basically a short if-else expression.
+      </p>
+
+      <p class="code">
+        if (obj instanceof String) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("It's a String!");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The instanceof operator checks if an object is an instance of a specific class.
+      </p>
+
+      <p class="code">
+        int x = (int) 5.5;  // explicit casting
+      </p>
+      <p class="comment">
+        The type cast operator converts one data type to another.
+      </p>
     </div>
 
     <div class="block">
