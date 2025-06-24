@@ -4613,12 +4613,115 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Input/Output</h2>
-      Scanner
-      <br>
-      System.in
-      <br>
-      System.out
+      <h2 class="title">User input/output</h2>
+      
+      <p class="code">
+        import java.util.Scanner;
+        <br>
+        <br>
+        Scanner scanner = new Scanner(System.in);
+        <br>
+        <br>
+        System.out.print("Enter your name: ");
+        <br>
+        String name = scanner.nextLine(); // Read a line of text
+        <br>
+        <br>
+        System.out.print("Enter your age: ");
+        <br>
+        int age = scanner.nextInt(); // Read an integer
+        <br>
+        <br>
+        System.out.println("Hi " + name + ", age " + age + "!");
+        <br>
+        <br>
+        scanner.close();
+      </p>
+      <p class="comment">
+        The Scanner class (from java.util) is a convenient way to read formatted input from System.in, files, or strings.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Description</th>
+            <th>Example Input</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>next()</code>
+            </td>
+            <td>Reads one word (until space)</td>
+            <td>
+              <code>"hello"</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>nextLine()</code>
+            </td>
+            <td>Reads entire line</td>
+            <td>
+              <code>"hello world"</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>nextInt()</code>
+            </td>
+            <td>Reads an int</td>
+            <td>
+              <code>42</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>nextDouble()</code>
+            </td>
+            <td>Reads a double</td>
+            <td>
+              <code>3.14</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>nextBoolean()</code>
+            </td>
+            <td>Reads a boolean</td>
+            <td>
+              <code>true</code> or
+              <code>false</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common scanner methods.</span>
+
+      <p class="code">
+        int age = scanner.nextInt();
+        <br>
+        scanner.nextLine(); // consume the leftover newline
+        <br>
+        String name = scanner.nextLine();
+      </p>
+      <p class="comment">
+        Always close the Scanner using scanner.close() when you're done.
+        If you use nextInt() or similar followed by nextLine(), add an extra nextLine() to consume the newline.
+      </p>
+
+      <p class="code">
+        System.out.print("Hello "); // prints on same line
+        <br>
+        System.out.println("World!"); // prints with newline
+        <br>
+        System.out.printf("Age: %d\n", 30); // formatted output
+      </p>
+      <p class="comment">
+        System.out is a PrintStream object that represents the standard output (usually the console). Use it to print messages to the user.
+      </p>
     </div>
 
     <div class="block">
