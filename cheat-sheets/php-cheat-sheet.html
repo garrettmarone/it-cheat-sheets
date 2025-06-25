@@ -2466,6 +2466,147 @@
 
     <div class="block">
       <h2 class="title">Scope</h2>
+
+      <p class="code">
+        $globalVar = "Hello";
+        <br>
+        <br>
+        function test() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;global $globalVar;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $globalVar; // Output: Hello
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        test();
+      </p>
+      <p class="comment">
+        With a global scope variables are declared outside any function or class.
+        It's not accessible inside functions unless explicitly declared as global.
+        In the example above, without global, $globalVar inside the function is undefined.
+      </p>
+
+      <p class="code">
+        function sayHello() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$msg = "Hello from inside!";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $msg;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        sayHello();
+        <br>
+        // echo $msg; // Undefined variable
+      </p>
+      <p class="comment">
+        With a local scope variables declared inside a function are local to that function.
+        They are not accessible outside of it.
+      </p>
+
+      <p class="code">
+        function counter() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static $count = 0;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$count++;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $count . "\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        counter(); // 1
+        <br>
+        counter(); // 2
+        <br>
+        counter(); // 3
+      </p>
+      <p class="comment">
+        Static variables (function-level persistence) are declared with static inside a function.
+        They retain their value between function calls.
+      </p>
+
+      <p class="code">
+        function greet($name) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, $name\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        greet("Alice"); // Output: Hello, Alice
+      </p>
+      <p class="comment">
+        Function parameters (local scope) are parameters passed to functions that act like local variables.
+      </p>
+
+      <p class="code">
+        echo $_SERVER['PHP_SELF'];
+      </p>
+      <p class="comment">
+        Superglobals (global scope by default) are special built-in variables like $_GET, $_POST, $_SESSION, etc.
+        They are available everywhere in your code.
+      </p>
+
+      <p class="code">
+        class Example {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $a = "public";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;protected $b = "protected";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $c = "private";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function show() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->a;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->c;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $ex = new Example();
+        <br>
+        echo $ex->a; // Output: public
+        <br>
+        echo $ex->b; // Error
+        <br>
+        echo $ex->c; // Error
+      </p>
+      <p class="comment">
+        Class member scope (object-oriented PHP).
+        <br>
+        PHP uses access modifiers to define scope in classes:
+        <br>
+        public: accessible from anywhere
+        <br>
+        protected: accessible from class + subclasses
+        <br>
+        private: accessible from current class only
+      </p>
+
+      <p class="code">
+        $x = 5;
+        <br>
+        function showX() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $GLOBALS['x']; // 5
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Global keyword vs $GLOBALS array: both let you access global variables inside functions, but $GLOBALS is a superglobal associative array.
+      </p>
     </div>
 
     <div class="block">
