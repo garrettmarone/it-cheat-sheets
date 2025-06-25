@@ -4725,7 +4725,56 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Type Casting (widening, narrowing)</h2>
+      <h2 class="title">Type casting (widening, narrowing)</h2>
+
+      <p class="comment">
+        Type casting is converting a variable from one data type to another.
+        <br>
+        Java has two types of casting:
+        <br>
+        Widening (implicit) casting
+        <br>
+        Narrowing (explicit) casting
+      </p>
+
+      <p class="code">
+        int myInt = 42;
+        <br>
+        double myDouble = myInt; // automatic casting
+        <br>
+        <br>
+        System.out.println(myDouble); // Output: 42.0
+      </p>
+      <p class="comment">
+        Widening casting (automatic / implicit) is converting a smaller type to a larger type automatically.
+        It's safe as there is no data loss.
+        <br>
+        The order of widening is:
+        <br>
+        byte → short → int → long → float → double
+      </p>
+
+      <p class="code">
+        double myDouble = 9.78;
+        <br>
+        int myInt = (int) myDouble; // explicit casting
+        <br>
+        <br>
+        System.out.println(myInt); // Output: 9 (decimal part lost)
+      </p>
+      <p class="comment">
+        Narrowing casting (manual / explicit) is converting a larger type into a smaller type manually.
+        It's risky because there might be data loss or cause precision issues.
+      </p>
+
+      <p class="code">
+        String s = "123";
+        <br>
+        int x = Integer.parseInt(s); // Not casting, it's parsing
+      </p>
+      <p class="comment">
+        Casting between non-compatible types (e.g., String → int) requires parsing, not casting.
+      </p>
     </div>
 
     <div class="block">
