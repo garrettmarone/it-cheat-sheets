@@ -4778,14 +4778,183 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Exception Handling</h2>
-      try, catch (multiple catch blocks), finally - use with dangerous code such as working with files
-      <br>
-      throw and throws
-      <br>
-      Checked vs Unchecked Exceptions
-      <br>
-      Custom exceptions
+      <h2 class="title">Exception handling</h2>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int a = 10 / 0;
+        &nbsp;&nbsp;<br>
+        } catch (ArithmeticException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Cannot divide by zero!");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An exception is an object that represents an error. It disrupts the normal flow of the program.
+        In this example we can see the basic syntax of try-catch.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// risky code
+        &nbsp;&nbsp;<br>
+        } catch (Exception e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// handle error
+        &nbsp;&nbsp;<br>
+        } finally {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// always executed
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The finally block (optional) runs no matter what, even if there's an exception.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Exception Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>ArithmeticException</code>
+            </td>
+            <td>E.g., divide by zero</td>
+          </tr>
+          <tr>
+            <td>
+              <code>NullPointerException</code>
+            </td>
+            <td>Object not initialized</td>
+          </tr>
+          <tr>
+            <td>
+              <code>ArrayIndexOutOfBoundsException</code>
+            </td>
+            <td>Accessing invalid array index</td>
+          </tr>
+          <tr>
+            <td>
+              <code>IOException</code>
+            </td>
+            <td>Input/output failure (files, streams)</td>
+          </tr>
+          <tr>
+            <td>
+              <code>NumberFormatException</code>
+            </td>
+            <td>Invalid conversion of strings to numbers</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common exception types.</span>      
+
+      <p class="code">
+        throw new IllegalArgumentException("Invalid value");
+      </p>
+      <p class="comment">
+        You can throw your own exceptions.
+      </p>
+
+      <p class="code">
+        public void readFile() throws IOException {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// reading file
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can declare that your method might throw an exception.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String s = null;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(s.length());
+        &nbsp;&nbsp;<br>
+        } catch (NullPointerException e) Checked vs Unchecked Exceptions {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Null value encountered.");
+        &nbsp;&nbsp;<br>
+        } catch (Exception e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Something went wrong.");
+        &nbsp;&nbsp;<br>
+        } finally {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Cleanup code here.");
+        &nbsp;&nbsp;<br>
+        }      
+      </p>
+      <p class="comment">
+        Example of handling multiple exceptions.
+      </p>
+
+      <p class="code">
+        import java.io.*;
+        <br>
+        <br>
+        public class FileReaderExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FileReader fr = new FileReader("file.txt"); // May throw FileNotFoundException
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (FileNotFoundException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("File not found!");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checked exceptions are exceptions that the compiler checks. You must handle them using try-catch or declare them using throws.
+        If you don't catch or declare a checked exception, you'll get a compile-time error.
+      </p>
+
+      <p class="code">
+        public class UncheckedExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int a = 10 / 0; // ArithmeticException (unchecked)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }      
+      </p>
+      <p class="comment">
+        Unchecked exceptions occur at runtime and are not checked by the compiler. You don't have to handle them, but you can.
+        <br>
+        Other examples for these:
+        <br>
+        NullPointerException
+        <br>
+        ArrayIndexOutOfBoundsException
+        <br>
+        IllegalArgumentException
+      </p>
+
+      <p class="comment">
+        Use checked exceptions when recovery is likely (e.g., file not found, network issues).
+        <br>
+        Use unchecked exceptions for programming bugs (e.g., invalid arguments, nulls).
+      </p>
     </div>
 
     <div class="block">
