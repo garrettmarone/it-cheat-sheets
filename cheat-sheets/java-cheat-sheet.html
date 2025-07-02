@@ -2120,7 +2120,7 @@
       </p>
 
       <p class="code">
-        PriorityQueue<Integer> copy = new PriorityQueue&LT;&GT;(pq); // Clone it
+        PriorityQueue&lt;Integer&gt; copy = new PriorityQueue&LT;&GT;(pq); // Clone it
         <br>
         <br>
         while (!copy.isEmpty()) {
@@ -4958,14 +4958,461 @@
     </div>
 
     <div class="block">
-      <h2 class="title">File I/O & Streams</h2>
-      Reading/writing files (FileReader, BufferedReader, FileWriter, PrintWriter)
-      <br>
-      Java NIO
-      <br>
-      Serialization
-      <br>
-      Streams API (functional-style processing)
+      <h2 class="title">Classic I/O</h2>
+
+      <p class="code">
+        import java.io.*;
+        <br>
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;FileReader fr = new FileReader("input.txt");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;BufferedReader br = new BufferedReader(fr);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String line;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;while ((line = br.readLine()) != null) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(line); // Print each line
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;br.close(); // Closes both BufferedReader and FileReader
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In this example we are reading a file.
+        FileReader + BufferedReader are used together to read text files efficiently, line by line.
+      </p>
+
+      <p class="code">
+        import java.io.*;
+        <br>
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;FileWriter fw = new FileWriter("output.txt");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;PrintWriter pw = new PrintWriter(fw);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;pw.println("Hello from Java!");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;pw.println("Writing to files is easy.");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;pw.close(); // Also closes the FileWriter
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In this example we are (over)writing a file.
+        <br>
+        FileWriter: writes characters to a file.
+        <br>
+        PrintWriter: adds formatting methods like println().
+      </p>
+
+      <p class="code">
+        FileWriter fw = new FileWriter("output.txt", true); // true = append mode
+        <br>
+        PrintWriter pw = new PrintWriter(fw);
+      </p>
+      <p class="comment">
+        This appends to a file instead of overwriting it.
+      </p>
+
+      <p class="code">
+        try (BufferedReader br = new BufferedReader(new FileReader("input.txt"))) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String line;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;while ((line = br.readLine()) != null) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(line);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This ensures the file is closed automatically.
+      </p>
+
+      <p class="code">
+        import java.io.File;
+        <br>
+        <br>
+        File file = new File("example.txt");
+        <br>
+        if (file.exists()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File exists.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File does not exist.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if a file exists.
+      </p>
+
+      <p class="code">
+        import java.io.File;
+        <br>
+        <br>
+        File file = new File("example.txt");
+        <br>
+        if (file.delete()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File deleted.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Failed to delete the file.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Deletes a file.
+        It does not delete if the file doesn't exist or is in use, instead it silently fails, and returns false to indicate the deletion did not succeed.
+      </p>
+
+      <p class="code">
+        File oldFile = new File("oldName.txt");
+        <br>
+        File newFile = new File("newName.txt");
+        <br>
+        <br>
+        if (oldFile.renameTo(newFile)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File renamed/moved successfully.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Rename/move failed.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Renames or moves a file.
+        It works for renaming and for moving to a different directory (if you give a path).
+      </p>
+
+      <p class="code">
+        // Use .mkdir() to create a single directory
+        <br>
+        File directory = new File("newFolder");
+        <br>
+        if (directory.mkdir()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Directory created.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Failed to create directory.");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Use .mkdirs() to create nested directories if needed
+        <br>
+        File nested = new File("parent/child/grandchild");
+        <br>
+        nested.mkdirs(); // Creates all non-existent directories in the path
+      </p>
+      <p class="comment">
+        Creates a directory.
+      </p>
+
+      <p class="code">
+        File dir = new File("newFolder");
+        <br>
+        if (dir.delete()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Directory deleted.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Failed to delete directory.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Deletes a directory.
+        This only deletes empty directories. To delete non-empty ones, you'll need to delete contents recursively.
+      </p>
+
+      <p class="code">
+        import java.io.File;
+        <br>
+        <br>
+        public class DeleteDirectoryRecursively {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;File directory = new File("myFolder");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (deleteRecursively(directory)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Directory and all contents deleted successfully.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Failed to delete directory.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static boolean deleteRecursively(File file) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (file.isDirectory()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;File[] contents = file.listFiles();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (contents != null) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (File child : contents) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boolean success = deleteRecursively(child);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!success) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return false;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return file.delete(); // Deletes file or now-empty directory
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This deletes the directory called "myFolder" and its contents recursively.
+      </p>
+
+      <p class="code">
+        File file = new File("somepath");
+        <br>
+        <br>
+        if (file.isFile()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("It is a file.");
+        &nbsp;&nbsp;<br>
+        } else if (file.isDirectory()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("It is a directory.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if path is a file or directory.
+      </p>
+
+      <p class="code">
+        File dir = new File("someFolder");
+        <br>
+        String[] contents = dir.list();
+        <br>
+        <br>
+        if (contents != null) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for (String fileName : contents) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(fileName);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        List files in a directory.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Java NIO</h2>
+
+      <p class="comment">
+        NIO stands for New Input/Output, introduced in Java 1.4 and improved in Java 7 with the java.nio.file package.
+        <br>
+        <br>
+        It offers:
+        <br>
+        Non-blocking I/O operations (great for scalability).
+        <br>
+        Buffers and Channels instead of Streams.
+        <br>
+        A powerful and simple way to work with files and directories.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Path
+            </td>
+            <td>Represents a file/directory path</td>
+          </tr>
+          <tr>
+            <td>
+              Files
+            </td>
+            <td>Utility class to work with files</td>
+          </tr>
+          <tr>
+            <td>
+              Paths
+            </td>
+            <td>
+              Used to create
+              <code>Path</code> instances
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Channel
+            </td>
+            <td>Similar to stream but for NIO (for advanced use)</td>
+          </tr>
+          <tr>
+            <td>
+              Buffer
+            </td>
+            <td>Holds data for reading/writing (used in lower-level NIO)</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Core concepts of NIO.</span>
+
+      <p class="code">
+        import java.nio.file.*;
+        <br>
+        import java.io.IOException;
+        <br>
+        import java.util.List;
+        <br>
+        <br>
+        public class ReadNIO {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) throws IOException {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Path path = Paths.get("input.txt");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; lines = Files.readAllLines(path);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;for (String line : lines) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(line);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Reads a file.
+      </p>
+
+      <p class="code">
+        import java.nio.file.*;
+        <br>
+        import java.io.IOException;
+        <br>
+        import java.util.Arrays;
+        <br>
+        <br>
+        public class WriteNIO {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) throws IOException {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Path path = Paths.get("output.txt");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Files.write(path, Arrays.asList("Hello", "Java NIO is great!"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Writes a file or overwrites an existing one.
+      </p>
+
+      <p class="code">
+        Files.write(
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Paths.get("output.txt"),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Arrays.asList("New line appended."),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;StandardOpenOption.APPEND
+        &nbsp;&nbsp;<br>
+        );
+      </p>
+      <p class="comment">
+        This appends to a file.
+      </p>
+
+      <p class="code">
+        Path dir = Paths.get("some_directory");
+        <br>
+        try (DirectoryStream&lt;Path&gt; stream = Files.newDirectoryStream(dir)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for (Path entry : stream) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(entry.getFileName());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Lists files in a directory.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Serialization</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Streams API (functional-style processing)</h2>
     </div>
 
     <div class="block">
