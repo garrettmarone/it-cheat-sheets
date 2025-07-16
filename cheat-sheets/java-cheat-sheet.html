@@ -5390,6 +5390,196 @@
       </p>
 
       <p class="code">
+        Path path = Paths.get("example.txt");
+        <br>
+        if (Files.exists(path)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File exists.");
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("File does not exist.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if a file or directory exists.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Files.delete(path); // Can throw NoSuchFileException or DirectoryNotEmptyException
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Deleted successfully.");
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Delete failed: " + e.getMessage());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Deletes a file or empty directory.
+        Use Files.deleteIfExists(path) to avoid exceptions if the file doesn't exist.
+      </p>
+
+      <p class="code">
+        Path source = Paths.get("old-name.txt");
+        <br>
+        Path target = Paths.get("new-name.txt");
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Files.move(source, target, StandardCopyOption.REPLACE_EXISTING);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Renamed successfully.");
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Rename failed: " + e.getMessage());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Renames (moves) a file.
+      </p>
+
+      <p class="code">
+        Path dir = Paths.get("myNewDirectory");
+        <br>
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Files.createDirectory(dir); // For a single directory
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// For nested directories, use:
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Files.createDirectories(Paths.get("parent/child/grandchild"));
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Directory created.");
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Create failed: " + e.getMessage());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Creates a directory.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Files.delete(Paths.get("myNewDirectory")); // Must be empty
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Directory deleted.");
+        &nbsp;&nbsp;<br>
+        } catch (IOException e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Delete failed: " + e.getMessage());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Deletes a directory (only if empty).
+        For recursive deletion, use Files.walk() + Files.delete().
+      </p>
+
+      <p class="code">
+        import java.io.IOException;
+        <br>
+        import java.nio.file.*;
+        <br>
+        import java.nio.file.attribute.BasicFileAttributes;
+        <br>
+        <br>
+        public class NioRecursiveDelete {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Path directory = Paths.get("myDirectoryToDelete");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Files.walk(directory)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sorted(Comparator.reverseOrder()) // Delete children before parent
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(path -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Files.delete(path);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Deleted: " + path);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch (IOException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.err.println("Failed to delete: " + path + " - " + e.getMessage());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (IOException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.err.println("Error walking directory: " + e.getMessage());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Recursively deletes a directory.
+      </p>
+
+      <p class="code">
+        import java.nio.file.*;
+        <br>
+        <br>
+        public class PathCheckExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Path path = Paths.get("example.txt");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (Files.exists(path)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (Files.isDirectory(path)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(path + " is a directory.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} else if (Files.isRegularFile(path)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(path + " is a regular file.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(path + " exists but is neither a regular file nor a directory.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(path + " does not exist.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks whether a path is a directory or a regular file.
+      </p>
+
+      <p class="code">
         Path dir = Paths.get("some_directory");
         <br>
         try (DirectoryStream&lt;Path&gt; stream = Files.newDirectoryStream(dir)) {
