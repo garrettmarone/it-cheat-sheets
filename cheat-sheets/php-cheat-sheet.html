@@ -2611,6 +2611,173 @@
 
     <div class="block">
       <h2 class="title">Handling HTTP requests</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Superglobal</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>$_GET</code>
+            </td>
+            <td>Query parameters (URL)</td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_POST</code>
+            </td>
+            <td>Form data (submitted via POST)</td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_REQUEST</code>
+            </td>
+            <td>
+              Combines <code>$_GET</code>, <code>$_POST</code>, and
+              <code>$_COOKIE</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_SERVER</code>
+            </td>
+            <td>Info about headers, paths, and script</td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_FILES</code>
+            </td>
+            <td>File uploads</td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_COOKIE</code>
+            </td>
+            <td>Cookie data</td>
+          </tr>
+          <tr>
+            <td>
+              <code>$_SESSION</code>
+            </td>
+            <td>Session data</td>
+          </tr>
+          <tr>
+            <td>
+              <code>php://input</code>
+            </td>
+            <td>Raw body (used for JSON, PUT, etc.)</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>PHP superglobals for request handling</span>
+
+      <p class="code">
+        // HTML from client
+        <br>
+        &lt;form action="handler.php" method="POST"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="text" name="username"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="submit" value="Send"&gt;
+        &nbsp;&nbsp;<br>
+        &lt;/form&gt;
+        <br>
+        <br>
+        // handler.php
+        <br>
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$username = $_POST['username'] ?? 'Guest';
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, $username!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is a basic example of handling POST requests.
+      </p>
+
+      <p class="code">
+        // HTML from client
+        <br>
+        &lt;form action="upload.php" method="POST" enctype="multipart/form-data"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="file" name="myFile"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="submit"&gt;
+        &nbsp;&nbsp;<br>
+        &lt;/form&gt;
+        <br>
+        <br>
+        // upload.php
+        <br>
+        if ($_FILES['myFile']['error'] === UPLOAD_ERR_OK) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$tmp = $_FILES['myFile']['tmp_name'];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$name = basename($_FILES['myFile']['name']);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;move_uploaded_file($tmp, "uploads/$name");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Uploaded!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This handles a file upload.
+      </p>
+
+      <p class="code">
+        // API call from client
+        <br>
+        curl -X POST -H "Content-Type: application/json" -d '{"name": "Alice"}' http://localhost/api.php
+        <br>
+        <br>
+        $data = json_decode(file_get_contents("php://input"), true);
+        <br>
+        echo "Hello, " . $data['name'];
+      </p>
+      <p class="comment">
+        Handles JSON payload.
+      </p>
+
+      <p class="code">
+        switch ($_SERVER['REQUEST_METHOD']) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 'GET':
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Handle GET
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case 'POST':
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Handle POST
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;break;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Detects request type.
+      </p>
+
+      <p class="code">
+        $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+      </p>
+      <p class="comment">
+        It's never a good idea to trust user input. To sanitize, use:
+        <br>
+        filter_input()
+        <br>
+        htmlspecialchars()
+        <br>
+        filter_var()
+      </p>
     </div>
 
     <div class="block">
