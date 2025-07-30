@@ -5599,6 +5599,104 @@
 
     <div class="block">
       <h2 class="title">Serialization</h2>
+
+      <p class="comment">
+        Serialization is the process of converting a Java object into a byte stream, so it can be saved to a file, sent over a network, stored in a database or deep cloned in some cases.
+        The reverse process, turning a byte stream back into a Java object, is called deserialization.
+      </p>
+
+      <p class="code">
+        import java.io.Serializable;
+        <br>
+        <br>
+        public class Person implements Serializable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private int age;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Constructors, getters, setters
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        To mark the class as serializable you must implement the serializable interface (a marker interface with no methods).
+      </p>
+
+      <p class="code">
+        import java.io.*;
+        <br>
+        <br>
+        public class SerializeExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Person p = new Person("Alice", 30);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("person.ser"))) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out.writeObject(p);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Object serialized.");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (IOException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This writes the object to a file using ObjectOutputStream.
+      </p>
+
+      <p class="code">
+        import java.io.*;
+        <br>
+        <br>
+        public class DeserializeExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("person.ser"))) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Person p = (Person) in.readObject();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Name: " + p.getName() + ", Age: " + p.getAge());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (IOException | ClassNotFoundException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }        
+      </p>
+      <p class="comment">
+        This reads the object from the file using ObjectInputStream.
+      </p>
+
+      <p class="comment">
+        Fields marked as transient are not serialized, e.g.:
+        <br>
+        private transient String password;
+        <br>
+        All fields must also be serializable, or marked transient.
+        <br>
+        You can define a serialVersionUID for version control of serialized data:
+        <br>
+        private static final long serialVersionUID = 1L;
+        <br>
+        If the class structure changes and the serialVersionUID differs, deserialization may fail.
+        <br>
+      </p>
     </div>
 
     <div class="block">
