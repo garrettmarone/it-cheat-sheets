@@ -2782,6 +2782,290 @@
 
     <div class="block">
       <h2 class="title">Working with files</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>r</code>
+            </td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td>
+              <code>w</code>
+            </td>
+            <td>Write-only, truncates to zero</td>
+          </tr>
+          <tr>
+            <td>
+              <code>a</code>
+            </td>
+            <td>Append</td>
+          </tr>
+          <tr>
+            <td>
+              <code>x</code>
+            </td>
+            <td>Write, but error if file exists</td>
+          </tr>
+          <tr>
+            <td>
+              <code>r+</code>
+            </td>
+            <td>Read and write</td>
+          </tr>
+          <tr>
+            <td>
+              <code>a+</code>
+            </td>
+            <td>Read and append</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common modes of fopen().</span>
+
+      <p class="code">
+        $handle = fopen("example.txt", "r");
+        <br>
+        while (!feof($handle)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$line = fgets($handle); // Read line by line
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $line;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        fclose($handle);
+      </p>
+      <p class="comment">
+        Reads from a file.
+        <br>
+        Other read functions:
+        <br>
+        fgets($handle) - Reads a line
+        <br>
+        fread($handle, $length) - Reads a specified number of bytes
+        <br>
+        file_get_contents("file.txt") - Reads entire file into a string (easy and common)
+      </p>
+
+      <p class="code">
+        $handle = fopen("example.txt", "w");
+        <br>
+        fwrite($handle, "Hello, file!");
+        <br>
+        fclose($handle);
+        <br>
+        <br>
+        // Or a simpler way
+        <br>
+        file_put_contents("example.txt", "Hello again!");
+        <br>
+        <br>
+        // Use FILE_APPEND to add without overwriting
+        <br>
+        file_put_contents("example.txt", "New line\n", FILE_APPEND);
+      </p>
+      <p class="comment">
+        Writes to a file.
+      </p>
+
+      <p class="code">
+        if (file_exists("example.txt")) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "File exists!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        if (is_readable("example.txt")) { /* ... */ }
+        <br>
+        if (is_writable("example.txt")) { /* ... */ }      
+      </p>
+      <p class="comment">
+        Checks file/directory status.
+      </p>
+
+      <p class="code">
+        unlink("example.txt");
+      </p>
+      <p class="comment">
+        Deletes a file.
+      </p>
+
+      <p class="code">
+        rename("old.txt", "new.txt");
+      </p>
+      <p class="comment">
+        Renames a file.
+      </p>
+
+      <p class="code">
+        $lines = file("example.txt");
+        <br>
+        foreach ($lines as $line) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $line;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Reads a file into an array.
+      </p>
+
+      <p class="code">
+        // HTML
+        <br>
+        &lt;form method="POST" enctype="multipart/form-data"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="file" name="myfile"&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;input type="submit"&gt;
+        &nbsp;&nbsp;<br>
+        &lt;/form&gt;
+        <br>
+        <br>
+        // PHP
+        <br>
+        if ($_FILES['myfile']['error'] === UPLOAD_ERR_OK) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$tmp = $_FILES['myfile']['tmp_name'];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$name = basename($_FILES['myfile']['name']);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;move_uploaded_file($tmp, "uploads/$name");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "File uploaded!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Basic example of handling file upload.
+      </p>
+
+      <p class="code">
+        $handle = @fopen("nonexistent.txt", "r") or die("Cannot open file");
+      </p>
+      <p class="comment">
+        Error handling.
+        It's better to use try/catch with error handling libraries (or with SPL classes like SplFileObject).
+      </p>
+
+      <p class="code">
+        mkdir("new_folder");
+      </p>
+      <p class="comment">
+        Creates a directory.
+      </p>
+
+      <p class="code">
+        rmdir("new_folder");
+      </p>
+      <p class="comment">
+        Removes an empty directory.
+      </p>
+
+      <p class="code">
+        function deleteDirectory($dir) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (!file_exists($dir)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return false;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (!is_dir($dir)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return unlink($dir);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach (scandir($dir) as $item) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if ($item === '.' || $item === '..') {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$path = $dir . DIRECTORY_SEPARATOR . $item;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (is_dir($path)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deleteDirectory($path);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlink($path);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return rmdir($dir);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // How to use
+        <br>
+        $deleted = deleteDirectory('path/to/folder');
+        <br>
+        if ($deleted) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Directory deleted successfully.";
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Failed to delete directory.";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+
+      <p class="code">
+        if (is_file('path/to/item.txt')) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "This is a file.";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        if (is_dir('path/to/folder')) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "This is a directory.";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Checks if a path is a directory.
+      </p>
+
+      <p class="code">
+        scandir(".");
+      </p>
+      <p class="comment">
+        Lists files in a directory.
+      </p>
+
+      <p class="code">
+        chdir("folder");
+      </p>
+      <p class="comment">
+        Changes working directory.
+      </p>
     </div>
 
     <div class="block">
