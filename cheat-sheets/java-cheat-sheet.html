@@ -5700,10 +5700,6 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Streams API (functional-style processing)</h2>
-    </div>
-
-    <div class="block">
       <h2 class="title">Printf</h2>
     </div>
 
@@ -5720,7 +5716,185 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Stream API</h2>
+      <h2 class="title">Streams API</h2>
+
+      <p class="comment">
+        A stream is a sequence of elements supporting sequential and parallel aggregate operations.
+        It doesn't store data, it's a pipeline for processing data.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <code>filter()</code>
+            </td>
+            <td>Filters elements based on a condition (predicate)</td>
+          </tr>
+          <tr>
+            <td>
+              <code>map()</code>
+            </td>
+            <td>Transforms each element</td>
+          </tr>
+          <tr>
+            <td>
+              <code>sorted()</code>
+            </td>
+            <td>Sorts elements</td>
+          </tr>
+          <tr>
+            <td>
+              <code>forEach()</code>
+            </td>
+            <td>Performs an action for each element</td>
+          </tr>
+          <tr>
+            <td>
+              <code>collect()</code>
+            </td>
+            <td>Gathers the result into a collection or value</td>
+          </tr>
+          <tr>
+            <td>
+              <code>reduce()</code>
+            </td>
+            <td>Aggregates elements into a single result</td>
+          </tr>
+          <tr>
+            <td>
+              <code>count()</code>
+            </td>
+            <td>Counts the number of elements</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common stream operations</span>
+
+      <p class="code">
+        import java.util.*;
+        <br>
+        import java.util.stream.*;
+        <br>
+        <br>
+        public class StreamExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "David");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List<String> result = names.stream()
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.filter(name -> name.startsWith("C")) // keep names that start with "C"
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.map(String::toUpperCase) // convert to uppercase
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sorted() // sort
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.collect(Collectors.toList()); // collect to new list
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(result);  // [CHARLIE]
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is an example of a basic stream flow.
+      </p>
+
+      <p class="code">
+        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+        <br>
+        List<Integer> squares = numbers.stream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.map(n -> n * n)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.collect(Collectors.toList());
+      </p>
+      <p class="comment">
+        Converts list of integers to squares.
+      </p>
+
+      <p class="code">
+        long count = numbers.stream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.filter(n -> n > 3)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.count();
+      </p>
+      <p class="comment">
+        Counts elements greater than a value.
+      </p>
+
+      <p class="code">
+        int sum = numbers.stream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.reduce(0, (a, b) -> a + b); // or .reduce(Integer::sum)
+      </p>
+      <p class="comment">
+        Returns sum of elements.
+      </p>
+
+      <p class="code">
+        Map<Integer, List<String>> groupedByLength = names.stream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.collect(Collectors.groupingBy(String::length));
+      </p>
+      <p class="comment">
+        Use collect() to group results into collections like List, Set, or Map.
+      </p>
+
+      <p class="code">
+        List<String> result = names.parallelStream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.map(String::toUpperCase)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.collect(Collectors.toList());
+      </p>
+      <p class="comment">
+        Parallel streams can utilize multiple cores but aren't always faster.
+        Best for large, CPU-bound tasks.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Collection</th>
+            <th>Stream</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stores data</td>
+            <td>Doesn't store data</td>
+          </tr>
+          <tr>
+            <td>Can be modified</td>
+            <td>Immutable (usually)</td>
+          </tr>
+          <tr>
+            <td>Eager evaluation (loops, etc.)</td>
+            <td>Lazy evaluation</td>
+          </tr>
+          <tr>
+            <td>External iteration (for/while loop)</td>
+            <td>
+              Internal iteration (e.g.,
+              <code>forEach()</code>)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Stream vs Collection</span>
     </div>
 
     <div class="block">
