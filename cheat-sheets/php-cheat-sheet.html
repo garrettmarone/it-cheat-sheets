@@ -3070,6 +3070,149 @@
 
     <div class="block">
       <h2 class="title">Errors</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Parse errors</strong>
+            </td>
+            <td>Syntax issues that prevent the script from compiling</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Fatal errors</strong>
+            </td>
+            <td>Halt the script (e.g., calling an undefined function)</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Warnings</strong>
+            </td>
+            <td>Non-fatal, script continues (e.g., include missing file)</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Notices</strong>
+            </td>
+            <td>Minor issues (e.g., using an undefined variable)</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Exceptions</strong>
+            </td>
+            <td>
+              Object-oriented way to handle runtime errors via
+              <code>try-catch</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Deprecation notices</strong>
+            </td>
+            <td>Features that will be removed in future PHP versions</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Types of errors.</span>
+
+      <p class="code">
+        error_reporting(E_ALL);
+        <br>
+        ini_set('display_errors', 1);
+      </p>
+      <p class="comment">
+        Turns on all errors.
+      </p>
+
+      <p class="code">
+        @include("maybe_missing.php");
+      </p>
+      <p class="comment">
+        Suppresses a single error with @.
+        It's best to avoid using @ too much as it hides real problems.
+      </p>
+
+      <p class="code">
+        ini_set('log_errors', 1);
+        <br>
+        ini_set('error_log', 'errors.log');
+        <br>
+        error_log("Something went wrong!");
+      </p>
+      <p class="comment">
+        Instead of displaying errors, sometimes it's best to log them.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;throw new Exception("Something bad happened");
+        &nbsp;&nbsp;<br>
+        } catch (Exception $e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Caught: " . $e->getMessage();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Modern PHP supports exceptions with try-catch blocks.
+        Exceptions are especially useful in OOP and with libraries/frameworks.
+      </p>
+
+      <p class="code">
+        set_error_handler('myErrorHandler');
+        <br>
+        set_exception_handler('myExceptionHandler');
+        <br>
+        <br>
+        function myErrorHandler($errno, $errstr, $errfile, $errline) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Custom Error: [$errno] $errstr in $errfile:$errline";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        function myExceptionHandler($exception) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Custom Exception: " . $exception->getMessage();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can define custom error and exception handlers.
+      </p>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Code that may throw
+        &nbsp;&nbsp;<br>
+        } catch (Throwable $t) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Caught: " . $t->getMessage();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Since PHP 7, both Error and Exception inherit from Throwable.
+        You can catch fatal errors as shown in the example above.
+      </p>
+
+      <p class="comment">
+        Best practices:
+      </p>
+      <ul>
+        <li>In production, disable error display and enable logging.</li>
+        <li>Use error_reporting(0); to suppress all output (not recommended unless needed).</li>
+        <li>Use .env files or config flags to toggle development/production modes.</li>
+      </ul>
     </div>
 
     <div class="block">
