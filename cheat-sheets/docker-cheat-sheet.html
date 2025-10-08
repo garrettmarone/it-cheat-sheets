@@ -665,8 +665,6 @@
       <h2 class="title">Docker compose</h2>
 
       <p class="code">
-        version: "3.8"
-        <br>
         services:
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;web:
@@ -716,6 +714,8 @@
         <li>docker compose logs : Show logs for all services</li>
         <li>docker compose build : Build services from Dockerfiles</li>
         <li>docker compose restart : Restart one or more services</li>
+        <li>docker compose top : Display processes running inside containers.</li>
+        <li>docker compose run --rm : Run a temporary container and remove it after it exits.</li>
       </ul>
 
       <p class="code">
@@ -740,6 +740,30 @@
       </p>
       <p class="comment">
         It's a good practice to use .env files for secrets and configs.
+      </p>
+
+      <p class="code">
+        docker compose down --volumes --rmi all --remove-orphans
+      </p>
+      <p class="comment">
+        This shuts down the Compose application and removes everything related to it: containers, networks, volumes, images, and even stray orphaned containers.
+        It's essentially a full cleanup/reset of the stack.
+      </p>
+
+      <p class="code">
+        docker compose up --build --force-recreate
+      </p>
+      <p class="comment">
+        This rebuilds the service images and then recreates all containers from scratch, regardless of whether anything changed.
+        It's a clean way to ensure you're running the latest build and configuration for every service.
+      </p>
+
+      <p class="code">
+        docker-compose down -v
+      </p>
+      <p class="comment">
+        This stops the Compose app and cleans up its containers, networks, and associated volumes, but it does not remove images or affect other projects.
+        It's useful when you want to reset the app and start fresh without leftover data.
       </p>
     </div>
     
