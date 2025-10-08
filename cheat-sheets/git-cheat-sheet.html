@@ -736,6 +736,15 @@
         Creates a new commit that undoes the changes from an earlier one.
         Safe for public history.
       </p>
+
+      <p class="code">
+        git fetch origin
+        <br>
+        git reset --hard origin/main
+      </p>
+      <p class="comment">
+        This makes local branch identical to remote. Be careful, it deletes any uncommitted or unpushed work.
+      </p>
     </div>
 
     <div class="block" id="merge">
@@ -1704,7 +1713,7 @@
 
         let processedInnerText = event.target.innerText;
         // Remove all non-breaking space character
-        processedInnerText = processedInnerText.replaceAll(' ', ' ');
+        processedInnerText = processedInnerText.replaceAll(' ', ' ');
         // Remove trailing white space characters
         processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
 
