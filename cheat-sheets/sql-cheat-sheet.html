@@ -167,6 +167,7 @@
       <a href="#aliases">Aliases</a>
       <a href="#triggers">Triggers</a>
       <a href="#n---1-problem">N+1 problem</a>
+      <a href="#database-metadata---system-information">Database Metadata / System Information</a>
     </div>
 
     <div class="block" id="select">
@@ -4996,6 +4997,106 @@
       </p>
       <p class="comment">
         This is a solution to the N+1 problem, as it is just 1 query that gets all the data at once.
+      </p>
+    </div>
+
+    <div class="block" id="database-metadata---system-information">
+      <h2 class="title">Database Metadata / System Information</h2>
+
+      <p class="code">
+        -- MySQL:
+        <br>
+        SELECT @@VERSION;
+        <br>
+        <br>
+        -- PostgreSQL:
+        <br>
+        SELECT version();
+      </p>
+      <p class="comment">
+        Shows SQL Server version and OS info.
+        <br>
+        E.g., 10.5.29-MariaDB-deb11-log
+      </p>
+
+      <p class="code">
+        -- MySQL:
+        <br>
+        SELECT DATABASE(); -- Current database
+        <br>
+        SELECT USER(); -- Current user
+        <br>
+        SELECT CURRENT_USER(); -- Connection info
+        <br>
+        <br>
+        -- PostgreSQL:
+        <br>
+        SELECT current_database(); -- Current database
+        <br>
+        SELECT current_user; -- Current user
+        <br>
+        SELECT session_user; -- Connection info
+      </p>
+      <p class="comment">
+        Gives information about current database, user, connection.
+      </p>
+      
+      <p class="code">
+        -- MySQL:
+        <br>
+        SHOW DATABASES; -- List all databases
+        <br>
+        SHOW CREATE DATABASE db_name; -- Specific database info
+        <br>
+        <br>
+        -- PostgreSQL:
+        <br>
+        SELECT datname FROM pg_database; -- List all databases
+        <br>
+        SELECT * FROM pg_database WHERE datname='db_name'; -- Specific database info
+      </p>
+      <p class="comment">
+        Shows information about databases.
+      </p>
+
+      <p class="code">
+        -- MySQL:
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='db_name'; -- List tables
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='table_name'; -- List columns
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='table_name'; -- List constraints
+        <br>
+        <br>
+        -- PostgreSQL:
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE table_schema='public'; -- List tables
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE table_name='table_name'; -- List columns
+        <br>
+        SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE table_name='table_name'; -- List constraints
+      </p>
+      <p class="comment">
+        Shows information about tables.
+      </p>
+
+      <p class="code">
+        -- MySQL:
+        <br>
+        SHOW VARIABLES; -- General server variables
+        <br>
+        SHOW max_connections; -- Specific variable
+        <br>
+        <br>
+        -- PostgreSQL:
+        <br>
+        SHOW ALL; -- General server variables
+        <br>
+        SHOW max_connections; -- Specific variable
+      </p>
+      <p class="comment">
+        Shows information about server configuration.
       </p>
     </div>
 
