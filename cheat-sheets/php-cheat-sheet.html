@@ -3217,6 +3217,332 @@
 
     <div class="block">
       <h2 class="title">Sessions</h2>
+
+      <p>
+        A session is a way to store data across multiple page requests for a single user. Unlike cookies (which store data in the browser), session data is stored on the server, and each user gets a unique session ID (usually stored in a cookie).
+        <br>
+        <br>
+        Example use cases:
+        <br>
+        User authentication (keeping users logged in)
+        <br>
+        Shopping cart data
+        <br>
+        Form progress tracking
+      </p>
+
+      <ul>
+        <li>The user visits a PHP page that calls session_start().</li>
+        <li>PHP generates a unique session ID (if one doesn't already exist).</li>
+        <li>The session ID is sent to the browser via a cookie (PHPSESSID by default).</li>
+        <li>PHP stores user data on the server (often in /tmp or a configured session directory).</li>
+        <li>On later requests, the browser sends the session ID back, and PHP restores the session data.</li>
+      </ul>
+
+      <ul>
+        <li>Always call session_start() before any output.</li>
+        <li>Use session_regenerate_id(true) after login to prevent session fixation.</li>
+        <li>Use HTTPS to prevent session hijacking.</li>
+      </ul>
+
+      <p class="code">
+        &lt;?php
+        <br>
+        session_start();
+        <br>
+        <br>
+        // Store data in session
+        <br>
+        $_SESSION["username"] = "JohnDoe";
+        <br>
+        $_SESSION["role"] = "admin";
+        <br>
+        <br>
+        echo "Session data saved.";
+        <br>
+        ?&gt;
+        <br>
+        <br>
+        // Then, on another page:
+        <br>
+        &lt;?php
+        <br>
+        session_start();
+        <br>
+        echo "Welcome, " . $_SESSION["username"]; // Output: Welcome, JohnDoe
+        <br>
+        ?&gt;
+      </p>
+      <p class="comment">
+        Basic example of using sessions.
+      </p>
+
+      <p class="code">
+        // To log out or clear all session data:
+        <br>
+        session_start();
+        <br>
+        session_unset();   // Remove all session variables
+        <br>
+        session_destroy(); // Destroy the session
+        <br>
+        <br>
+        // Optionally, you can also delete the session cookie:
+        <br>
+        setcookie(session_name(), '', time() - 3600, '/');
+      </p>
+      <p class="comment">
+        Destroys a session.
+      </p>
+
+      <p class="code">
+        session_start();
+      </p>
+      <p class="comment">
+        Starts a new session or resumes existing one.
+      </p>
+
+      <p class="code">
+        session_id();
+      </p>
+      <p class="comment">
+        Returns or sets the current session ID.
+      </p>
+
+      <p class="code">
+        session_name();
+      </p>
+      <p class="comment">
+        Returns or sets the session name.
+      </p>
+
+      <p class="code">
+        session_status();
+      </p>
+      <p class="comment">
+        Returns session state (disabled, none, active).
+      </p>
+
+      <p class="code">
+        session_unset();
+      </p>
+      <p class="comment">
+        Clears all session variables.
+      </p>
+
+      <p class="code">
+        session_destroy();
+      </p>
+      <p class="comment">
+        Destroys session data on the server.
+      </p>
+
+      <p class="code">
+        session_regenerate_id();
+      </p>
+      <p class="comment">
+        Creates a new session ID (useful for security).
+      </p>
+
+      <p class="code">
+        session_set_cookie_params([
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'lifetime' => 0,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'path' => '/',
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'domain' => 'yourdomain.com',
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'secure' => true, // Only over HTTPS
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'httponly' => true, // Prevent JS access
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'samesite' => 'Strict' // Prevent CSRF
+        &nbsp;&nbsp;<br>
+        ]);
+      </p>
+      <p class="comment">
+        It's a good security practice to set secure cookie options in php.ini or via code.
+      </p>
+
+      <p class="code">
+        echo session_save_path();
+      </p>
+      <p class="comment">
+        By default, session data is stored as files (e.g., /tmp/sess_abc123).
+        With this you can check where it is stored.
+        You can also configure PHP to store sessions in a database, Redis, or memcached for scalability.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Storing sessions in database</h2>
+
+      <p class="code">
+        CREATE TABLE sessions (
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;id VARCHAR(128) NOT NULL PRIMARY KEY,
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;data TEXT NOT NULL,
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;timestamp INT NOT NULL
+          &nbsp;&nbsp;<br>
+        );
+      </p>
+      <p class="comment">
+        Create a table to hold session data.
+        <br>
+        id - The session ID (PHPSESSID)
+        <br>
+        data - Serialized session data
+        <br>
+        timestamp - Last access time (for cleanup)
+      </p>
+
+      <p class="code">
+        &lt;?php
+        <br>
+        class DBSessionHandler implements SessionHandlerInterface {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $pdo;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct($pdo) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->pdo = $pdo;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function open($savePath, $sessionName) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return true;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function close() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return true;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function read($id) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("SELECT data FROM sessions WHERE id = :id");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt->execute(['id' => $id]);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$row = $stmt->fetchColumn();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $row ? $row : '';
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function write($id, $data) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$timestamp = time();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPLACE INTO sessions (id, data, timestamp)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VALUES (:id, :data, :timestamp)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute([
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'id' => $id,
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'data' => $data,
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'timestamp' => $timestamp
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;]);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function destroy($id) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("DELETE FROM sessions WHERE id = :id");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute(['id' => $id]);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function gc($maxlifetime) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$old = time() - $maxlifetime;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("DELETE FROM sessions WHERE timestamp < :old");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute(['old' => $old]);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Create a custom session handler.
+        <br>
+        You can override PHP's default file-based handler by defining your own class that implements SessionHandlerInterface.
+      </p>
+
+      <p class="code">
+        $pdo = new PDO('mysql:host=localhost;dbname=test', 'root', '');
+        <br>
+        <br>
+        $handler = new DBSessionHandler($pdo);
+        <br>
+        session_set_save_handler($handler, true);
+        <br>
+        <br>
+        session_start();
+        <br>
+        <br>
+        // Now sessions will be saved in the database
+        <br>
+        $_SESSION['username'] = 'JohnDoe';
+      </p>
+      <p class="comment">
+        Register the handler before calling session_start().
+      </p>
+
+      <p class="code">
+        ; php.ini
+        <br>
+        session.gc_probability = 1
+        <br>
+        session.gc_divisor = 100
+        <br>
+        session.gc_maxlifetime = 1440
+      </p>
+      <p class="comment">
+        Garbage collection.
+        <br>
+        The gc() method above will remove expired sessions. You can also trigger it manually or rely on PHP's built-in probability settings.
+        With this on 1% of requests PHP runs garbage collection.
+      </p>
+
+      <p>For security:</p>
+      <ul>
+        <li>
+          Use a dedicated database user with minimal permissions.
+        </li>
+        <li>
+          Consider encrypting session data for sensitive information.
+        </li>
+        <li>
+          Regenerate session IDs on login/logout using session_regenerate_id(true);
+        </li>
+      </ul>
     </div>
 
     <div class="block">
