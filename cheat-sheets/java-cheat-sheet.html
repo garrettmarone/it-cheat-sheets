@@ -5872,6 +5872,151 @@
 
     <div class="block">
       <h2 class="title">Varargs</h2>
+
+      <p class="code">
+        public class VarargsExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printNumbers(1, 2, 3);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printNumbers(10, 20);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printNumbers(); // works with no arguments too!
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void printNumbers(int... numbers) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;for (int n : numbers) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(n);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Total numbers: " + numbers.length);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        1
+        <br>
+        2
+        <br>
+        3
+        <br>
+        Total numbers: 3
+        <br>
+        10
+        <br>
+        20
+        <br>
+        Total numbers: 2
+        <br>
+        Total numbers: 0
+      </p>
+      <p class="comment">
+        Varargs (short for variable arguments) allow you to pass a variable number of arguments to a method, instead of specifying a fixed number.
+        It's written using three dots ... after the parameter type.
+      </p>
+
+      <p class="code">
+        // This:
+        <br>
+        printNumbers(1, 2, 3);
+        <br>
+        <br>
+        // is the same as this:
+        <br>
+        printNumbers(new int[] {1, 2, 3});
+      </p>
+      <p class="comment">
+        Behind the scenes, Java treats a varargs parameter as an array.
+      </p>
+
+      <p class="code">
+        // Valid:
+        <br>
+        void example(String name, int... scores) { }
+        <br>
+        <br>
+        // Invalid:
+        <br>
+        void example(int... scores, String name) { } // Varargs cannot be last
+      </p>
+      <p class="comment">
+        You can have only one varargs parameter in a method.
+        It must be the last parameter in the list.
+      </p>
+
+      <p class="code">
+        public static void greet(String greeting, String... names) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for (String name : names) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(greeting + ", " + name + "!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public static void main(String[] args) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;greet("Hello", "Alice", "Bob", "Charlie");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Hello, Alice!
+        <br>
+        Hello, Bob!
+        <br>
+        Hello, Charlie!
+      </p>
+      <p class="comment">
+        Example of varargs with other parameters.
+      </p>
+
+      <p class="code">
+        int[] nums = {4, 5, 6};
+        <br>
+        printNumbers(nums);
+      </p>
+      <p class="comment">
+        You can still pass an array to a varargs method.
+        Works exactly like calling printNumbers(4, 5, 6);.
+      </p>
+
+      <p class="code">
+        public static void log(String format, Object... args) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.printf("[LOG] " + format + "%n", args);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public static void main(String[] args) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;log("User %s logged in at %s", "Alice", "10:00 AM");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        [LOG] User Alice logged in at 10:00 AM
+      </p>
+      <p class="comment">
+        Real-world example of a logging utility.
+      </p>
     </div>
 
     <div class="block">
