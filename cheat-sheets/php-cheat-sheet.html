@@ -3547,6 +3547,203 @@
 
     <div class="block">
       <h2 class="title">Cookies</h2>
+
+      <p class="comment">
+        A cookie is a small piece of data stored on the user's browser and sent back to the server with each HTTP request.
+        <br>
+        They're often used for:
+        <br>
+        Remembering login sessions
+        <br>
+        Saving preferences (theme, language, etc.)
+        <br>
+        Tracking or analytics
+        <br>
+        Shopping cart persistence
+      </p>
+
+      <p class="code">
+        setcookie(name, value, expire, path, domain, secure, httponly);
+        <br>
+        <br>
+        // Example:
+        <br>
+        setcookie("username", "JohnDoe", time() + 3600, "/");
+      </p>
+      <p class="comment">
+        This example creates a cookie named username with value JohnDoe that lasts for 1 hour.
+        setcookie() must be called before any HTML output, just like header() or session_start().
+      </p>
+
+      <p class="code">
+        if (isset($_COOKIE["username"])) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Welcome back, " . $_COOKIE["username"];
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello, new visitor!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Cookies are automatically available in the $_COOKIE superglobal.
+      </p>
+
+      <p class="code">
+        setcookie("username", "", time() - 3600, "/");
+      </p>
+      <p class="comment">
+        To delete a cookie, set its expiration time to a past value.
+        This tells the browser to remove it.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>name</code>
+            </td>
+            <td>The name of the cookie</td>
+          </tr>
+          <tr>
+            <td><code>value</code></td>
+            <td>The value to store</td>
+          </tr>
+          <tr>
+            <td><code>expire</code></td>
+            <td>When the cookie should expire (UNIX timestamp)</td>
+          </tr>
+          <tr>
+            <td><code>path</code>
+            </td>
+            <td>
+              The path on the server where the cookie is
+              available (<code>/</code> for all)
+            </td>
+          </tr>
+          <tr>
+            <td><code>domain</code></td>
+            <td>The domain where the cookie is valid</td>
+          </tr>
+          <tr>
+            <td><code>secure</code></td>
+            <td>
+              If <code>true</code>,
+              cookie is sent only over HTTPS
+            </td>
+          </tr>
+          <tr>
+            <td><code>httponly</code></td>
+            <td>
+              If <code>true</code>,
+              cookie is <strong>not accessible via
+                JavaScript</strong> (prevents XSS)
+            </td>
+          </tr>
+          <tr>
+            <td><code>samesite</code></td>
+            <td>
+              Restricts cross-site requests (<code>Lax</code>, <code>Strict</code>, or <code>None</code>)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Cookie parameters</span>
+
+      <p class="code">
+        setcookie(
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"session_token",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"abc123xyz",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"expires" => time() + 3600,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"path" => "/",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"domain" => "example.com",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"secure" => true,    // Only over HTTPS
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"httponly" => true,  // Not accessible via JS
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"samesite" => "Strict"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;]
+        &nbsp;&nbsp;<br>
+        );
+      </p>
+      <p class="comment">
+        For sensitive data, use secure cookie options.
+      </p>
+
+      <p class="code">
+        // login.php
+        <br>
+        if ($_POST['remember']) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;setcookie("remember_me", $_POST['username'], time() + (86400 * 30), "/");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // welcome.php
+        <br>
+        if (isset($_COOKIE['remember_me'])) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Welcome back, " . $_COOKIE['remember_me'];
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of remembering a user feature. 
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th><strong>Cookies</strong></th>
+            <th><strong>Sessions</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Storage</td>
+            <td>On the <strong>client</strong> (browser)</td>
+            <td>On the <strong>server</strong></td>
+          </tr>
+          <tr>
+            <td>Size limit</td>
+            <td>Usually ~4KB per cookie</td>
+            <td>Depends on server resources</td>
+          </tr>
+          <tr>
+            <td>Security</td>
+            <td>Can be read/edited by user</td>
+            <td>More secure (server-side)</td>
+          </tr>
+          <tr>
+            <td>Lifetime</td>
+            <td>Until expiry or browser close</td>
+            <td>Until session expires</td>
+          </tr>
+          <tr>
+            <td>Common use</td>
+            <td>Preferences, tracking</td>
+            <td>Authentication, user data</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Cookies vs sessions</span>
     </div>
 
     <div class="block">
