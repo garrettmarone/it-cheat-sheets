@@ -5701,6 +5701,173 @@
 
     <div class="block">
       <h2 class="title">Printf</h2>
+
+      <p class="code">
+        String name = "Alice";
+        <br>
+        int age = 25;
+        <br>
+        System.out.printf("My name is %s and I am %d years old.%n", name, age);
+        <br>
+        <br>
+        // Output:
+        <br>
+        My name is Alice and I am 25 years old.
+      </p>
+      <p class="comment">
+        The basic syntax of printf.
+        <br>
+        %s - string
+        <br>
+        %d - integer
+        <br>
+        %n - new line (portable alternative to \n)
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Specifier</th>
+            <th>Example</th>
+            <th>Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>String</td>
+            <td>
+              <code>%s</code>
+            </td>
+            <td>
+              <code>"Hello"</code>
+            </td>
+            <td>
+              <code>Hello</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Integer</td>
+            <td>
+              <code>%d</code>
+            </td>
+            <td>
+              <code>42</code>
+            </td>
+            <td>
+              <code>42</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Floating-point</td>
+            <td>
+              <code>%f</code>
+            </td>
+            <td>
+              <code>3.14159</code>
+            </td>
+            <td>
+              <code>3.141590</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Boolean</td>
+            <td>
+              <code>%b</code>
+            </td>
+            <td>
+              <code>true</code>
+            </td>
+            <td>
+              <code>true</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Character</td>
+            <td>
+              <code>%c</code>
+            </td>
+            <td>
+              <code>'A'</code>
+            </td>
+            <td>
+              <code>A</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common format specifiers.</span>
+
+      <p class="code">
+        double pi = Math.PI;
+        <br>
+        System.out.printf("Pi: %.2f%n", pi); // Pi: 3.14
+      </p>
+      <p class="comment">
+        You can control precision (decimal places).
+      </p>
+
+      <p class="code">
+        System.out.printf("|%10s|%n", "Java");
+        <br>
+        System.out.printf("|%-10s|%n", "Java");
+        <br>
+        <br>
+        // Output:
+        <br>
+        |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Java|
+        <br>
+        |Java&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+      </p>
+      <p class="comment">
+        Aligns output to a certain width.
+        <br>
+        %10s - right-align in 10 spaces
+        <br>
+        %-10s - left-align in 10 spaces
+      </p>
+
+      <p class="code">
+        int n = 7;
+        <br>
+        System.out.printf("Padded number: %03d%n", n);
+        <br>
+        <br>
+        // Output:
+        <br>
+        Padded number: 007
+      </p>
+      <p class="comment">
+        Formats number to a certain amount of digits.
+      </p>
+
+      <p class="code">
+        String item = "Coffee";
+        <br>
+        double price = 3.5;
+        <br>
+        int quantity = 2;
+        <br>
+        <br>
+        System.out.printf("Item: %-10s Price: $%5.2f Qty: %d%n", item, price, quantity);
+        <br>
+        <br>
+        // Output:
+        <br>
+        Item: Coffee&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Price: $ 3.50 Qty: 2
+      </p>
+      <p class="comment">
+        Combines multiple formats.
+      </p>
+
+      <p class="code">
+        String formatted = String.format("Hello %s, you have %d new messages.", "Alice", 3);
+        <br>
+        System.out.println(formatted);
+      </p>
+      <p class="comment">
+        Creates a formatted string without printing.
+      </p>
     </div>
 
     <div class="block">
