@@ -3748,9 +3748,170 @@
 
     <div class="block">
       <h2 class="title">Database connection</h2>
-      MySQLi
-      <br>
-      PDO
+
+      <table>
+        <thead>
+          <tr>
+            <th>Extension</th>
+            <th>Description</th>
+            <th>Recommended</th>
+          </tr>
+        </thead>
+        <tbody >
+          <tr>
+            <td><strong>MySQLi</strong></td>
+            <td>MySQL Improved, works only with MySQL</td>
+            <td>Simple and fast</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>PDO</strong>
+            </td>
+            <td>PHP Data Objects, works with many databases</td>
+            <td>Flexible and modern</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>You can connect to databases in PHP using MySQLi or PDO.</span>
+
+      <p class="code">
+        &lt;?php
+        <br>
+        $servername = "localhost";
+        <br>
+        $username = "root";
+        <br>
+        $password = "";
+        <br>
+        $database = "testdb";
+        <br>
+        <br>
+        $conn = new mysqli($servername, $username, $password, $database);
+        <br>
+        <br>
+        // Check connection
+        <br>
+        if ($conn->connect_error) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;die("Connection failed: " . $conn->connect_error);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo "Connected successfully!";
+        <br>
+        $conn->close();
+        ?&gt;
+      </p>
+      <p class="comment">
+        Connecting with MySQLi.
+      </p>
+
+      <p class="code">
+        &lt;?php
+        <br>
+        $dsn = "mysql:host=localhost;dbname=testdb;charset=utf8mb4";
+        <br>
+        $user = "root";
+        <br>
+        $pass = "";
+        <br>
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$pdo = new PDO($dsn, $user, $pass);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Connected successfully!";
+        &nbsp;&nbsp;<br>
+        } catch (PDOException $e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Connection failed: " . $e->getMessage();
+        &nbsp;&nbsp;<br>
+        }
+        ?&gt;
+      </p>
+      <p class="comment">
+        Connecting with PDO.
+      </p>
+
+      <p class="code">
+        $result = $conn->query("SELECT * FROM users");
+        <br>
+        <br>
+        while ($row = $result->fetch_assoc()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $row["username"] . "&lt;br&gt;";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Executing MySQLi query.
+      </p>
+
+      <p class="code">
+        $stmt = $pdo->query("SELECT * FROM users");
+        <br>
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $row["username"] . "&lt;br&gt;";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Executing PDO query.
+      </p>
+
+      <p class="code">
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        <br>
+        $stmt->bind_param("s", $email);
+        <br>
+        $email = "user@example.com";
+        <br>
+        $stmt->execute();
+        <br>
+        $result = $stmt->get_result();
+        <br>
+        <br>
+        while ($row = $result->fetch_assoc()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $row["username"];
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Preventing SQL Injection with prepared statements with MySQLi.
+      </p>
+
+      <p class="code">
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
+        <br>
+        $stmt->execute(['email' => 'user@example.com']);
+        <br>
+        $user = $stmt->fetch();
+        <br>
+        echo $user['username'];
+      </p>
+      <p class="comment">
+        Preventing SQL Injection with prepared statements with PDO.
+        PDO automatically escapes parameters safely.
+      </p>
+
+      <p class="code">
+        $conn->close();
+      </p>
+      <p class="comment">
+        Closing the connection with MySQLi.
+      </p>
+
+      <p class="code">
+        $pdo = null;
+      </p>
+      <p class="comment">
+        Closing the connection with PDO.
+      </p>
     </div>
 
     <div class="block">
