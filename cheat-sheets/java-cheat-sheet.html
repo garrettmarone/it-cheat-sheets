@@ -6020,7 +6020,194 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Lambda Expressions</h2>
+      <h2 class="title">Lambda expressions</h2>
+
+      <p class="code">
+        List&lt;String&gt; names = Arrays.asList("Alice", "Bob", "Charlie");
+        <br>
+        <br>
+        // Without lambda:
+        <br>
+        names.forEach(new Consumer&lt;String&gt;() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void accept(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        });
+        <br>
+        <br>
+        // With lambda:
+        <br>
+        names.forEach(name -> System.out.println(name));
+      </p>
+      <p class="comment">
+        A lambda expression is essentially a shorter way to write anonymous functions, that is, a block of code that you can pass around and execute later.
+        Before Java 8, you needed anonymous inner classes for simple one-line logic, which was unnecessarily verbose.
+        Lambdas let you write that same logic in a single, elegant expression.
+        They make the code concise, functional, and easier to read.
+      </p>
+
+      <p class="code">
+        List&lt;Integer&gt; numbers = Arrays.asList(1, 2, 3, 4, 5);
+        <br>
+        numbers.stream()
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.filter(n -> n % 2 == 0) // keep even numbers
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.map(n -> n * n) // square them
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.forEach(n -> System.out.println(n)); // print result
+        &nbsp;&nbsp;<br>
+        <br>
+        // Output:
+        <br>
+        4
+        <br>
+        16
+      </p>
+      <p class="comment">
+        Lambdas really shine with Streams.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Syntax</th>
+            <th>Example</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No parameters</td>
+            <td><code>() -&gt; 42</code></td>
+            <td>Returns 42</td>
+          </tr>
+          <tr>
+            <td>One parameter</td>
+            <td><code>x -&gt; x * 2</code></td>
+            <td>Takes <code>x</code>, returns <code>x * 2</code></td>
+          </tr>
+          <tr>
+            <td>Multiple parameters</td>
+            <td><code>(a, b) -&gt; a + b</code></td>
+            <td>Adds two numbers</td>
+          </tr>
+          <tr>
+            <td>Block body</td>
+            <td><code>(x, y) -&gt; { int sum = x + y; return sum; }</code></td>
+            <td>Multi-line body</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Syntax alternatives</span>
+
+      <p class="code">
+        Predicate&lt;Integer&gt; isEven = n -> n % 2 == 0;
+        <br>
+        System.out.println(isEven.test(4)); // true
+      </p>
+      <p class="comment">
+        You can store lambdas in variables.
+      </p>
+
+      <p class="code">
+        // Works fine:
+        <br>
+        public class LambdaFinalExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int base = 10; // effectively final (not changed later)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> System.out.println("Base value: " + base);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;r.run();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        // Output:
+        <br>
+        Base value: 10
+        <br>
+        <br>
+        // Throws compilation error (variable modified):
+        <br>
+        public class LambdaErrorExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int base = 10;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> System.out.println("Base value: " + base);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;base = 20; // causes compile-time error!
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;r.run();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        // Error:
+        <br>
+        Variable used in lambda expression should be final or effectively final
+      </p>
+      <p class="comment">
+        A lambda expression can access local variables from the enclosing scope, but cannot modify them.
+        Those variables must be effectively final, meaning their value doesn't change after initialization.
+        <br>
+        <br>
+        The first example works fine because base is not modified after it's assigned.
+        Even though it's not marked final, it's effectively final as its value never changes.
+        <br>
+        <br>
+        The second example runs to an error because lambdas capture variables by value, not by reference,
+        so if the value could change, Java can't guarantee consistency inside the lambda.
+      </p>
+
+      <p class="code">
+        import java.util.concurrent.atomic.AtomicInteger;
+        <br>
+        <br>
+        public class LambdaMutableExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;AtomicInteger counter = new AtomicInteger(0);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;counter.incrementAndGet();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Counter: " + counter.get());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;r.run(); // Counter: 1
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;r.run(); // Counter: 2
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If you really need to modify a value inside a lambda, you can wrap it in a mutable container.
+        This works because AtomicInteger is mutable, the reference is effectively final, but its contents can change.
+      </p>
     </div>
 
     <div class="block">
@@ -6099,10 +6286,10 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "David");
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; names = Arrays.asList("Alice", "Bob", "Charlie", "David");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;List<String> result = names.stream()
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; result = names.stream()
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.filter(name -> name.startsWith("C")) // keep names that start with "C"
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6124,9 +6311,9 @@
       </p>
 
       <p class="code">
-        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+        List&lt;Integer&gt; numbers = Arrays.asList(1, 2, 3, 4, 5);
         <br>
-        List<Integer> squares = numbers.stream()
+        List&lt;Integer&gt; squares = numbers.stream()
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.map(n -> n * n)
         &nbsp;&nbsp;<br>
@@ -6157,7 +6344,7 @@
       </p>
 
       <p class="code">
-        Map<Integer, List<String>> groupedByLength = names.stream()
+        Map&lt;Integer, List&lt;String&gt;> groupedByLength = names.stream()
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.collect(Collectors.groupingBy(String::length));
       </p>
@@ -6166,7 +6353,7 @@
       </p>
 
       <p class="code">
-        List<String> result = names.parallelStream()
+        List&lt;String&gt; result = names.parallelStream()
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.map(String::toUpperCase)
         &nbsp;&nbsp;<br>
