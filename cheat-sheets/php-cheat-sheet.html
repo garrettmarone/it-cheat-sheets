@@ -3916,7 +3916,629 @@
 
     <div class="block">
       <h2 class="title">Expressions and operators</h2>
-      reference operator
+      
+      <p class="code">
+        5; // literal expression
+        <br>
+        $x = 10; // assignment expression
+        <br>
+        $y = $x + 5; // arithmetic expression
+        <br>
+        echo $x > $y; // comparison expression
+      </p>
+      <p class="comment">
+        An expression is anything that has a value.
+        It can be a variable, a literal value, or a combination of values and operators.
+        Every expression evaluates to a result.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>+</code>
+            </td>
+            <td>Addition</td>
+            <td><code>$a + $b</code></td>
+            <td>Sum</td>
+          </tr>
+          <tr>
+            <td><code>-</code></td>
+            <td>Subtraction</td>
+            <td><code>$a - $b</code></td>
+            <td>Difference</td>
+          </tr>
+          <tr>
+            <td><code>*</code></td>
+            <td>Multiplication</td>
+            <td><code>$a * $b</code></td>
+            <td>Product</td>
+          </tr>
+          <tr>
+            <td><code>/</code></td>
+            <td>Division</td>
+            <td><code>$a / $b</code></td>
+            <td>Quotient</td>
+          </tr>
+          <tr>
+            <td><code>%</code></td>
+            <td>Modulus</td>
+            <td><code>$a % $b</code></td>
+            <td>Remainder</td>
+          </tr>
+          <tr>
+            <td><code>**</code></td>
+            <td>Exponentiation</td>
+            <td><code>$a ** $b</code></td>
+            <td>Power</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Arithmetic operators</span>
+      
+      <p class="code">
+        $a = 5;
+        <br>
+        $b = 2;
+        <br>
+        echo $a ** $b; // 25
+      </p>
+      <p class="comment">
+        Example of an arithmetic operator.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Example</th>
+            <th>Equivalent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>=</code></td>
+            <td><code>$x = 10</code></td>
+            <td>Assign 10 to x</td>
+          </tr>
+          <tr>
+            <td><code>+=</code></td>
+            <td><code>$x += 5</code></td>
+            <td><code>$x = $x + 5</code></td>
+          </tr>
+          <tr>
+            <td><code>-=</code></td>
+            <td><code>$x -= 5</code></td>
+            <td><code>$x = $x - 5</code></td>
+          </tr>
+          <tr>
+            <td><code>*=</code></td>
+            <td><code>$x *= 2</code></td>
+            <td><code>$x = $x * 2</code></td>
+          </tr>
+          <tr>
+            <td><code>/=</code></td>
+            <td><code>$x /= 2</code></td>
+            <td><code>$x = $x / 2</code></td>
+          </tr>
+          <tr>
+            <td><code>.=</code></td>
+            <td><code>$x .= "Hi"</code></td>
+            <td>Concatenate strings</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Assignment operators</span>
+      
+      <p class="code">
+        $name = "John";
+        <br>
+        $name .= " Doe"; // John Doe
+      </p>
+      <p class="comment">
+        Example of an assignment operator.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>==</code></td>
+            <td>Equal (value)</td>
+            <td><code>5 == '5'</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>===</code></td>
+            <td>Identical (value + type)</td>
+            <td><code>5 === '5'</code></td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td><code>!=</code> or <code>&lt;&gt;</code></td>
+            <td>Not equal</td>
+            <td><code>5 != 10</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>!==</code></td>
+            <td>Not identical</td>
+            <td><code>5 !== '5'</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>&gt;</code></td>
+            <td>Greater than</td>
+            <td><code>10 &gt; 5</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>&lt;</code></td>
+            <td>Less than</td>
+            <td><code>2 &lt; 3</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>&gt;=</code></td>
+            <td>Greater or equal</td>
+            <td><code>5 &gt;= 5</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>&lt;=</code></td>
+            <td>Less or equal</td>
+            <td><code>3 &lt;= 5</code></td>
+            <td>true</td>
+          </tr>
+          <tr>
+            <td><code>&lt;=&gt;</code></td>
+            <td>Spaceship (PHP 7+)</td>
+            <td><code>$a &lt;=&gt; $b</code></td>
+            <td>-1, 0, 1</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Comparison operations</span>
+      
+      <p class="code">
+        echo 10 &lt;=&gt; 20; // -1
+        <br>
+        echo 20 &lt;=&gt; 20; // 0
+        <br>
+        echo 30 &lt;=&gt; 20; // 1
+      </p>
+      <p class="comment">
+        Example of comparsion operators.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Meaning</th>
+            <th>True when...</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&amp;&amp;</code></td>
+            <td>AND</td>
+            <td>both sides are true</td>
+            <td><code>$x &gt; 0 &amp;&amp; $y &gt; 0</code></td>
+          </tr>
+          <tr>
+            <td><code>and</code></td>
+            <td>AND (low precedence)</td>
+            <td>both sides are true</td>
+            <td><code>$a = ($x &gt; 0 and $y &gt; 0)</code></td>
+          </tr>
+          <tr>
+            <td><code>!</code></td>
+            <td>NOT</td>
+            <td>the condition is false</td>
+            <td><code>!($x == 10)</code></td>
+          </tr>
+          <tr>
+            <td><code>xor</code></td>
+            <td>XOR (exclusive OR)</td>
+            <td>exactly one is true</td>
+            <td><code>($x == 5 xor $y == 10)</code></td>
+          </tr>
+          <tr>
+            <td><code>||</code></td>
+            <td>OR</td>
+            <td>at least one is true</td>
+            <td><code>$a = ($x &gt; 0 || $y &gt; 0)</code></td>
+          </tr>
+          <tr>
+            <td><code>or</code></td>
+            <td>OR (low precedence)</td>
+            <td>at least one is true</td>
+            <td><code>$a = ($x &gt; 0 or $y &gt; 0)</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Logical operators</span>
+      
+      <p class="code">
+        $age = 25;
+        <br>
+        if ($age &gt; 18 && $age &lt; 65) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Working age";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of a logical operator.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.</code></td>
+            <td>Concatenation</td>
+          </tr>
+          <tr>
+            <td><code>.=</code></td>
+            <td>Append string</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>String operators</span>
+      
+      <p class="code">
+        $a = "Hello ";
+        <br>
+        $b = "World!";
+        <br>
+        echo $a . $b; // Hello World!
+      </p>
+      <p class="comment">
+        Example of a string operator.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>++$x</code></td>
+            <td>Pre-increment</td>
+            <td>Increment before use</td>
+          </tr>
+          <tr>
+            <td><code>$x++</code></td>
+            <td>Post-increment</td>
+            <td>Increment after use</td>
+          </tr>
+          <tr>
+            <td><code>--$x</code></td>
+            <td>Pre-decrement</td>
+            <td>Decrement before use</td>
+          </tr>
+          <tr>
+            <td><code>$x--</code></td>
+            <td>Post-decrement</td>
+            <td>Decrement after use</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Increment and decrement operators</span>
+      
+      <p class="code">
+        $x = 5;
+        <br>
+        echo ++$x; // 6
+        <br>
+        echo $x++; // 6 (then becomes 7)
+      </p>
+      <p class="comment">
+        Example of increment operators.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>+</code></td>
+            <td>Union of arrays</td>
+          </tr>
+          <tr>
+            <td><code>==</code></td>
+            <td>Equal (same key/value pairs)</td>
+          </tr>
+          <tr>
+            <td><code>===</code></td>
+            <td>Identical (same order + type)</td>
+          </tr>
+          <tr>
+            <td><code>!=</code></td>
+            <td>Not equal</td>
+          </tr>
+          <tr>
+            <td><code>&lt;&gt;</code></td>
+            <td>Not equal</td>
+          </tr>
+          <tr>
+            <td><code>!==</code></td>
+            <td>Not identical</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Array operators</span>
+      
+      <p class="code">
+        $a = ["a" => 1, "b" => 2];
+        <br>
+        $b = ["c" => 3, "b" => 2];
+        <br>
+        print_r($a + $b); // ["a"=>1, "b"=>2, "c"=>3]
+      </p>
+      <p class="comment">
+        Example of an array operator.
+      </p>
+      
+      <p class="code">
+        $result = ($age >= 18) ? "Adult" : "Minor";
+        <br>
+        <br>
+        // PHP 7+ also allows:
+        <br>
+        $result = $value ?: "default"; // returns default if $value is false/null/empty
+      </p>
+      <p class="comment">
+        Example of a ternary operator. It's the short form of an if/else.
+      </p>
+      
+      <p class="code">
+        $username = $_GET["user"] ?? "Guest";
+        <br>
+        <br>
+        // Equivalent to:
+        <br>
+        $username = isset($_GET["user"]) ? $_GET["user"] : "Guest";
+      </p>
+      <p class="comment">
+        Null coalescing operator (??).
+        Returns the first value that is not null.
+      </p>
+      
+      <p class="code">
+        $a = 10;
+        <br>
+        $b = &$a;  // $b is a reference to $a
+        <br>
+        $b = 20;
+        <br>
+        <br>
+        echo $a; // 20 (because $b and $a reference the same value)
+      </p>
+      <p class="comment">
+        The reference operator (&) creates an alias for a variable, meaning both variables point to the same memory location.
+        Both $a and $b now refer to the same variable in memory.
+        If one changes, the other updates automatically.
+      </p>
+      
+      <p class="code">
+        function addOne(&$num) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$num++;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $x = 5;
+        <br>
+        addOne($x);
+        <br>
+        echo $x; // 6
+      </p>
+      <p class="comment">
+        Example of passing by reference (in functions).
+        Without &, $x would remain 5 because parameters are passed by value by default.
+      </p>
+      
+      <p class="code">
+        function &getCounter() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static $count = 0;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $count;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $ref = &getCounter();
+        <br>
+        $ref++;
+        <br>
+        echo getCounter(); // 1
+      </p>
+      <p class="comment">
+        Example of returning by reference.
+      </p>
+      
+      <p class="code">
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name = "John";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function greet() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this->name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $user = new User();
+        <br>
+        echo $user->name; // John
+        <br>
+        echo $user->greet(); // Hello, John
+      </p>
+      <p class="comment">
+        Object operator (->).
+        Used to access properties and methods of an object.
+      </p>
+      
+      <p class="code">
+        // Without it:
+        <br>
+        echo $user->profile->address; // Error if $user->profile is null
+        <br>
+        <br>
+        // With ?->:
+        <br>
+        echo $user?->profile?->address; // Returns null safely if any part is null
+      </p>
+      <p class="comment">
+        Nullsafe operator (?->) (PHP 8+).
+        Prevents fatal errors when chaining properties/methods on a possibly null object.
+      </p>
+      
+      <p class="code">
+        class Math {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;const PI = 3.14;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function square($n) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $n * $n;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo Math::PI; // 3.14
+        <br>
+        echo Math::square(5); // 25
+        <br>
+        <br>
+        // Also used with:
+        <br>
+        parent::methodName();
+        <br>
+        self::property;
+        <br>
+        static::method(); // for late static binding
+      </p>
+      <p class="comment">
+        Scope resolution operator (::).
+        <br>
+        Used to access:
+        <br>
+        Static properties/methods
+        <br>
+        Class constants
+        <br>
+        Inherited members
+      </p>
+      
+      <p class="code">
+        // Creates an instance of a class:
+        <br>
+        $user = new User();
+        <br>
+        <br>
+        // You can even chain it immediately:
+        <br>
+        echo (new User())->greet();
+      </p>
+      <p class="comment">
+        Object instantiation operator (new).
+      </p>
+      
+      <p class="code">
+        if ($user instanceof User) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "It's a User object!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Instanceof opertor checks if an object belongs to a specific class or subclass.
+      </p>
+      
+      <p class="code">
+        $result = @file_get_contents("nonexistent.txt");
+      </p>
+      <p class="comment">
+        Error control operator (@).
+        Suppresses error messages (not recommended for production use).
+        In the example above, even if the file doesn't exist, no warning will be shown.
+        Useful in controlled cases, but generally discouraged because it hides problems.
+      </p>
+
+      <p class="code">
+        $output = `ls -l`;
+        <br>
+        echo $output;
+      </p>
+      <p class="comment">
+        Execution operator (` `)
+        Executes shell commands directly.
+        In this example it runs the ls -l command in the shell.
+        Use carefully, it can pose serious security risks if input is not sanitized.
+      </p>
+
+      <p class="code">
+        echo 1 &lt;=&gt; 2; // -1
+        <br>
+        echo 2 &lt;=&gt; 2; // 0
+        <br>
+        echo 3 &lt;=&gt; 2; // 1
+        <br>
+        <br>
+        // Often used in sorting functions:
+        <br>
+        usort($numbers, fn($a, $b) => $a &lt;=&gt; $b);
+      </p>
+      <p class="comment">
+        Combined comparison operator (&lt;=&gt;), a.k.a. spaceship operator
+        <br>
+        Returns:
+        <br>
+        -1 if left &lt; right
+        <br>
+        0 if equal
+        <br>
+        1 if left &gt; right
+      </p>
     </div>
 
     <div class="block">
