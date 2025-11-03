@@ -6211,7 +6211,144 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Functional Interfaces</h2>
+      <h2 class="title">Functional interfaces</h2>
+
+      <p class="comment">
+        A functional interface is an interface that has exactly one abstract method.
+        It's designed to be implemented with a lambda expression or a method reference.
+        They make Java's functional programming style possible, used everywhere in the Streams API, event handling, and more.
+        They're the bridge between object-oriented and functional programming in Java.
+        They allow lambdas and method references to work seamlessly.
+      </p>
+      
+      <p class="code">
+        @FunctionalInterface
+        <br>
+        interface Greeting {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void sayHello(String name);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class FunctionalInterfaceExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Using a lambda expression to implement the interface
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Greeting greet = (name) -> System.out.println("Hello, " + name + "!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;greet.sayHello("Java");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Hello, Java!
+      </p>
+      <p class="comment">
+        Basic syntax of a functional interface.
+      </p>
+      
+      <p class="code">
+        @FunctionalInterface
+        <br>
+        interface Calculator {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int add(int a, int b);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// int subtract(int a, int b); would cause an error
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The @FunctionalInterface Annotation
+        It's optional, but recommended.
+        It tells the compiler to enforce that the interface has only one abstract method.
+        If you accidentally add more, you'll get a compile-time error.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Interface</th>
+            <th>Abstract Method</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Consumer&lt;T&gt;</code></td>
+            <td><code>void accept(T t)</code></td>
+            <td>Performs an action on a value</td>
+            <td><code>list.forEach(x -&gt; System.out.println(x));</code></td>
+          </tr>
+          <tr>
+            <td><code>Supplier&lt;T&gt;</code></td>
+            <td><code>T get()</code></td>
+            <td>Supplies (returns) a value without input</td>
+            <td><code>Supplier&lt;Double&gt; rand = () -&gt; Math.random();</code></td>
+          </tr>
+          <tr>
+            <td><code>Function&lt;T,R&gt;</code></td>
+            <td><code>R apply(T t)</code></td>
+            <td>Transforms a value from type T to R</td>
+            <td><code>Function&lt;String, Integer&gt; len = s -&gt; s.length();</code></td>
+          </tr>
+          <tr>
+            <td><code>Predicate&lt;T&gt;</code></td>
+            <td><code>boolean test(T t)</code></td>
+            <td>Tests a condition, returns true/false</td>
+            <td><code>Predicate&lt;Integer&gt; even = n -&gt; n % 2 == 0;</code></td>
+          </tr>
+          <tr>
+            <td><code>BiFunction&lt;T,U,R&gt;</code></td>
+            <td><code>R apply(T t, U u)</code></td>
+            <td>Takes two inputs, returns one output</td>
+            <td><code>BiFunction&lt;Integer,Integer,Integer&gt; add = (a,b) -&gt; a + b;</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Java provides many ready-to-use functional interfaces in the java.util.function package. These are the most common ones.</span>
+      
+      <p class="code">
+        import java.util.function.*;
+        <br>
+        <br>
+        public class BuiltInFunctionalExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Predicate&lt;Integer&gt; isEven = n -> n % 2 == 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Function&lt;String, Integer&gt; length = s -> s.length();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Consumer&lt;String&gt; printer = s -> System.out.println("Hello, " + s);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Supplier&lt;Double&gt; randomValue = () -> Math.random();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(isEven.test(4)); // true
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(length.apply("Java")); // 4
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printer.accept("World!"); // Hello, World!
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(randomValue.get()); // e.g., 0.5821
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example for built-in functional interfaces.
+      </p>
     </div>
 
     <div class="block">
@@ -6493,6 +6630,10 @@
       runtime.totalMemory()
       <br>
       runtime.freeMemory();
+    </div>
+
+    <div class="block">
+      <h2 class="title">Shell commands</h2>
     </div>
     
     <div style="width: 100%; text-align: center; margin-top: 50px;">
