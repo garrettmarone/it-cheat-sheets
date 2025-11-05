@@ -6535,6 +6535,132 @@
 
     <div class="block">
       <h2 class="title">Optional class</h2>
+
+      <p class="comment">
+        Optional&lt;T&gt; is a container object introduced in Java 8 that may or may not hold a non-null value.
+        It's Java's way of saying: "This value might be missing, but instead of null, I'll give you a safe wrapper to deal with it."
+      </p>
+
+      <p class="code">
+        Optional&lt;String&gt; opt1 = Optional.of("Hello"); // value present
+        <br>
+        Optional&lt;String&gt; opt2 = Optional.empty(); // no value (empty)
+        <br>
+        Optional&lt;String&gt; opt3 = Optional.ofNullable(null); // may be null or not
+      </p>
+      <p class="comment">
+        You can create an Optional in a few different ways.
+        <br>
+        Optional.of() - throws NullPointerException if the value is null.
+        <br>
+        Optional.ofNullable() - safely creates an empty Optional if the value is null.
+        <br>
+        Optional.empty() - creates an empty Optional directly.
+      </p>
+
+      <p class="code">
+        Optional&lt;String&gt; name = Optional.of("Java");
+        <br>
+        <br>
+        if (name.isPresent()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Value: " + name.get());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This checks if a value is present.
+        Calling .get() directly is discouraged unless you're sure it's present. See the safer alternatives below.
+      </p>
+
+      <p class="code">
+        String result = Optional.ofNullable(null)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.orElse("Default");
+        &nbsp;&nbsp;<br>
+        System.out.println(result); // Default
+      </p>
+      <p class="comment">
+        Provides a default value if the Optional is empty.
+      </p>
+
+      <p class="code">
+        String result = Optional.ofNullable(null)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.orElseGet(() -> "Computed Default");
+      </p>
+      <p class="comment">
+        Like orElse(), but takes a Supplier (a lambda that runs only if needed).
+      </p>
+
+      <p class="code">
+        String value = Optional.ofNullable(null)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.orElseThrow(() -> new IllegalArgumentException("Value missing!"));
+      </p>
+      <p class="comment">
+        Throws an exception if the value is missing.
+      </p>
+
+      <p class="code">
+        Optional&lt;String&gt; name = Optional.of("java");
+        <br>
+        Optional&lt;String&gt; upper = name.map(String::toUpperCase);
+        <br>
+        System.out.println(upper.get()); // JAVA
+      </p>
+      <p class="comment">
+        Transforms the value if present.
+      </p>
+
+      <p class="code">
+        Optional&lt;String&gt; name = Optional.of("Java");
+        <br>
+        Optional&lt;String&gt; upper = name.flatMap(n -> Optional.of(n.toUpperCase()));
+      </p>
+      <p class="comment">
+        flatMap() is used when the function itself returns an Optional.
+      </p>
+
+      <p class="code">
+        Optional&lt;String&gt; name = Optional.of("Java");
+        <br>
+        name = name.filter(n -> n.startsWith("J"));
+        <br>
+        System.out.println(name.isPresent()); // true
+      </p>
+      <p class="comment">
+        filter() keeps the value only if it satisfies a condition.
+      </p>
+
+      <p class="code">
+        // Without Optional:
+        <br>
+        if (person != null && person.getAddress() != null) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return person.getAddress().getCity();
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "Unknown";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // With Optional:
+        <br>
+        String city = Optional.ofNullable(person)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.map(Person::getAddress)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.map(Address::getCity)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;.orElse("Unknown");
+      </p>
+      <p class="comment">
+        This is an example of safe chaining without null checks.
+        No NullPointerException, no messy if checks. It's clean and expressive.
+      </p>
     </div>
 
     <div class="block">
