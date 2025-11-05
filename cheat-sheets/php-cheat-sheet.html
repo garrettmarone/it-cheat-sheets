@@ -4543,6 +4543,268 @@
 
     <div class="block">
       <h2 class="title">Debugging</h2>
+
+      <p class="code">
+        // Enable all errors (for debugging)
+        <br>
+        error_reporting(E_ALL);
+        <br>
+        ini_set('display_errors', 1);
+      </p>
+      <p class="comment">
+        PHP can display or hide errors depending on configuration.
+        The above example shows:
+        <br>
+        Syntax errors
+        <br>
+        Warnings
+        <br>
+        Notices
+        <br>
+        Deprecated functions
+      </p>
+
+      <p class="code">
+        ini_set('log_errors', 1);
+        <br>
+        ini_set('error_log', __DIR__ . '/php_errors.log');
+      </p>
+      <p class="comment">
+        This doesn't display errors, but logs them.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>var_dump($var)</code></td>
+            <td>Shows detailed info about a variable (type + value)</td>
+          </tr>
+          <tr>
+            <td><code>print_r($var)</code></td>
+            <td>Displays human-readable array/object structure</td>
+          </tr>
+          <tr>
+            <td><code>var_export($var)</code></td>
+            <td>Outputs valid PHP code representation</td>
+          </tr>
+          <tr>
+            <td><code>debug_zval_dump($var)</code></td>
+            <td>Shows reference and refcount info (advanced)</td>
+          </tr>
+          <tr>
+            <td><code>gettype($var)</code></td>
+            <td>Returns the variable&rsquo;s type</td>
+          </tr>
+          <tr>
+            <td><code>debug_backtrace()</code></td>
+            <td>Shows the current call stack</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common debugging functions</span>
+
+      <p class="code">
+        $user = ['name' => 'Alice', 'age' => 30];
+        <br>
+        <br>
+        var_dump($user);
+        <br>
+        // Output:
+        <br>
+        array(2) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;["name"]=>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;string(5) "Alice"
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;["age"]=>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int(30)
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        print_r($user);
+        <br>
+        // Output:
+        <br>
+        Array
+        <br>
+        (
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[name] => Alice
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[age] => 30
+        &nbsp;&nbsp;<br>
+        )
+      </p>
+      <p class="comment">
+        An example of common debugging functions.
+      </p>
+
+      <p class="code">
+        echo '&lt;pre&gt;';
+        <br>
+        var_dump($data);
+        <br>
+        echo '&lt;/pre&gt;';
+      </p>
+      <p class="comment">
+        Makes var_dump() easier to read in HTML.
+      </p>
+
+      <p class="code">
+        $data = getUserData();
+        <br>
+        var_dump($data);
+        <br>
+        die("Stopped for debugging...");
+        <br>
+        <br>
+        // Using a shorthand:
+        <br>
+        die(var_dump($data));
+      </p>
+      <p class="comment">
+        Sometimes, you want to stop execution and inspect what's happening.
+      </p>
+
+      <p class="code">
+        function test1() { test2(); }
+        <br>
+        function test2() { debug_print_backtrace(); }
+        <br>
+        <br>
+        test1();
+        <br>
+        <br>
+        // Output:
+        <br>
+        #0 test2() called at [file.php:2]
+        <br>
+        #1 test1() called at [file.php:6]
+      </p>
+      <p class="comment">
+        Shows the stack trace, how PHP reached a certain point in your code.
+      </p>
+
+      <p class="code">
+        error_log("User login failed for ID: $userId");
+        <br>
+        <br>
+        // Or:
+        <br>
+        file_put_contents('debug.log', "Checkpoint reached\n", FILE_APPEND);
+      </p>
+      <p class="comment">
+        Instead of printing to the browser, log messages to a file.
+        Logging is safer and cleaner, especially in production.
+      </p>
+
+      <p class="code">
+        assert($user !== null, 'User should not be null');
+      </p>
+      <p class="comment">
+        If the assertion fails, PHP triggers a warning or an exception (depending on configuration).
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Xdebug</h2>
+
+      <p class="comment">
+        Xdebug is a PHP extension that provides:
+      </p>
+
+      <ul>
+        <li>Step-by-step interactive debugging</li>
+        <li>Detailed stack traces and error messages</li>
+        <li>Code profiling (performance analysis)</li>
+        <li>Code coverage for testing</li>
+        <li>Variable inspection during runtime</li>
+      </ul>
+
+      <p class="comment">
+        It integrates with IDEs.
+      </p>
+
+      <p class="code">
+        zend_extension="xdebug.so"
+        <br>
+        xdebug.mode=debug
+        <br>
+        xdebug.start_with_request=yes
+        <br>
+        xdebug.log="/var/log/xdebug.log"
+        <br>
+        <br>
+        ; IDE connection
+        <br>
+        xdebug.client_host=127.0.0.1
+        <br>
+        xdebug.client_port=9003
+      </p>
+      <p class="comment">
+        After installing it you can enable it in php.ini.
+        The above example is a common setup for IDE debugging.
+        Make sure your IDE listens on port 9003.
+      </p>
+
+      <p class="code">
+        {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"version": "0.2.0",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"configurations": [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;{
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "Listen for Xdebug",
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"type": "php",
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"request": "launch",
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"port": 9003
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;]
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In VS Code, install the official PHP Debug extension (by xdebug.php-debug)
+        and then add the code above to .vscode/launch.json.
+      </p>
+
+      <p class="code">
+        xdebug.mode=profile
+        <br>
+        xdebug.output_dir="/tmp/xdebug_profiles"
+      </p>
+      <p class="comment">
+        This enables profiling.
+        The profiler shows which functions consume the most time and memory.
+        This generates .cachegrind files.
+        <br>
+        You can open them with:
+        <br>
+        QCacheGrind
+        <br>
+        Webgrind
+        <br>
+        Xdebug Profiler Viewer
+        <br>
+        <br>
+        It's a great way to find performance bottlenecks.
+      </p>
     </div>
 
     <div class="block">
