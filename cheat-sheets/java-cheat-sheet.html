@@ -6665,6 +6665,180 @@
 
     <div class="block">
       <h2 class="title">Method references</h2>
+
+      <p class="comment">
+        A method reference is a shorthand way of writing a lambda expression that calls an existing method.
+        It's basically a lambda that just delegates to another method.
+      </p>
+
+      <p class="code">
+        // Without method reference:
+        <br>
+        list.forEach(name -> System.out.println(name));
+        <br>
+        <br>
+        // With method reference:
+        <br>
+        list.forEach(System.out::println);
+      </p>
+      <p class="comment">
+        Both do the exact same thing, but the second one is cleaner.
+      </p>
+
+      <p class="code">
+        import java.util.*;
+        <br>
+        <br>
+        public class StaticMethodReference {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List<Integer> numbers = Arrays.asList(5, 2, 8, 1);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;numbers.sort(Integer::compare); // instead of (a, b) -> Integer.compare(a, b)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(numbers);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Reference to a static method.
+        <br>
+        Basic syntax is:
+        <br>
+        ClassName::staticMethodName
+        <br>
+        In the above example Integer::compare replaces the lambda (a, b) -> Integer.compare(a, b).
+      </p>
+
+      <p class="code">
+        public class InstanceMethodReference {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("Java", "Python", "C++");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Create an instance of a printer
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Printer printer = new Printer();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.forEach(printer::printName); // instead of name -> printer.printName(name)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Printer {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void printName(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Language: " + name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Reference to an instance method of a particular object.
+        <br>
+        Basic syntax is:
+        <br>
+        instance::instanceMethodName
+      </p>
+
+      <p class="code">
+        List<String> names = Arrays.asList("java", "python", "c++");
+        <br>
+        <br>
+        // Instead of (s1, s2) -> s1.compareToIgnoreCase(s2)
+        <br>
+        names.sort(String::compareToIgnoreCase);
+        <br>
+        <br>
+        System.out.println(names);
+      </p>
+      <p class="comment">
+        Reference to an instance method of an arbitrary object of a particular type.
+        <br>
+        Basic syntax is:
+        <br>
+        ClassName::instanceMethodName
+        <br>
+        In this example String::compareToIgnoreCase acts on each pair of String objects.
+      </p>
+
+      <p class="code">
+        import java.util.function.Supplier;
+        <br>
+        <br>
+        public class ConstructorReference {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Supplier<StringBuilder> builderSupplier = StringBuilder::new;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;StringBuilder sb = builderSupplier.get();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;sb.append("Hello, Java!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(sb);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Reference to a constructor.
+        <br>
+        Basic syntax is:
+        <br>
+        ClassName::new
+        <br>
+        In the example above StringBuilder::new replaces a lambda like () -> new StringBuilder();
+      </p>
+
+      <p class="code">
+        import java.util.*;
+        <br>
+        <br>
+        public class StreamMethodReference {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("java", "python", "c++");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.stream()
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.map(String::toUpperCase)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sorted(String::compareTo)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(System.out::println);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        C++
+        <br>
+        JAVA
+        <br>
+        PYTHON
+      </p>
+      <p class="comment">
+        You can combile method references with Streams.
+      </p>
     </div>
 
     <div class="block">
