@@ -4809,6 +4809,161 @@
 
     <div class="block">
       <h2 class="title">Shell commands</h2>
+
+      <p class="code">
+        $lastLine = exec('ls -l', $output, $status);
+        <br>
+        <br>
+        echo "Last line: $lastLine\n";
+        <br>
+        echo "Exit code: $status\n";
+        <br>
+        print_r($output);
+      </p>
+      <p class="comment">
+        exec() executes a command and returns the last line of output.
+        <br>
+        $output - array of each line printed
+        <br>
+        $status - exit code (0 = success)
+      </p>
+
+      <p class="code">
+        $output = shell_exec('date');
+        <br>
+        echo "The server time is: $output";
+      </p>
+      <p class="comment">
+        shell_exec() executes a command and returns the entire output as a string.
+      </p>
+
+      <p class="code">
+        echo "&lt;pre&gt;";
+        <br>
+        system('ls -l');
+        <br>
+        echo "&lt;/pre&gt;";
+      </p>
+      <p class="comment">
+        system() executes a command and outputs it directly to the browser.
+      </p>
+
+      <p class="code">
+        header("Content-Type: image/png");
+        <br>
+        passthru("cat logo.png");
+      </p>
+      <p class="comment">
+        passthru() executes a command and passes raw binary output (for files, binaries).
+        In this example the file is streamed directly to the browser without buffering.
+      </p>
+
+      <p class="code">
+        $descriptorSpec = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;0 => ["pipe", "r"],  // stdin
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;1 => ["pipe", "w"],  // stdout
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;2 => ["pipe", "w"],  // stderr
+        &nbsp;&nbsp;<br>
+        ];
+        <br>
+        <br>
+        $process = proc_open('php -r "echo strtoupper(fgets(STDIN));"', $descriptorSpec, $pipes);
+        <br>
+        <br>
+        if (is_resource($process)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;fwrite($pipes[0], "hello world\n");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;fclose($pipes[0]);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Output: " . stream_get_contents($pipes[1]);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;fclose($pipes[1]);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$returnCode = proc_close($process);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "\nReturn code: $returnCode\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        proc_open() opens a process with full control over input/output pipes.
+        This example sends "hello world" to a PHP subprocess and reads "HELLO WORLD" from its output.
+      </p>
+
+      <p class="code">
+        $handle = popen('python3 -c "import sys; print(sys.stdin.read().upper())"', 'w');
+        <br>
+        <br>
+        if ($handle) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;fwrite($handle, "hello from php");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;pclose($handle);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        popen() starts a command as a process and opens a pipe (a data stream) to it.
+        <br>
+        <br>
+        $command: the shell command to run
+        <br>
+        $mode: "r" to read the command's output, "w" to send input to it
+        <br>
+        <br>
+        It returns a file handle, which you can read/write using normal file functions like fgets(), fwrite(), fclose(), etc.
+        <br>
+        The example above uses popen() to send data to a Python script.
+      </p>
+
+      <p class="code">
+        if (shell_exec("which git")) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Git is available!";
+        &nbsp;&nbsp;<br>
+        } else {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Git not found!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Tests if a command exists.
+      </p>
+
+      <p class="code">
+        $user = $_GET['user'];
+        <br>
+        shell_exec("ls /home/$user");
+      </p>
+      <p class="comment">
+        Never do this! Executing shell commands can expose your system to serious security risks.
+        If $user = ; rm -rf /, it could destroy the server.
+      </p>
+
+      <p class="code">
+        $user = escapeshellarg($_GET['user']);
+        <br>
+        shell_exec("ls /home/$user");
+      </p>
+      <p class="comment">
+        Always sanitize or escape user input.
+      </p>
+
+      <p class="code">
+        // php.ini:
+        <br>
+        disable_functions = exec, system, shell_exec, passthru, popen, proc_open
+      </p>
+      <p class="comment">
+        It's best to disable dangerous functions in production.
+      </p>
     </div>
 
     <div class="block">
