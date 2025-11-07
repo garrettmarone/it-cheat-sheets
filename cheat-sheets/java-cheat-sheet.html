@@ -6693,7 +6693,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;List<Integer> numbers = Arrays.asList(5, 2, 8, 1);
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;Integer&gt; numbers = Arrays.asList(5, 2, 8, 1);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;numbers.sort(Integer::compare); // instead of (a, b) -> Integer.compare(a, b)
@@ -6719,7 +6719,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("Java", "Python", "C++");
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; names = Arrays.asList("Java", "Python", "C++");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;// Create an instance of a printer
@@ -6753,7 +6753,7 @@
       </p>
 
       <p class="code">
-        List<String> names = Arrays.asList("java", "python", "c++");
+        List&lt;String&gt; names = Arrays.asList("java", "python", "c++");
         <br>
         <br>
         // Instead of (s1, s2) -> s1.compareToIgnoreCase(s2)
@@ -6781,7 +6781,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Supplier<StringBuilder> builderSupplier = StringBuilder::new;
+        &nbsp;&nbsp;&nbsp;&nbsp;Supplier&lt;StringBuilder&gt; builderSupplier = StringBuilder::new;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;StringBuilder sb = builderSupplier.get();
@@ -6812,7 +6812,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;List<String> names = Arrays.asList("java", "python", "c++");
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; names = Arrays.asList("java", "python", "c++");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;names.stream()
@@ -6843,6 +6843,109 @@
 
     <div class="block">
       <h2 class="title">var (Java 10+)</h2>
+
+      <p class="code">
+        // Without var:
+        <br>
+        String message = "Hello, Java!";
+        <br>
+        <br>
+        // With var:
+        <br>
+        var message = "Hello, Java!";
+      </p>
+      <p class="comment">
+        var (introduced in Java 10) is a type inference keyword that allows the compiler to automatically determine the variable's type from the context.
+        In this example the compiler infers that message is of type String.
+        <br>
+        Java is still statically typed, the type of the variable doesn't change.
+        After inference, the variable behaves exactly as if you had declared it explicitly.
+      </p>
+
+      <p class="code">
+        var name; // Error! Type cannot be inferred without initialization
+        <br>
+        var name = "Java"; // OK
+      </p>
+      <p class="comment">
+        Variables with var must be initialized immediately.
+      </p>
+
+      <p class="code">
+        class Example {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;var field = 10; // Not allowed
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        var cannot be used for method parameters or fields, it's only for local variables (inside methods, constructors, or blocks).
+      </p>
+
+      <p class="code">
+        var data = null; // Compiler can't infer type
+      </p>
+      <p class="comment">
+        var cannot be used with null directly.
+      </p>
+
+      <p class="code">
+        var num = 42; // int
+        <br>
+        var pi = 3.14; // double
+        <br>
+        var isReady = true; // boolean
+      </p>
+      <p class="comment">
+        Inference with primitives.
+      </p>
+
+      <p class="code">
+        var text = "Hello"; // String
+        <br>
+        var list = new ArrayList&lt;String&gt;(); // ArrayList&lt;String&gt;
+      </p>
+      <p class="comment">
+        Inference with objects.
+      </p>
+
+      <p class="code">
+        var map = new HashMap&lt;String, Integer&gt;();
+        <br>
+        map.put("apple", 3);
+        <br>
+        map.put("banana", 5);
+      </p>
+      <p class="comment">
+        Inference with generics.
+      </p>
+
+      <p class="code">
+        var stream = Files.lines(Path.of("file.txt"));
+        <br>
+        var user = new User("Alice");
+      </p>
+      <p class="comment">
+        Use var to reduce redundancy when the type is obvious.
+      </p>
+
+      <p class="code">
+        for (var entry : map.entrySet()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(entry.getKey() + " -> " + entry.getValue());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Use var to make code cleaner inside loops and streams.
+      </p>
+
+      <p class="code">
+        var data = processInput(); // What type is data?
+      </p>
+      <p class="comment">
+        Don't use var when the inferred type isn't obvious, as it reduces readability in complex code.
+      </p>
     </div>
 
     <div class="block">
