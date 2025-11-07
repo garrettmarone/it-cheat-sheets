@@ -114,7 +114,7 @@
       <p class="code">
         $a = 5;
         <br />
-        $b = 10;  
+        $b = 10;
       </p>
       <p class="comment">
         Every statement ends with a semicolon.
@@ -145,7 +145,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br />
         &nbsp;&nbsp;&lt;/body&gt;
         &nbsp;&nbsp;<br />
-        &lt;/html&gt;  
+        &lt;/html&gt;
       </p>
       <p class="comment">
         PHP is often embedded in HTML files.
@@ -589,7 +589,7 @@
         EOD;
         <br>
         <br>
-        echo $text;  
+        echo $text;
       </p>
       <p class="comment">
         Nowdoc behaves like single-quoted strings, does not parse variables, no escape sequence interpretation (everything is literal).
@@ -979,7 +979,7 @@
         <br>
         $colors2 = ["blue", "yellow"];
         <br>
-        $all = array_merge($colors1, $colors2);        
+        $all = array_merge($colors1, $colors2);      
       </p>
       <p class="comment">
         Merges arrays.
@@ -1089,7 +1089,7 @@
       <p class="code">
         // Form POST input
         <br>
-        $_POST['email'];        
+        $_POST['email'];      
       <p class="comment">
         Example of $_POST.
       </p>
@@ -1097,7 +1097,7 @@
       <p class="code">
         $_SERVER['HTTP_USER_AGENT'];
         <br>
-        $_SERVER['REQUEST_METHOD'];        
+        $_SERVER['REQUEST_METHOD'];      
       </p>
       <p class="comment">
         Example of $_SERVER.
@@ -1106,7 +1106,7 @@
       <p class="code">
         // Upload field named 'myfile'
         <br>
-        $_FILES['myfile']['name'];        
+        $_FILES['myfile']['name'];      
       </p>
       <p class="comment">
         Example of $_FILES.
@@ -1162,7 +1162,7 @@
         }
         <br>
         <br>
-        echo Config::VERSION;      
+        echo Config::VERSION;    
       </p>
       <p class="comment">
         This is an example of a class constant.
@@ -3282,7 +3282,7 @@
         <br>
         session_start();
         <br>
-        session_unset();   // Remove all session variables
+        session_unset(); // Remove all session variables
         <br>
         session_destroy(); // Destroy the session
         <br>
@@ -4338,7 +4338,7 @@
       <p class="code">
         $a = 10;
         <br>
-        $b = &$a;  // $b is a reference to $a
+        $b = &$a;// $b is a reference to $a
         <br>
         $b = 20;
         <br>
@@ -4968,6 +4968,262 @@
 
     <div class="block">
       <h2 class="title">Date & time</h2>
+
+      <p class="code">
+        echo time();
+        <br>
+        // Example output: 1760748000
+      </p>
+      <p class="comment">
+        time() returns the current Unix timestamp (number of seconds since January 1, 1970 UTC).
+      </p>
+
+      <p class="code">
+        echo date("Y-m-d H:i:s");
+        <br>
+        // Example output: 2025-11-02 20:45:31
+      </p>
+      <p class="comment">
+        date() formats a timestamp into a human-readable date/time string.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Meaning</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Y</code></td>
+            <td>4-digit year</td>
+            <td>2025</td>
+          </tr>
+          <tr>
+            <td><code>y</code></td>
+            <td>2-digit year</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td><code>m</code></td>
+            <td>Month (01&ndash;12)</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td><code>d</code></td>
+            <td>Day of the month</td>
+            <td>03</td>
+          </tr>
+          <tr>
+            <td><code>H</code></td>
+            <td>24-hour format</td>
+            <td>22</td>
+          </tr>
+          <tr>
+            <td><code>h</code></td>
+            <td>12-hour format</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td><code>i</code></td>
+            <td>Minutes</td>
+            <td>45</td>
+          </tr>
+          <tr>
+            <td><code>s</code></td>
+            <td>Seconds</td>
+            <td>31</td>
+          </tr>
+          <tr>
+            <td><code>a</code></td>
+            <td>am / pm</td>
+            <td>pm</td>
+          </tr>
+          <tr>
+            <td><code>l</code></td>
+            <td>Full weekday name</td>
+            <td>Monday</td>
+          </tr>
+          <tr>
+            <td><code>D</code></td>
+            <td>Short weekday</td>
+            <td>Mon</td>
+          </tr>
+          <tr>
+            <td><code>F</code></td>
+            <td>Full month name</td>
+            <td>November</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common date format characters</span>
+
+      <p class="code">
+        $timestamp = 1609459200;
+        <br>
+        echo date("Y-m-d H:i:s", $timestamp);
+        <br>
+        // Output: 2021-01-01 00:00:00
+      </p>
+      <p class="comment">
+        You can pass a timestamp as the second parameter to date().
+      </p>
+
+      <p class="code">
+        $timestamp = mktime(14, 30, 0, 12, 25, 2025);
+        <br>
+        echo date("Y-m-d H:i:s", $timestamp);
+        <br>
+        // Output: 2025-12-25 14:30:00
+      </p>
+      <p class="comment">
+        mktime() creates a Unix timestamp from specific date/time components.
+      </p>
+
+      <p class="code">
+        echo strtotime("next Friday");
+        <br>
+        // e.g., 1731033600
+        <br>
+        <br>
+        echo date("Y-m-d", strtotime("tomorrow"));
+        <br>
+        echo date("Y-m-d", strtotime("+1 week"));
+        <br>
+        echo date("Y-m-d", strtotime("last Monday"));
+      </p>
+      <p class="comment">
+        strtotime() parses a human-readable date/time string into a Unix timestamp.
+      </p>
+
+      <p class="code">
+        $date = new DateTime();
+        <br>
+        echo $date->format('Y-m-d H:i:s');
+      </p>
+      <p class="comment">
+        The DateTime class is the recommended way to handle date and time in PHP, especially for anything complex.
+      </p>
+
+      <p class="code">
+        $date = new DateTime('2025-12-25 14:00:00');
+        <br>
+        echo $date->format('l, F j Y g:i A');
+      </p>
+      <p class="comment">
+        Creates a specific date.
+      </p>
+
+      <p class="code">
+        $date->modify('+2 days');
+        <br>
+        echo $date->format('Y-m-d'); // adds two days
+      </p>
+      <p class="comment">
+        Modifies a date.
+      </p>
+
+      <p class="code">
+        $d1 = new DateTime('2025-01-01');
+        <br>
+        $d2 = new DateTime('2025-11-03');
+        <br>
+        <br>
+        if ($d1 &lt; $d2) echo "d1 is earlier";
+      </p>
+      <p class="comment">
+        Compares dates.
+      </p>
+
+      <p class="code">
+        date_default_timezone_set('Europe/London');
+        <br>
+        echo date('Y-m-d H:i:s');
+      </p>
+      <p class="comment">
+        You can set or change the timezone globally or per object.
+        The setting is global (affects all date() and time() calls).
+      </p>
+
+      <p class="code">
+        $date = new DateTime('now', new DateTimeZone('America/New_York'));
+        <br>
+        echo $date->format('Y-m-d H:i:s');
+      </p>
+      <p class="comment">
+        Changes timezone per DateTime object.
+      </p>
+
+      <p class="code">
+        echo date_default_timezone_get();
+      </p>
+      <p class="comment">
+        Gets current timezone.
+      </p>
+
+      <p class="code">
+        $d1 = new DateTime('2025-01-01');
+        <br>
+        $d2 = new DateTime('2025-11-03');
+        <br>
+        <br>
+        $interval = $d1->diff($d2);
+        <br>
+        echo $interval->format('%m months, %d days');
+        <br>
+        // Output: 10 months, 2 days
+      </p>
+      <p class="comment">
+        You can calculate differences between two dates easily with diff().
+      </p>
+
+      <p class="code">
+        $date = new DateTime('2025-11-03');
+        <br>
+        $date->add(new DateInterval('P1M')); // Add 1 month
+        <br>
+        echo $date->format('Y-m-d'); // 2025-12-03
+      </p>
+      <p class="comment">
+        You can use modify() or add() / sub() with DateInterval to add or subtract time.
+        <br>
+        Interval format syntax:
+        <br>
+        P - period, followed by numbers and units:
+        <br>
+        Y - years
+        <br>
+        M - months
+        <br>
+        D - days
+        <br>
+        T - time separator
+        <br>
+        H - hours
+        <br>
+        M - minutes
+        <br>
+        S - seconds
+        <br>
+        Example: "P1Y2M10DT2H30M" = 1 year, 2 months, 10 days, 2 hours, 30 minutes.
+      </p>
+
+      <p class="code">
+        $start = microtime(true);
+        <br>
+        // some process...
+        <br>
+        usleep(100000); // 0.1 sec
+        <br>
+        $end = microtime(true);
+        <br>
+        echo "Elapsed time: " . ($end - $start) . " seconds";
+      </p>
+      <p class="comment">
+        If you need high precision timing (e.g., benchmarking).
+      </p>
     </div>
 
     <div class="block">
