@@ -5460,6 +5460,275 @@
 
     <div class="block">
       <h2 class="title">Generators</h2>
+
+      <p class="comment">
+        A generator is a special kind of function that can yield multiple values over time, instead of returning them all at once.
+        They provide a simple and memory-efficient way to implement iterators, without writing full classes or managing indexes manually.
+        <br>
+        <br>
+        They are basically lazy iterators:
+        <br>
+        They generate values on demand
+        <br>
+        Use almost no memory
+        <br>
+        Are ideal for large datasets, file I/O, or streaming
+      </p>
+      
+      <p class="code">
+        function countToThree() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 1;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 2;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 3;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        foreach (countToThree() as $number) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $number . "\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        1
+        <br>
+        2
+        <br>
+        3
+      </p>
+      <p class="comment">
+        A generator function looks just like a normal function, but instead of using return, it uses yield.
+        When you call a generator function (like countToThree()), it doesn't execute immediately.
+        Instead, it returns a special Generator object that implements the Iterator interface.
+        PHP then executes it step by step inside the foreach loop, resuming at each yield.
+        <br>
+        <br>
+        That's what makes it:
+        <br>
+        Lazy (values produced only when needed)
+        <br>
+        Memory-efficient (no full array in memory)
+        <br>
+        Simple (no class boilerplate)
+      </p>
+      
+      <p class="code">
+        // Traditional way (returns an array):
+        <br>
+        function getNumbers() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$nums = [];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for ($i = 1; $i <= 5; $i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$nums[] = $i;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $nums;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Using a generator:
+        <br>
+        function getNumbers() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;for ($i = 1; $i <= 5; $i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;yield $i;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The traditional way creates a full array in memory.
+        While with the generator now the numbers are produced one at a time.
+        If you have 1,000,000 items, it uses almost no extra memory.
+      </p>
+      
+      <p class="code">
+        function animals() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 'a' => 'Ant';
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 'b' => 'Bat';
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield 'c' => 'Cat';
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        foreach (animals() as $key => $value) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "$key => $value\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        a => Ant
+        <br>
+        b => Bat
+        <br>
+        c => Cat
+      </p>
+      <p class="comment">
+        You can assign both a key and a value.
+      </p>
+      
+      <p class="code">
+        function fruits() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield from ['Apple', 'Banana'];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield from ['Cherry', 'Date'];
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        foreach (fruits() as $fruit) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $fruit . "\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Apple
+        <br>
+        Banana
+        <br>
+        Cherry
+        <br>
+        Date
+      </p>
+      <p class="comment">
+        Use yield from to delegate to another generator or iterable.
+      </p>
+      
+      <p class="code">
+        function sumNumbers($numbers) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$sum = 0;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($numbers as $n) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$sum += $n;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;yield $sum;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $sum;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $gen = sumNumbers([1, 2, 3]);
+        <br>
+        foreach ($gen as $partial) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Partial sum: $partial\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        echo "Final sum: " . $gen->getReturn() . "\n";
+        <br>
+        <br>
+        // Output:
+        <br>
+        Partial sum: 1
+        <br>
+        Partial sum: 3
+        <br>
+        Partial sum: 6
+        <br>
+        Final sum: 6
+      </p>
+      <p class="comment">
+        Generators can also return a final value (since PHP 7).
+      </p>
+      
+      <p class="code">
+        function greeter() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$name = yield "What's your name?";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;yield "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $gen = greeter();
+        <br>
+        echo $gen->current() . "\n"; // "What's your name?"
+        <br>
+        echo $gen->send('Alice') . "\n"; // "Hello, Alice!"
+      </p>
+      <p class="comment">
+        Generators can even receive data.
+        This example shows how generators can act like coroutines, pausing and resuming with data passed in.
+      </p>
+
+      <p class="comment">
+        The object returned by a generator implements the Iterator interface and has extra methods:
+        <br>
+        current() - Returns current yielded value
+        <br>
+        key() - Returns current key
+        <br>
+        next() - Resumes execution until next yield
+        <br>
+        valid() - Checks if generator is still running
+        <br>
+        send($value) - Sends a value into the generator
+        <br>
+        throw($exception) - Throws an exception inside the generator
+        <br>
+        getReturn() - Returns the final value (from return)
+        <br>
+      </p>
+      
+      <p class="code">
+        function readLines($filename) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$handle = fopen($filename, 'r');
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (!$handle) return;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;while (($line = fgets($handle)) !== false) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;yield trim($line);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;fclose($handle);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        foreach (readLines('bigfile.txt') as $line) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $line . "\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is an example of reading a big file efficiently.
+        It reads a 100MB file line-by-line using only a few KB of memory.
+      </p>
     </div>
 
     <div class="block">
