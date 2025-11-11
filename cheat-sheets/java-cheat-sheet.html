@@ -8026,6 +8026,359 @@
 
     <div class="block">
       <h2 class="title">Generics</h2>
+
+      <p class="comment">
+        Generics let you create classes, interfaces, and methods that can work with any type, while still maintaining type safety.
+        They were introduced in Java 5 to eliminate the need for casting and to catch type errors at compile time.
+      </p>
+
+      <p class="code">
+        // Without generics:
+        <br>
+        import java.util.*;
+        <br>
+        <br>
+        public class NoGenericsExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List list = new ArrayList(); // raw type
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;list.add("Java");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;list.add(42);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Needs casting and may throw ClassCastException
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;String text = (String) list.get(1); // Runtime error
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // With generics:
+        <br>
+        import java.util.*;
+        <br>
+        <br>
+        public class GenericsExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.add("Java");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;names.add("Python");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;String name = names.get(0); // No casting needed
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        The first example, without generics, compiles but crashes at runtime because "Java" and 42 are mixed types.
+        In the second example, with generics, the compiler enforces that only Strings can be added to the list.
+        If you try names.add(42); it won't even compile.
+      </p>
+
+      <p class="code">
+        class Box&lt;T&gt; { // T is a type parameter
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private T value;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void set(T value) { this.value = value; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public T get() { return value; }
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class GenericClassExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Box&lt;String&gt; stringBox = new Box&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;stringBox.set("Hello");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(stringBox.get());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Box&lt;Integer&gt; intBox = new Box&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;intBox.set(100);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(intBox.get());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can define your own generic class like this.
+        In this example T can be any type, String, Integer, custom class, etc.
+      </p>
+
+      <p class="code">
+        public class GenericMethodExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static &lt;T&gt; void printTwice(T value) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(value);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(value);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printTwice("Hi!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printTwice(123);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printTwice(3.14);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can also make methods generic, even inside non-generic classes.
+        In this example the method automatically infers the type of T.
+      </p>
+
+      <p class="code">
+        class Calculator&lt;T extends Number&gt; {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public double add(T a, T b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a.doubleValue() + b.doubleValue();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Invalid:
+        <br>
+        Calculator&lt;String&gt; c2 = new Calculator&lt;&gt;(); // Error: String not a Number
+        <br>
+        <br>
+        // Valid:
+        <br>
+        Calculator&lt;Integer&gt; c1 = new Calculator&lt;&gt;();
+        <br>
+        System.out.println(c1.add(3, 5));
+      </p>
+      <p class="comment">
+        You can restrict generic types using bounds.
+      </p>
+
+      <p class="code">
+        import java.util.*;
+        <br>
+        <br>
+        public class WildcardExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static void printList(List&lt;?&gt; list) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;for (Object o : list)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(o);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; names = Arrays.asList("Java", "Python");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;List&lt;Integer&gt; numbers = Arrays.asList(1, 2, 3);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printList(names);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printList(numbers);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Wildcards are used when you want flexibility in what type a method accepts.
+        <br>
+        ? - Any type
+        <br>
+        ? extends T - Any subtype of T
+        <br>
+        ? super T - Any supertype of T
+      </p>
+
+      <p class="code">
+        public class ApiExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Response&lt;User&gt; userResponse = new Response&lt;&gt;(true, "User fetched", new User("Alice"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Response&lt;Product&gt; productResponse = new Response&lt;&gt;(true, "Product fetched", new Product("Laptop"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(userResponse.getMessage() + ": " + userResponse.getData());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(productResponse.getMessage() + ": " + productResponse.getData());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Response&lt;T&gt; {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private boolean success;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String message;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private T data;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Response(boolean success, String message, T data) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.success = success;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.message = message;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.data = data;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public boolean isSuccess() { return success; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String getMessage() { return message; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public T getData() { return data; }
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public User(String name) { this.name = name; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String toString() { return name; }
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Product {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String title;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Product(String title) { this.title = title; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String toString() { return title; }
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This example shows a backend that sends data to clients.
+        Different API endpoints return different types; User, Product, Order, etc.
+        Instead of writing a different Response class for each one, you can use a generic type parameter.
+        <br>
+        In this example Response&lt;T&gt; adapts to any data type; User, Product, etc. so you get compile-time type safety, no casting, no runtime type errors.
+      </p>
+
+      <p class="code">
+        import java.util.*;
+        <br>
+        <br>
+        public class RepositoryExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Repository&lt;User&gt; userRepo = new Repository&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;userRepo.save(new User("Alice"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;userRepo.save(new User("Bob"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Repository&lt;Product&gt; productRepo = new Repository&lt;&gt;();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;productRepo.save(new Product("Laptop"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;productRepo.save(new Product("Phone"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Users: " + userRepo.findAll());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Products: " + productRepo.findAll());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Repository&lt;T&gt; {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private List&lt;T&gt; items = new ArrayList&lt;&gt;();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void save(T item) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;items.add(item);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(item + " saved!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public List&lt;T&gt; findAll() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return items;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public User(String name) { this.name = name; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String toString() { return "User(" + name + ")"; }
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        class Product {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String title;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Product(String title) { this.title = title; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String toString() { return "Product(" + title + ")"; }
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Let's say you want to manage data for multiple entities (User, Product, etc.) with one reusable repository.
+        <br>
+        In the example above you can reuse Repository&lt;T&gt; for any data type, and you get compile-time safety, a Repository&lt;User&gt; can't accidentally store a Product.
+      </p>
     </div>
 
     <div class="block">
