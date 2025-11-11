@@ -5227,11 +5227,235 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Traversables</h2>
-    </div>
-
-    <div class="block">
       <h2 class="title">Iterators</h2>
+
+      <p class="comment">
+        When you implement the Iterator interface, you must define 5 methods that tell PHP how to iterate:
+        <br>
+        <br>
+        current() - Returns the current element value
+        <br>
+        key() - Returns the current key/index
+        <br>
+        next() - Moves to the next element
+        <br>
+        rewind() - Rewinds the iterator to the first element
+        <br>
+        valid() - Checks if the current position is valid
+      </p>
+
+      <p class="comment">
+        When you write:
+        <br>
+        foreach ($nums as $key => $value)
+        <br>
+        <br>
+        PHP internally executes this flow:
+        <br>
+        $nums->rewind()
+        <br>
+        While $nums->valid() is true:
+        <br>
+        $key = $nums->key()
+        <br>
+        $value = $nums->current()
+        <br>
+        loop body executes
+        <br>
+        $nums->next()
+        <br>
+        This pattern makes iterators extremely flexible for custom data structures.
+      </p>
+
+      <p class="code">
+        class Numbers implements Iterator {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $numbers = [10, 20, 30];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $index = 0;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function current() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this->numbers[$this->index];
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function key() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this->index;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function next() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->index++;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function rewind() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->index = 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function valid() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return isset($this->numbers[$this->index]);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $nums = new Numbers();
+        <br>
+        <br>
+        foreach ($nums as $key => $num) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Key: $key, Value: $num\n";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Key: 0, Value: 10
+        <br>
+        Key: 1, Value: 20
+        <br>
+        Key: 2, Value: 30
+      </p>
+      <p class="comment">
+        An example of a custom iterator.
+      </p>
+
+      <p class="comment">
+        PHP's SPL (Standard PHP Library) provides a rich set of ready-to-use iterators:
+        <br>
+        ArrayIterator - Wraps arrays so they behave like objects
+        <br>
+        DirectoryIterator - Iterates over files in a directory
+        <br>
+        RecursiveIteratorIterator - Loops through nested structures
+        <br>
+        FilterIterator - Filters items dynamically during iteration
+        <br>
+        LimitIterator - Limits results to a subset
+        <br>
+        CachingIterator - Caches results of another iterator
+        <br>
+        EmptyIterator - An iterator that has no elements
+        <br>
+        CallbackFilterIterator - Filters using a callback function
+      </p>
+
+      <p class="code">
+        $dir = new DirectoryIterator('.');
+        <br>
+        <br>
+        foreach ($dir as $file) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (!$file->isDot()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $file->getFilename() . "\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of DirectoryIterator.
+        This example lists all files in the current directory.
+      </p>
+
+      <p class="code">
+        class PhpFileFilter extends FilterIterator {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function accept() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this->current()->getExtension() === 'php';
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $dir = new DirectoryIterator('.');
+        <br>
+        $phpFiles = new PhpFileFilter($dir);
+        <br>
+        <br>
+        foreach ($phpFiles as $file) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $file->getFilename() . "\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of FilterIterator.
+        This only lists .php files.
+      </p>
+
+      <p class="code">
+        $dir = new RecursiveDirectoryIterator('.');
+        <br>
+        $it  = new RecursiveIteratorIterator($dir);
+        <br>
+        <br>
+        foreach ($it as $file) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $file->getPathname() . "\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can use RecursiveIterator to loop through nested data structures or directories.
+        This example lists all files and subdirectory contents recursively.
+      </p>
+
+      <p class="code">
+        class Team implements IteratorAggregate {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private $members = ['Alice', 'Bob', 'Charlie'];
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function getIterator() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return new ArrayIterator($this->members);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $team = new Team();
+        <br>
+        <br>
+        foreach ($team as $member) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $member . "\n";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Instead of implementing all 5 methods yourself, you can use IteratorAggregate, which only needs one method.
+        This way it's much simpler, the heavy lifting is done by ArrayIterator.
+      </p>
+
+      <p class="comment">
+        Iterators are useful when:
+      </p>
+      <ul>
+        <li>You need lazy loading (don't load all data at once)</li>
+        <li>You want custom iteration logic (e.g., skipping items)</li>
+        <li>You work with streams or large data sets</li>
+        <li>You want consistent APIs (e.g., in frameworks like Laravel or Symfony)</li>
+      </ul>
     </div>
 
     <div class="block">
