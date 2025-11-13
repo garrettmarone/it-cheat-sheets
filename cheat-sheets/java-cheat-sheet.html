@@ -8383,6 +8383,322 @@
 
     <div class="block">
       <h2 class="title">Annotations</h2>
+
+      <p class="code">
+        @Override
+        <br>
+        public String toString() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "Hello!";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An annotation is a kind of metadata, information about your code that doesn't change what the code does directly, but can be used by the compiler, tools, or frameworks at compile-time or runtime.
+        <br>
+        They start with an @ symbol and they are used to:
+        <br>
+        Give information to the compiler (@Override, @Deprecated)
+        <br>
+        Provide configuration for frameworks (like Spring's @RestController)
+        <br>
+        Help runtime processing (reflection)
+        <br>
+        Reduce boilerplate code (e.g., Lombok's @Getter, @Builder)
+        <br>
+        <br>
+        In this example @Override tells the compiler "This method overrides a superclass method."
+        If it doesn't then the compiler gives an error.
+      </p>
+
+      <p class="comment">
+        Common built-in annotations:
+        <br>
+        @Override - Ensures the method overrides a superclass method
+        <br>
+        @Deprecated - Marks a method or class as outdated
+        <br>
+        @SuppressWarnings - Tells the compiler to ignore certain warnings
+        <br>
+        @FunctionalInterface - Ensures an interface has exactly one abstract method
+        <br>
+        @SafeVarargs - Suppresses warnings for generic varargs methods
+      </p>
+
+      <p class="code">
+        // Creating custom annotations:
+        <br>
+        import java.lang.annotation.*;
+        <br>
+        <br>
+        @Retention(RetentionPolicy.RUNTIME)
+        <br>
+        @Target(ElementType.METHOD)
+        <br>
+        public @interface RunNow {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;int times() default 1; // optional element with default value
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Using custom annotations:
+        <br>
+        public class MyService {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@RunNow(times = 3)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void doSomething() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Running something...");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Processing custom annotations (via Reflection):
+        <br>
+        import java.lang.reflect.*;
+        <br>
+        <br>
+        public class AnnotationProcessor {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) throws Exception {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;MyService service = new MyService();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;for (Method method : service.getClass().getDeclaredMethods()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (method.isAnnotationPresent(RunNow.class)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RunNow annotation = method.getAnnotation(RunNow.class);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i < annotation.times(); i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method.invoke(service); // call annotated method
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Running something...
+        <br>
+        Running something...
+        <br>
+        Running something...
+      </p>
+      <p class="comment">
+        You can define your own annotations using @interface.
+        <br>
+        @Retention - how long the annotation is kept (SOURCE, CLASS, or RUNTIME)
+        <br>
+        @Target - where it can be used (METHOD, FIELD, TYPE, etc.)
+        <br>
+        Elements inside define configurable parameters (like times)
+        <br>
+        In this example the annotation controls behavior at runtime, this is the foundation of what frameworks like Spring and JUnit do behind the scenes.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Policy</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SOURCE</code></td>
+            <td>Discarded during compilation</td>
+            <td>Used by tools like Lombok</td>
+          </tr>
+          <tr>
+            <td><code>CLASS</code></td>
+            <td>Present in class file, not at runtime</td>
+            <td>Default</td>
+          </tr>
+          <tr>
+            <td><code>RUNTIME</code></td>
+            <td>Available via reflection at runtime</td>
+            <td>Used in Spring, JUnit, etc.</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Retention policy options</span>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>TYPE</code></td>
+            <td>Class, interface, enum</td>
+          </tr>
+          <tr>
+            <td><code>METHOD</code></td>
+            <td>Method</td>
+          </tr>
+          <tr>
+            <td><code>FIELD</code></td>
+            <td>Field or property</td>
+          </tr>
+          <tr>
+            <td><code>PARAMETER</code></td>
+            <td>Method parameter</td>
+          </tr>
+          <tr>
+            <td><code>CONSTRUCTOR</code></td>
+            <td>Constructor</td>
+          </tr>
+          <tr>
+            <td><code>LOCAL_VARIABLE</code></td>
+            <td>Local variable</td>
+          </tr>
+          <tr>
+            <td><code>ANNOTATION_TYPE</code></td>
+            <td>Another annotation</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Target options</span>
+
+      <p class="code">
+        // Define the custom annotation
+        <br>
+        import java.lang.annotation.*;
+        <br>
+        <br>
+        @Retention(RetentionPolicy.RUNTIME) // keep at runtime so reflection can see it
+        <br>
+        @Target(ElementType.METHOD) // can only be used on methods
+        <br>
+        public @interface Test {
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Create a class with some "tests"
+        <br>
+        public class MyTests {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void testAddition() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int result = 2 + 3;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (result == 5) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("testAddition PASSED");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("testAddition FAILED");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void testDivision() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int result = 10 / 2;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (result == 5) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("testDivision PASSED");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} else {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("testDivision FAILED");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Not annotated, should not be executed automatically
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void helperMethod() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Helper method (not a test)");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Create the test runner (the framework)
+        <br>
+        import java.lang.reflect.Method;
+        <br>
+        <br>
+        public class TestRunner {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) throws Exception {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;MyTests testClass = new MyTests();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Loop through all declared methods
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;for (Method method : MyTests.class.getDeclaredMethods()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Check if method has the @Test annotation
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (method.isAnnotationPresent(Test.class)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Running: " + method.getName());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method.invoke(testClass);  // run the test
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Running: testAddition
+        <br>
+        testAddition PASSED
+        <br>
+        Running: testDivision
+        <br>
+        testDivision PASSED
+      </p>
+      <p class="comment">
+        In this example we build a mini JUnit-style framework using annotations.
+        <br>
+        First we make our own @Test annotation that marks methods to be automatically executed.
+        <br>
+        Then we mark some methods with @Test and some without, just like in real tests.
+        <br>
+        Then we scan the class, find all methods annotated with @Test, and run them automatically. This is where reflection comes in.
+      </p>
     </div>
 
     <div class="block">
@@ -8425,7 +8741,7 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Dates</h2>
+      <h2 class="title">Date & time</h2>
     </div>
 
     <div class="block">
