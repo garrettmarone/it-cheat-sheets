@@ -5733,6 +5733,380 @@
 
     <div class="block">
       <h2 class="title">Composer & autoloading</h2>
+
+      <p class="comment">
+        Composer is PHP's dependency manager, similar to:
+        <br>
+        npm for Node.js
+        <br>
+        pip for Python
+        <br>
+        maven for Java
+        <br>
+        <br>
+        It allows to:
+        <br>
+        Download and manage third-party libraries
+        <br>
+        Automatically handle dependencies
+        <br>
+        Generate an autoloader for classes
+      </p>
+
+      <p class="code">
+        # On Linux/macOS:
+        <br>
+        curl -sS https://getcomposer.org/installer | php
+        <br>
+        sudo mv composer.phar /usr/local/bin/composer
+        <br>
+        <br>
+        # On Windows:
+        <br>
+        # Download installer from https://getcomposer.org/download/
+        <br>
+        <br>
+        # Once installed, check:
+        <br>
+        composer --version
+      </p>
+      <p class="comment">
+        You can install it globally.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>composer init</code></td>
+            <td>Create new composer.json</td>
+          </tr>
+          <tr>
+            <td><code>composer install</code></td>
+            <td>Install dependencies</td>
+          </tr>
+          <tr>
+            <td><code>composer update</code></td>
+            <td>Update dependencies</td>
+          </tr>
+          <tr>
+            <td><code>composer require package/name</code></td>
+            <td>Add new dependency</td>
+          </tr>
+          <tr>
+            <td><code>composer remove package/name</code></td>
+            <td>Remove a dependency</td>
+          </tr>
+          <tr>
+            <td><code>composer dump-autoload</code></td>
+            <td>Rebuild autoloader</td>
+          </tr>
+          <tr>
+            <td><code>composer show</code></td>
+            <td>List installed packages</td>
+          </tr>
+          <tr>
+            <td><code>composer outdated</code></td>
+            <td>Show packages with newer versions</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common composer commands</span>
+
+      <p class="code">
+        composer init
+      </p>
+      <p class="comment">
+        To start using Composer in a project you need to initialize it first.
+        This creates a composer.json file, the heart of every Composer project.
+        <br>
+        It will guide you through settings such as:
+        <br>
+        Project name
+        <br>
+        Description
+        <br>
+        Author
+        <br>
+        License
+        <br>
+        Dependencies
+      </p>
+
+      <p class="code">
+        {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"name": "myapp/demo",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"description": "My PHP demo project",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"require": {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"monolog/monolog": "^3.0"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;},
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"autoload": {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"psr-4": {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"MyApp\\": "src/"
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of a composer.json file.
+        <br>
+        This:
+        <br>
+        Installs the logging library Monolog
+        <br>
+        Defines PSR-4 autoloading for the namespace MyApp\
+        <br>
+        Maps that namespace to your local folder src/
+      </p>
+
+      <p class="code">
+        composer install
+      </p>
+      <p class="comment">
+        This installs dependencies and creates:
+        <br>
+        A vendor/ directory (where all libraries go)
+        <br>
+        An auto-generated file: vendor/autoload.php
+        <br>
+        A composer.lock file (locks dependency versions)
+      </p>
+
+      <p class="code">
+        // Structure of code:
+        <br>
+        project/
+        <br>
+        │
+        <br>
+        ├── src/
+        <br>
+        │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Utils/
+        <br>
+        │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Helper.php
+        <br>
+        │
+        <br>
+        ├── vendor/
+        <br>
+        │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── autoload.php
+        <br>
+        │
+        <br>
+        └── composer.json
+        <br>
+        └── index.php
+        <br>
+        <br>
+        // src/Utils/Helper.php:
+        <br>
+        <?php
+        <br>
+        namespace MyApp\Utils;
+        <br>
+        <br>
+        class Helper {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static function greet($name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, $name!";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // index.php:
+        <br>
+        <?php
+        <br>
+        require 'vendor/autoload.php';
+        <br>
+        <br>
+        use MyApp\Utils\Helper;
+        <br>
+        <br>
+        echo Helper::greet('Alice');
+        <br>
+        <br>
+        // Output:
+        <br>
+        Hello, Alice!
+      </p>
+      <p class="comment">
+        Autoloading lets PHP load classes automatically when you use them.
+        No need for dozens of require or include statements as Composer handles it automatically using PSR-4 autoloading rules.
+      </p>
+
+      <p class="code">
+        // A class like:
+        <br>
+        namespace App\Models;
+        <br>
+        class User {}
+        <br>
+        <br>
+        // Should live in:
+        <br>
+        app/Models/User.php
+      </p>
+      <p class="comment">
+        PSR-4 (PHP Standard Recommendation 4) defines how file paths map to namespaces:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Namespace</th>
+            <th>Folder Path</th>
+            <th>Example File</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>MyApp\</code></td>
+            <td><code>src/</code></td>
+            <td><code>src/Utils/Helper.php</code></td>
+          </tr>
+          <tr>
+            <td><code>App\Models\</code></td>
+            <td><code>app/Models/</code></td>
+            <td><code>app/Models/User.php</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="code">
+        spl_autoload_register(function($class) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$file = __DIR__ . '/' . str_replace('\\', '/', $class) . '.php';
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (file_exists($file)) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;require $file;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        });
+      </p>
+      <p class="comment">
+        You can also define custom autoloaders manually if not using Composer.
+        This automatically converts a namespace path (like App\Models\User) into a real file path (App/Models/User.php).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>psr-4</strong></td>
+            <td>Modern standard, maps namespaces to directories</td>
+            <td><code>"MyApp\\": "src/"</code></td>
+          </tr>
+          <tr>
+            <td><strong>psr-0</strong></td>
+            <td>Older version (deprecated)</td>
+            <td><code>"MyApp_": "src/"</code></td>
+          </tr>
+          <tr>
+            <td><strong>classmap</strong></td>
+            <td>Scans directories for all classes</td>
+            <td><code>"classmap": ["models/", "lib/"]</code></td>
+          </tr>
+          <tr>
+            <td><strong>files</strong></td>
+            <td>Loads specific files directly</td>
+            <td><code>"files": ["src/helpers.php"]</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Composer supports several autoloading strategies.</span>
+
+      <p class="code">
+        "autoload": {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"psr-4": { "MyApp\\": "src/" },
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"files": [ "src/helpers.php" ]
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Then run:
+        <br>
+        composer dump-autoload
+      </p>
+      <p class="comment">
+        This is an example of setting ap autoloading.
+        This regenerates the autoloader file.
+      </p>
+
+      <p class="code">
+        composer update
+      </p>
+      <p class="comment">
+        Updates every dependency.
+      </p>
+
+      <p class="code">
+        composer update monolog/monolog
+      </p>
+      <p class="comment">
+        Updates a specific package.
+      </p>
+
+      <p class="code">
+        // Install Monolog (popular logging library):
+        <br>
+        composer require monolog/monolog
+        <br>
+        <br>
+        // index.php:
+        <br>
+        require 'vendor/autoload.php';
+        <br>
+        <br>
+        use Monolog\Logger;
+        <br>
+        use Monolog\Handler\StreamHandler;
+        <br>
+        <br>
+        $log = new Logger('app');
+        <br>
+        $log->pushHandler(new StreamHandler('app.log', Logger::INFO));
+        <br>
+        <br>
+        $log->info('Application started.');
+        <br>
+        <br>
+        // Creates a log file app.log with a line like:
+        <br>
+        [2025-11-03T14:05:10.123456+00:00] app.INFO: Application started.
+      </p>
+      <p class="comment">
+        An example of installing a third party library.
+      </p>
     </div>
 
     <div class="block">
@@ -5778,6 +6152,12 @@
 
     <div class="block">
       <h2 class="title">Output buffering control</h2>
+    </div>
+
+    <div class="block">
+      <h2 class="title">Testing</h2>
+
+      PHPUnit
     </div>
 
     <div style="width: 100%; text-align: center; margin-top: 50px;">
