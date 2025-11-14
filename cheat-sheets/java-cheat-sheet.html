@@ -8703,6 +8703,192 @@
 
     <div class="block">
       <h2 class="title">Reflection</h2>
+
+      <p class="comment">
+        Reflection in Java is a mechanism that allows a program to inspect and manipulate classes, methods, fields, and constructors at runtime, even if you don't know their names at compile time.
+        <br>
+        <br>
+        Useful to:
+        <br>
+        Discover class names, fields, and methods dynamically.
+        <br>
+        Access private fields or methods (carefully).
+        <br>
+        Instantiate objects and invoke methods at runtime.
+        <br>
+        Build frameworks like Spring, JUnit, Hibernate, etc.
+      </p>
+
+      <p class="code">
+        import java.lang.reflect.*;
+        <br>
+        <br>
+        public class ReflectionExample {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Load the class dynamically by name
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Class&lt;?&gt; clazz = Class.forName("java.util.ArrayList");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Class Name: " + clazz.getName());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Methods:");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// List all declared methods
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (Method method : clazz.getDeclaredMethods()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("  " + method.getName());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (ClassNotFoundException e) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In this example we are inspecting a class at runtime.
+        <br>
+        Class.forName("java.util.ArrayList") loads the class at runtime.
+        <br>
+        clazz.getDeclaredMethods() returns all methods (including private ones).
+        <br>
+        <br>
+        You can use similar calls for:
+        <br>
+        clazz.getDeclaredFields()
+        <br>
+        clazz.getDeclaredConstructors()
+        <br>
+      </p>
+
+      <p class="code">
+        import java.lang.reflect.*;
+        <br>
+        <br>
+        class Person {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Person(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private void sayHello() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hello, my name is " + name);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class ReflectAccess {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) throws Exception {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Class&lt;?&gt; clazz = Person.class;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Create a new instance
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Constructor&lt;?&gt; constructor = clazz.getConstructor(String.class);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Object person = constructor.newInstance("Alice");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Access private field
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Field field = clazz.getDeclaredField("name");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;field.setAccessible(true);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;field.set(person, "Bob"); // Change name to "Bob"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Invoke private method
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Method method = clazz.getDeclaredMethod("sayHello");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;method.setAccessible(true);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;method.invoke(person); // Prints: Hello, my name is Bob
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This example demonstrates creating and modifying objects at runtime.
+        <br>
+        Reflection can bypass access control using setAccessible(true).
+        <br>
+        You can create objects, modify private fields, and invoke private methods, things that are normally impossible directly.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Class / Interface</th>
+            <th>Method</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Class</code></td>
+            <td><code>getDeclaredMethods()</code></td>
+            <td>Returns all methods declared in the class</td>
+          </tr>
+          <tr>
+            <td><code>Class</code></td>
+            <td><code>getDeclaredFields()</code></td>
+            <td>Returns all fields</td>
+          </tr>
+          <tr>
+            <td><code>Class</code></td>
+            <td><code>getConstructors()</code></td>
+            <td>Returns all public constructors</td>
+          </tr>
+          <tr>
+            <td><code>Class</code></td>
+            <td><code>newInstance()</code></td>
+            <td>Creates a new instance (deprecated in favor of <code>Constructor.newInstance()</code>)</td>
+          </tr>
+          <tr>
+            <td><code>Field</code></td>
+            <td><code>get()</code> / <code>set()</code></td>
+            <td>Gets or sets a field&rsquo;s value</td>
+          </tr>
+          <tr>
+            <td><code>Method</code></td>
+            <td><code>invoke()</code></td>
+            <td>Calls a method dynamically</td>
+          </tr>
+          <tr>
+            <td><code>AccessibleObject</code></td>
+            <td><code>setAccessible(true)</code></td>
+            <td>Allows access to private members</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common reflection methods</span>
     </div>
 
     <div class="block">
