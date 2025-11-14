@@ -5916,7 +5916,7 @@
         <br>
         // src/Utils/Helper.php:
         <br>
-        <?php
+        &lt;?php
         <br>
         namespace MyApp\Utils;
         <br>
@@ -5934,7 +5934,7 @@
         <br>
         // index.php:
         <br>
-        <?php
+        &lt;?php
         <br>
         require 'vendor/autoload.php';
         <br>
@@ -6111,6 +6111,286 @@
 
     <div class="block">
       <h2 class="title">Type declarations</h2>
+
+      <p class="code">
+        function greet(string $name, int $age) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Hello $name, you are $age years old.";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        greet("Alice", 25); // OK
+        <br>
+        greet(123, "Bob"); // TypeError
+      </p>
+      <p class="comment">
+        Type declarations tell PHP what type of data a function expects or returns.
+        They make the code more reliable and easier to debug.
+        Introduced gradually from PHP 5 - 8, they now support scalars, objects, arrays, unions, nullables, and more.
+        PHP throws a TypeError if types don't match.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>int</code></td>
+            <td>Integer</td>
+            <td><code>42</code></td>
+          </tr>
+          <tr>
+            <td><code>float</code></td>
+            <td>Floating point number</td>
+            <td><code>3.14</code></td>
+          </tr>
+          <tr>
+            <td><code>string</code></td>
+            <td>Text</td>
+            <td><code>"hello"</code></td>
+          </tr>
+          <tr>
+            <td><code>bool</code></td>
+            <td>Boolean</td>
+            <td><code>true</code> / <code>false</code></td>
+          </tr>
+          <tr>
+            <td><code>array</code></td>
+            <td>Array</td>
+            <td><code>[1, 2, 3]</code></td>
+          </tr>
+          <tr>
+            <td><code>object</code></td>
+            <td>Any object</td>
+            <td><code>new MyClass()</code></td>
+          </tr>
+          <tr>
+            <td><code>callable</code></td>
+            <td>Function or method callable</td>
+            <td><code>'strlen'</code>, <code>[obj, 'method']</code></td>
+          </tr>
+          <tr>
+            <td><code>iterable</code></td>
+            <td>Arrays or Traversable objects</td>
+            <td><code>foreach ($x as $item)</code></td>
+          </tr>
+          <tr>
+            <td><code>mixed</code></td>
+            <td>Accepts any type</td>
+            <td>PHP 8+</td>
+          </tr>
+          <tr>
+            <td><code>null</code></td>
+            <td>Null value</td>
+            <td>PHP 8.2+ (for union or standalone)</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common type declarations</span>
+
+      <p class="code">
+        function add(int $a, int $b): int {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $a + $b;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo add(3, 4); // 7
+      </p>
+      <p class="comment">
+        You can also specify the type a function should return.
+        In this example if the function returns something else (like a string), PHP throws a TypeError.
+      </p>
+
+      <p class="code">
+        class User {}
+        <br>
+        class Admin extends User {}
+        <br>
+        <br>
+        function getUserInfo(User $user) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "User info retrieved.";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        getUserInfo(new User()); // OK
+        <br>
+        getUserInfo(new Admin()); // (subtype OK)
+        <br>
+        getUserInfo("Not a user"); // TypeError
+      </p>
+      <p class="comment">
+        You can also require a function parameter to be an object of a certain class or to implement an interface.
+        This supports polymorphism as subclasses are allowed.
+      </p>
+
+      <p class="code">
+        function greet(?string $name) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if ($name) echo "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;else echo "Hello, stranger!";
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        greet("Alice"); // Hello, Alice!
+        <br>
+        greet(null); // Hello, stranger!
+      </p>
+      <p class="comment">
+        Nullable types allow either a specific type or null.
+        Just prefix the type with a question mark (?).
+      </p>
+
+      <p class="code">
+        function formatId(int|string $id): string {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "ID: " . $id;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        echo formatId(123); // ID: 123
+        <br>
+        echo formatId("ABC"); // ID: ABC
+      </p>
+      <p class="comment">
+        Union types (PHP 8+) allow multiple types by using the pipe (|) character.
+        This replaces PHPDoc-like comments with real type safety.
+      </p>
+
+      <p class="code">
+        interface Logger { public function log($msg); }
+        <br>
+        interface Storable { public function save(); }
+        <br>
+        <br>
+        class DataHandler implements Logger, Storable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function log($msg) {}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function save() {}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        function process(Logger&Storable $obj) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$obj->log("Processing...");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$obj->save();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        process(new DataHandler()); // Works
+      </p>
+      <p class="comment">
+        Intersection types (PHP 8.1+) require that a value implements multiple interfaces at the same time.
+        In this example the object must implement both interfaces.
+      </p>
+
+      <p class="code">
+        function debugValue(mixed $value): void {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;var_dump($value);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        debugValue("Hello");
+        <br>
+        debugValue(42);
+        <br>
+        debugValue(null);
+      </p>
+      <p class="comment">
+        The mixed type (PHP 8+) means "accept anything", including null.
+        It's the default for untyped parameters, but using it explicitly improves clarity.
+      </p>
+
+      <p class="code">
+        function logMessage(string $msg): void {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $msg;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Use void when a function doesn't return anything.
+        Trying to return a value will cause a TypeError.
+      </p>
+
+      <p class="code">
+        function fatal(string $msg): never {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;throw new Exception($msg);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        fatal("Something went wrong!");
+      </p>
+      <p class="comment">
+        The never type (PHP 8.1+) is used for functions that never return, because they either throw an exception or exit the script.
+        It helps static analyzers understand code flow.
+      </p>
+
+      <p class="code">
+        &lt;?php
+        <br>
+        declare(strict_types=1);
+        <br>
+        <br>
+        function multiply(int $a, int $b): int {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $a * $b;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        multiply(3, 4); // OK
+        <br>
+        multiply("3", 4); // TypeError (strict mode)
+      </p>
+      <p class="comment">
+        By default, PHP performs weak typing.
+        It may auto-convert values (e.g., string "5" to int 5).
+        You can enforce strict typing at the top of your PHP file.
+        Always place declare(strict_types=1); as the first line in a file (before any other code).
+        This example throws an error, but it would run without the declare(strict_types=1); line.
+      </p>
+
+      <p class="code">
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public string $name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int $age;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $user = new User();
+        <br>
+        $user->name = "Alice"; // OK
+        <br>
+        $user->age = "25"; // TypeError
+      </p>
+      <p class="comment">
+        You can also type class properties (PHP 7.4+).
+        Typed properties follow the same type rules as function parameters.
+      </p>
     </div>
 
     <div class="block">
