@@ -6395,6 +6395,213 @@
 
     <div class="block">
       <h2 class="title">Anonymous functions / closures</h2>
+
+      <p class="code">
+        $sayHello = function($name) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "Hello, $name!";
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        echo $sayHello("Alice");
+      </p>
+      <p class="comment">
+        This is a basic example of an anonymous function.
+        Anonymous functions (also called closures) are functions without a name, usually stored in variables or passed as arguments.
+        They were introduced in PHP 5.3, and have become an essential part of modern PHP.
+      </p>
+
+      <p class="code">
+        $message = "Hello";
+        <br>
+        $punctuation = "!";
+        <br>
+        <br>
+        $greeter = function($name) use ($message, $punctuation) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return "$message, $name$punctuation";
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        echo $greeter("Bob"); // Hello, Bob!
+      </p>
+      <p class="comment">
+        PHP closures can use variables from the outer scope using the use keyword.
+        In this example $message and $punctuation are copied into the closure.
+        Modifying $message or $punctuation later does not affect the closure's copy.
+      </p>
+
+      <p class="code">
+        $count = 0;
+        <br>
+        <br>
+        $increment = function() use (&$count) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$count++;
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        $increment();
+        <br>
+        $increment();
+        <br>
+        <br>
+        echo $count; // 2
+      </p>
+      <p class="comment">
+        To allow the closure to modify the variable, use the reference operator (&).
+        In this example the closure has access to the real variable therefore it can update it.
+      </p>
+
+      <p class="code">
+        $numbers = [1, 2, 3, 4, 5];
+        <br>
+        <br>
+        $even = array_filter($numbers, function($n) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $n % 2 === 0;
+        &nbsp;&nbsp;<br>
+        });
+        <br>
+        <br>
+        print_r($even);
+      </p>
+      <p class="comment">
+        Many built-in PHP functions accept callbacks, including anonymous functions.
+        In this example we are filtering an array using a callback function.
+      </p>
+
+      <p class="code">
+        class User {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public $name = "Alice";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function getGreeter() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return function() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this->name;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $user = new User();
+        <br>
+        $greeter = $user->getGreeter();
+        <br>
+        echo $greeter(); // Hello, Alice
+      </p>
+      <p class="comment">
+        Inside an object, closures automatically have access to $this.
+      </p>
+
+      <p class="code">
+        class A { public $x = "From A"; }
+        <br>
+        class B { public $x = "From B"; }
+        <br>
+        <br>
+        $closure = function() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $this->x;
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        $a = new A();
+        <br>
+        $b = new B();
+        <br>
+        <br>
+        $boundToA = $closure->bindTo($a, A::class);
+        <br>
+        $boundToB = $closure->bindTo($b, B::class);
+        <br>
+        <br>
+        echo $boundToA(); // From A
+        <br>
+        echo $boundToB(); // From B
+      </p>
+      <p class="comment">
+        It's possible to rebind a closure to a different object.
+        You can bind a closure to any object.
+        This changes what $this refers to.
+      </p>
+
+      <p class="code">
+        // Long version:
+        <br>
+        $result = array_map(function($n) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return $n * 2;
+        &nbsp;&nbsp;<br>
+        }, $numbers);
+        <br>
+        <br>
+        // With an arrow function:
+        <br>
+        $numbers = [1, 2, 3];
+        <br>
+        $result = array_map(fn($n) => $n * 2, $numbers);
+      </p>
+      <p class="comment">
+        Arrow functions are short closures with automatic variable capturing.
+        They are are shorter, automatically use outer variables and are always by-value only (no by-reference).
+      </p>
+
+      <p class="code">
+        $fn = function() {};
+        <br>
+        var_dump($fn instanceof Closure); // true
+      </p>
+      <p class="comment">
+        All anonymous functions are instances of the built-in Closure class.
+        <br>
+        This means closures can:
+        <br>
+        be stored in arrays
+        <br>
+        passed around
+        <br>
+        returned from functions
+        <br>
+        manipulated like objects
+      </p>
+
+      <p class="code">
+        function multiplier($factor) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return function($n) use ($factor) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $n * $factor;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;};
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        $double = multiplier(2);
+        <br>
+        echo $double(5); // 10
+        <br>
+        <br>
+        $triple = multiplier(3);
+        <br>
+        echo $triple(5); // 15
+      </p>
+      <p class="comment">
+        Closures can be returned from functions (functional style).
+        In this example we create a function that generates multipliers.
+        This is a powerful technique borrowed from functional programming.
+      </p>
     </div>
 
     <div class="block">
