@@ -8893,6 +8893,199 @@
 
     <div class="block">
       <h2 class="title">Enums</h2>
+
+      <p class="comment">
+        A Java enum (short for enumeration) is a special type that represents a fixed set of constant values.
+        They are actually classes with fields, methods, constructors (private).
+        This makes them incredibly powerful.
+        <br>
+        <br>
+        Examples of things that naturally fit enums:
+        <br>
+        Days of the week
+        <br>
+        Directions (NORTH, SOUTH, EAST, WEST)
+        <br>
+        Status codes (SUCCESS, ERROR, PENDING)
+        <br>
+        User roles (ADMIN, USER, GUEST)
+        <br>
+        Enums make the code more type-safe, readable, and organized.
+        <br>
+        <br>
+        They are not the good for:
+        <br>
+        Dynamic values (e.g., user input)
+        <br>
+        Anything that changes at runtime
+      </p>
+
+      <p class="code">
+        enum Day {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Day today = Day.MONDAY;
+        <br>
+        <br>
+        if (today == Day.MONDAY) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("Start of the week!");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Basic enum example.
+      </p>
+
+      <p class="code">
+        enum Status {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;SUCCESS(200),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;NOT_FOUND(404),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;SERVER_ERROR(500);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private final int code;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Status(int code) { // constructor
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.code = code;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int getCode() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return code;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        Status s = Status.SUCCESS;
+        <br>
+        System.out.println(s.getCode()); // 200
+      </p>
+      <p class="comment">
+        Enum with fields and constructor.
+      </p>
+
+      <p class="code">
+        enum Operation {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;ADD {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public double apply(double a, double b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;},
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;MULTIPLY {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public double apply(double a, double b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return a * b;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;};
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public abstract double apply(double a, double b);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        System.out.println(Operation.ADD.apply(3, 4)); // 7.0
+        <br>
+        System.out.println(Operation.MULTIPLY.apply(3, 4)); // 12.0
+      </p>
+      <p class="comment">
+        Enum with methods.
+      </p>
+
+      <p class="code">
+        for (Day day : Day.values()) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(day);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Returns an array of all enum constants.
+      </p>
+
+      <p class="code">
+        Day d = Day.valueOf("MONDAY");
+      </p>
+      <p class="comment">
+        Converts a string to an enum constant.
+      </p>
+
+      <p class="code">
+        String s = Day.FRIDAY.name(); // "FRIDAY"
+      </p>
+      <p class="comment">
+        Returns the constant's name as a string.
+      </p>
+
+      <p class="code">
+        int index = Day.MONDAY.ordinal(); // 0
+      </p>
+      <p class="comment">
+        Returns the index (starting at 0).
+      </p>
+
+      <p class="code">
+        switch (today) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case MONDAY -> System.out.println("Back to work!");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;case FRIDAY -> System.out.println("Almost weekend!");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default -> System.out.println("Just another day.");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Enums in switch statements.
+      </p>
+
+      <p class="code">
+        interface Printable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void print();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        enum Color implements Printable {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;RED, GREEN, BLUE;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void print() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Color: " + this.name());
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Enums cannot extend classes, but they can implement interfaces.
+      </p>
     </div>
 
     <div class="block">
