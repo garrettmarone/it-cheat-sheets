@@ -9089,7 +9089,217 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Inner/Nested Classes</h2>
+      <h2 class="title">Inner/nested classes</h2>
+
+      <p class="comment">
+        In Java, you can define a class inside another class.
+        These are called nested classes.
+      </p>
+
+      <p class="code">
+        class Outer {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;static class Nested {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;void print() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Inside static nested class");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Outer.Nested nested = new Outer.Nested(); // no Outer object needed
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;nested.print();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Static nested classes:
+        <br>
+        Declared with the static keyword
+        <br>
+        Do not need an instance of the outer class
+        <br>
+        Behave like normal classes that just happen to live inside another class
+        <br>
+        Cannot access instance members of the outer class directly
+      </p>
+
+      <p class="code">
+        class Outer {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private String message = "Hello from Outer";
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;class Inner {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;void print() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(message); // can access outer fields
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Outer outer = new Outer();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Outer.Inner inner = outer.new Inner();  // note the syntax
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;inner.print();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Inner classes (non-static / member inner class):
+        <br>
+        Can access all outer class members, including private
+        <br>
+        Must be created from an outer object
+        <br>
+        Used when the inner class naturally belongs to a specific outer class instance
+      </p>
+
+      <p class="code">
+        class Outer {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void doSomething() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;class LocalInner {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void print() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("I'm inside a method!");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;LocalInner inner = new LocalInner();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;inner.print();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Local inner classes (inside methods):
+        <br>
+        Scoped to the method only
+        <br>
+        Often used for simple helper logic
+        <br>
+        Can access final or effectively-final variables
+      </p>
+
+      <p class="code">
+        class Outer {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void doSomething() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;class LocalInner {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void print() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("I'm inside a method!");
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;LocalInner inner = new LocalInner();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;inner.print();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Local inner classes (inside methods):
+        <br>
+        Scoped to the method only
+        <br>
+        Often used for simple helper logic
+        <br>
+        Can access final or effectively-final variables
+      </p>
+
+      <p class="code">
+        // Implementing an interface:
+        <br>
+        Runnable r = new Runnable() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void run() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Running in anonymous inner class!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        new Thread(r).start();
+        <br>
+        <br>
+        // Extending a class anonymously:
+        <br>
+        Button button = new Button();
+        <br>
+        <br>
+        button.onClick(new OnClickListener() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void handle() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Button clicked!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        });
+      </p>
+      <p class="comment">
+        Anonymous inner classes.
+        <br>
+        These are inner classes with no name, often used for:
+        <br>
+        Runnable tasks
+        <br>
+        Event handlers
+        <br>
+        Implementing interfaces quickly
+        <br>
+        Overriding methods on the fly
+        <br>
+        Modern Java often uses lambda expressions instead.
+      </p>
     </div>
 
     <div class="block">
