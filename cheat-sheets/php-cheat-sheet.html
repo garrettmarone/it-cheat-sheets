@@ -6606,6 +6606,193 @@
 
     <div class="block">
       <h2 class="title">Attributes</h2>
+      
+      <p class="comment">
+        Attributes (PHP 8+) allow you to add structured metadata to classes, methods, properties, functions, parameters, and constants, similar to annotations in Java or decorators in Python.
+        They are parsed by PHP and can be accessed at runtime using Reflection.
+        They replace many older uses of docblocks, which were just comments and not understood by PHP itself.
+      </p>
+
+      <p class="code">
+        #[MyAttribute]
+        <br>
+        class User {}
+      </p>
+      <p class="comment">
+        Attributes are written inside #[ ... ] brackets.
+      </p>
+
+      <p class="code">
+        #[Route("/home", methods: ["GET", "POST"])]
+        <br>
+        function homeController() {}
+      </p>
+      <p class="comment">
+        They can also contain arguments.
+      </p>
+
+      <p class="code">
+        #[Attribute]  // Marks this class as an attribute definition
+        <br>
+        class Route {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public string $path,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public array $methods
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;) {}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can define your own attribute class by defining classes that represent attributes.
+        #[Attribute] is a built-in attribute that tells PHP this class is allowed to be used as an attribute.
+      </p>
+
+      <p class="code">
+        #[Route("/about", methods: ["GET"])]
+        <br>
+        function about() {}
+      </p>
+      <p class="comment">
+        This is how you apply an attribute.
+      </p>
+
+      <p class="code">
+        $func = new ReflectionFunction('about');
+        <br>
+        $attributes = $func->getAttributes();
+        <br>
+        <br>
+        foreach ($attributes as $attr) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$instance = $attr->newInstance();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo $instance->path; // /about
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;print_r($instance->methods); // ["GET"]
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is how you can read attributes with reflection.
+        getAttributes() returns objects describing attributes.
+        newInstance() constructs the attribute class with the arguments passed earlier.
+      </p>
+
+      <p class="code">
+        #[Attribute(Attribute::TARGET_METHOD | Attribute::TARGET_FUNCTION)]
+        <br>
+        class Route {}
+      </p>
+      <p class="comment">
+        You can restrict what types of elements an attribute can be applied to.
+        <br>
+        Available targets:
+        <br>
+        TARGET_CLASS
+        <br>
+        TARGET_METHOD
+        <br>
+        TARGET_FUNCTION
+        <br>
+        TARGET_PROPERTY
+        <br>
+        TARGET_PARAMETER
+        <br>
+        TARGET_CLASS_CONSTANT
+        <br>
+        TARGET_ALL
+      </p>
+
+      <p class="code">
+        #[Attribute(Attribute::IS_REPEATABLE)]
+        <br>
+        class Middleware {}
+        <br>
+        <br>
+        #[Middleware("auth")]
+        <br>
+        #[Middleware("admin")]
+        <br>
+        function dashboard() {}
+      </p>
+      <p class="comment">
+        By default, an attribute can only appear once on an element.
+        But you can allow multiple uses.
+      </p>
+
+      <p class="code">
+        // Define attributes:
+        <br>
+        #[Attribute]
+        <br>
+        class Route {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function __construct(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public string $path,
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;public string $method
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;) {}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Use in controller:
+        <br>
+        class UserController {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;#[Route("/users", "GET")]
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function list() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return ["Alice", "Bob"];
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Framework reads them:
+        <br>
+        $ref = new ReflectionClass(UserController::class);
+        <br>
+        <br>
+        foreach ($ref->getMethods() as $method) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;foreach ($method->getAttributes(Route::class) as $attr) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$route = $attr->newInstance();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$route->method} -> {$route->path}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is how frameworks like Symfony, Laravel (future versions), and custom microframeworks use attributes to register routes.
+      </p>
+
+      <p class="code">
+        class A { function test() {} }
+        <br>
+        <br>
+        class B extends A {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;#[Override]
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;function test() {}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        #[Override] (PHP 8.3+) ensures a method must override a parent method.
+      </p>
     </div>
 
     <div class="block">
