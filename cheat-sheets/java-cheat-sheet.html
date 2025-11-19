@@ -9303,7 +9303,141 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Packages and Imports</h2>
+      <h2 class="title">Packages and imports</h2>
+
+      <p class="comment">
+        A package is a way to group related classes, interfaces, and sub-packages together.
+        Think of it like folders on a computer that help keep files organized.
+        <br>
+        They help:
+        <br>
+        Avoid name conflicts (you can have two classes named Student in different packages)
+        <br>
+        Organize large projects (grouping by function: model, service, controller, etc.)
+        <br>
+        Control access (public, protected, default access behave differently across packages)
+        <br>
+        Reusability (makes libraries clean and easy to import)
+      </p>
+
+      <p class="comment">
+        Some common examples for built-in packages:
+        <br>
+        java.util - Collections, Scanner, Random, etc.
+        <br>
+        java.io - File I/O
+        <br>
+        java.nio.file  - odern file I/O
+        <br>
+        java.net - Networking
+        <br>
+        java.time - Date/time API
+      </p>
+
+      <p class="code">
+        package com.example.project.utils;
+        <br>
+        <br>
+        public class MathHelper {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static int add(int a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is an example of a user-defined package.
+        The file must be located in the folder structure:
+        <br>
+        com/example/project/utils/MathHelper.java
+      </p>
+
+      <p class="code">
+        // Example without import:
+        <br>
+        java.util.ArrayList list = new java.util.ArrayList();
+        <br>
+        <br>
+        // With import:
+        <br>
+        import java.util.ArrayList;
+        <br>
+        ArrayList list = new ArrayList();
+      </p>
+      <p class="comment">
+        The import keyword allows you to use classes from a package without writing the full package name every time.
+      </p>
+
+      <p class="code">
+        import java.util.List;
+      </p>
+      <p class="comment">
+        This is a single-type import.
+        It imports one specific class.
+      </p>
+
+      <p class="code">
+        import java.util.*;
+      </p>
+      <p class="comment">
+        This is a wildcard import.
+        It imports all classes in the package (but NOT sub-packages).
+        It does not import files like java.util.concurrent.*.
+      </p>
+
+      <p class="code">
+        import static java.lang.Math.*;
+        <br>
+        <br>
+        double x = sqrt(16); // instead of Math.sqrt()
+      </p>
+      <p class="comment">
+        Static import (special case) allows you to access static methods/fields without class name.
+      </p>
+
+      <p class="code">
+        // animals/Dog.java:
+        <br>
+        package animals;
+        <br>
+        <br>
+        public class Dog {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public void bark() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Woof!");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // main/Main.java:
+        <br>
+        package main;
+        <br>
+        <br>
+        import animals.Dog;
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Dog dog = new Dog();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;dog.bark();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If a class is in one package and wants to use a class from another package, you must import it.
+      </p>
     </div>
 
     <div class="block">
