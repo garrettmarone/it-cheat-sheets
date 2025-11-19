@@ -6797,6 +6797,200 @@
 
     <div class="block">
       <h2 class="title">Working with APIs</h2>
+
+      <p class="code">
+        $url = "https://api.example.com/data";
+        <br>
+        $response = file_get_contents($url);
+        <br>
+        <br>
+        $data = json_decode($response, true);
+        <br>
+        print_r($data);
+      </p>
+      <p class="comment">
+        Using file_get_contents() is the easiest way to perform a simple GET request, but it has no advanced features (headers, error handling).
+      </p>
+
+      <p class="code">
+        $url = "https://api.example.com/login";
+        <br>
+        <br>
+        $options = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"http" => [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"method"  => "POST",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"header"  => "Content-Type: application/json",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"content" => json_encode(["user" => "admin", "pass" => "1234"])
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;]
+        &nbsp;&nbsp;<br>
+        ];
+        <br>
+        <br>
+        $context = stream_context_create($options);
+        <br>
+        $response = file_get_contents($url, false, $context);
+        <br>
+        <br>
+        print_r(json_decode($response, true));
+      </p>
+      <p class="comment">
+        file_get_contents() can also send POST requests with stream contexts.
+      </p>
+
+      <p class="code">
+        $curl = curl_init("https://api.example.com/users");
+        <br>
+        <br>
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        <br>
+        <br>
+        $response = curl_exec($curl);
+        <br>
+        curl_close($curl);
+        <br>
+        <br>
+        $data = json_decode($response, true);
+        <br>
+        print_r($data);
+      </p>
+      <p class="comment">
+        Sends a GET request using cURL.
+      </p>
+
+      <p class="code">
+        $curl = curl_init("https://api.example.com/users");
+        <br>
+        <br>
+        curl_setopt_array($curl, [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CURLOPT_RETURNTRANSFER => true,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CURLOPT_POST => true,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CURLOPT_HTTPHEADER => [
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"Content-Type: application/json"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;],
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CURLOPT_POSTFIELDS => json_encode([
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"name" => "John",
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"email" => "john@example.com"
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;])
+        &nbsp;&nbsp;<br>
+        ]);
+        <br>
+        <br>
+        $response = curl_exec($curl);
+        <br>
+        curl_close($curl);
+        <br>
+        <br>
+        print_r(json_decode($response, true));
+      </p>
+      <p class="comment">
+        Sends a POST request using cURL.
+      </p>
+
+      <p class="code">
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "PUT");
+        <br>
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "DELETE");
+      </p>
+      <p class="comment">
+        You can set different HTTP methods for cURL.
+      </p>
+
+      <p class="code">
+        curl_setopt($curl, CURLOPT_HTTPHEADER, [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"Authorization: Bearer YOUR_TOKEN_HERE",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"Accept: application/json"
+        &nbsp;&nbsp;<br>
+        ]);
+      </p>
+      <p class="comment">
+        This is how you can send headers such as authentication tokens with cURL.
+      </p>
+
+      <p class="code">
+        curl_setopt($curl, CURLOPT_USERPWD, "username:password");
+      </p>
+      <p class="comment">
+        Basic authentication with cURL.
+      </p>
+
+      <p class="code">
+        if ($response === false) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;die("cURL error: " . curl_error($curl));
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Handles errors with cURL.
+      </p>
+
+      <p class="code">
+        $data = json_decode($response, true);
+      </p>
+      <p class="comment">
+        Converts JSON to PHP array.
+      </p>
+
+      <p class="code">
+        $json = json_encode($data);
+        <br>
+        <br>
+        // Common options:
+        <br>
+        json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+      </p>
+      <p class="comment">
+        Converts PHP array to JSON.
+      </p>
+
+      <p class="code">
+        // Install Guzzle:
+        <br>
+        composer require guzzlehttp/guzzle
+        <br>
+        <br>
+        // GET request:
+        <br>
+        use GuzzleHttp\Client;
+        <br>
+        <br>
+        $client = new Client();
+        <br>
+        $response = $client->get("https://api.example.com/data");
+        <br>
+        <br>
+        $data = json_decode($response->getBody(), true);
+        <br>
+        print_r($data);
+        <br>
+        <br>
+        // POST request:
+        <br>
+        $response = $client->post("https://api.example.com/login", [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'json' => ['user' => 'admin', 'pass' => '1234']
+        &nbsp;&nbsp;<br>
+        ]);
+      </p>
+      <p class="comment">
+        A more modern approach is using Guzzle, which is a HTTP client library.
+      </p>
     </div>
 
     <div class="block">
