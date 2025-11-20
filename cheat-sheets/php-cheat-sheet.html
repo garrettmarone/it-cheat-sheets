@@ -6995,6 +6995,222 @@
 
     <div class="block">
       <h2 class="title">Security</h2>
+
+      <p class="code">
+        // Must be an email:
+        <br>
+        filter_var($email, FILTER_VALIDATE_EMAIL);
+        <br>
+        <br>
+        // Must be an integer between 1 and 10
+        <br>
+        filter_var($id, FILTER_VALIDATE_INT, array("options" => array("min_range"=>1, "max_range"=>10)));
+        <br>
+        <br>
+        // Cleans value
+        <br>
+        $name = filter_var($name, FILTER_SANITIZE_SPECIAL_CHARS);
+      </p>
+      <p class="comment">
+        Input validation and sanitization.
+        User input should never be trusted.
+        This is an example of validation and sanitization.
+      </p>
+
+      <p class="code">
+        // Dangerous:
+        <br>
+        $id = $_GET['id'];
+        <br>
+        $sql = "SELECT * FROM users WHERE id = $id";
+        <br>
+        <br>
+        // Safe:
+        <br>
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+        <br>
+        $stmt->execute([$id]);
+      </p>
+      <p class="comment">
+        SQL injection protection.
+        Values are automatically escaped, this way SQL injection becomes impossible
+      </p>
+
+      <p class="code">
+        // Dangerous:
+        <br>
+        echo $_GET['name'];
+        <br>
+        <br>
+        // Safe:
+        <br>
+        echo htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8');
+      </p>
+      <p class="comment">
+        Cross-Site Scripting (XSS).
+        Injecting JavaScript into the HTML output can be prevented if you always sanitize data before displaying it on a webpage.
+      </p>
+
+      <p class="code">
+        // Generate a session token:
+        <br>
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+        <br>
+        <br>
+        // Include it in forms:
+        <br>
+        &lt;input type="hidden" name="csrf" value="&lt;?= $_SESSION['csrf'] ?&gt;"&gt;
+        <br>
+        <br>
+        // Verify it on submission:
+        <br>
+        if (!hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;die("CSRF attack detected");
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Cross-Site Request Forgery (CSRF).
+        Attackers trick users into making unauthorized requests, which can be prevented with a session tooken.
+        Frameworks do this automatically.
+      </p>
+
+      <p class="code">
+        // Hashing:
+        <br>
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        <br>
+        <br>
+        // Verifying:
+        <br>
+        if (password_verify($password, $hash)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;echo "Valid password";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Password hashing.
+        Never store passwords in plain text.
+        Never use MD5, SHA1, SHA256, or any general hash function.
+        Instead use password_hash() and password_verify().
+        <br>
+        They:
+        <br>
+        Use bcrypt/argon2
+        <br>
+        Include salt
+        <br>
+        Automatically upgrade in the future
+      </p>
+
+      <p class="code">
+        session_set_cookie_params([
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'httponly' => true,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'secure'   => true,   // HTTPS only
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;'samesite' => 'Strict'
+        &nbsp;&nbsp;<br>
+        ]);
+      </p>
+      <p class="comment">
+        Session security.
+        Use session_regenerate_id(true) after login.
+        Set secure cookie flags like in the example above.
+        Do not store sensitive data in sessions.
+        Destroy session completely on logout.
+      </p>
+
+      <p class="code">
+        $f = $_FILES['file'];
+        <br>
+        <br>
+        if ($f['size'] > 1000000) die("Too large");
+        <br>
+        <br>
+        $ext = pathinfo($f['name'], PATHINFO_EXTENSION);
+        <br>
+        <br>
+        $allowed = ['jpg','png','pdf'];
+        <br>
+        <br>
+        if (!in_array($ext, $allowed)) die("Invalid type");
+        <br>
+        <br>
+        move_uploaded_file($f['tmp_name'], "/safe/path/$newName");
+      </p>
+      <p class="comment">
+        File uploads are dangerous.
+        <br>
+        So you must:
+        <br>
+        Validate MIME type
+        <br>
+        Validate extension
+        <br>
+        Rename the file
+        <br>
+        Store outside document root
+        <br>
+        Never execute uploaded files
+        <br>
+        Set correct permissions (0644)
+      </p>
+
+      <p class="code">
+        // Dangerous:
+        <br>
+        include $_GET['page'];
+        <br>
+        <br>
+        // Safe:
+        <br>
+        $pages = ['home', 'about', 'contact'];
+        <br>
+        <br>
+        if (!in_array($_GET['page'], $pages)) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;die("Invalid page");
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        include "pages/{$_GET['page']}.php";
+      </p>
+      <p class="comment">
+        Preventing RFI/LFI (remote/local file inclusion attacks) by using a whitelist.
+      </p>
+
+      <p class="comment">
+        Output escaping:
+        <br>
+        HTML text - htmlspecialchars()
+        <br>
+        HTML attributes - htmlspecialchars()
+        <br>
+        JavaScript - json_encode()
+        <br>
+        URLs - urlencode()
+      </p>
+
+      <p class="code">
+        disable_functions = exec,passthru,shell_exec,system
+      </p>
+      <p class="comment">
+        Disables dangerous functions.
+      </p>
+
+      <p class="code">
+        display_errors = Off
+        <br>
+        log_errors = On
+      </p>
+      <p class="comment">
+        It's better to disable showing PHP errors in production.
+      </p>
     </div>
 
     <div class="block">
