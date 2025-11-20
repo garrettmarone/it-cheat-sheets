@@ -9441,7 +9441,206 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Java Modules (JPMS)</h2>
+      <h2 class="title">Java modules (JPMS)</h2>
+
+      <p class="comment">
+        JPMS (Java Platform Module System) allows you to group related classes into named, strongly-encapsulated units called modules.
+        <br>
+        Java modules provide:
+        <br>
+        Strong encapsulation (you expose only what you want (no more "everything in the package is visible"))
+        <br>
+        Reliable configuration (a module explicitly lists which other modules it depends on)
+        <br>
+        Smaller, faster applications (unused modules can be removed (jlink, jmod))
+        <br>
+        <br>
+        JPMS replaces the old "class-path chaos" with a more controlled module-path, similar to how modern languages organize code.
+      </p>
+
+      <p class="code">
+        module my.module {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;requires other.module;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;exports com.example.api;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Every module has an optional but very important descriptor.
+        <br>
+        The module-info.java file:
+        <br>
+        Names the module
+        <br>
+        Lists module dependencies
+        <br>
+        Controls what packages the module exposes to others
+      </p>
+
+      <p class="code">
+        exports com.example.api; // public API
+        <br>
+        // internal packages are hidden
+      </p>
+      <p class="comment">
+        exports keyword makes a package visible outside the module.
+        Packages not exported are completely hidden, meaning strong encapsulation.
+        Hidden packages behave as if they don't exist at all to other modules.
+      </p>
+
+      <p class="code">
+        requires java.sql;
+        <br>
+        requires utils.module;
+      </p>
+      <p class="comment">
+        requires keyword specifies dependencies.
+      </p>
+
+      <p class="code">
+        opens com.example.model;
+      </p>
+      <p class="comment">
+        opens keyword allows runtime reflection on a package (important for frameworks like Spring, Jackson).
+        Without opens, reflection (e.g., Jackson reading JSON into objects) will fail.
+      </p>
+
+      <p class="code">
+        requires transitive C;
+      </p>
+      <p class="comment">
+        requires transitive keyword basically means "If you use me, you automatically depend on my dependency too.".
+        In this example module A depends on B, and B depends on C, so users of A automatically depend on C.
+      </p>
+
+      <p class="code">
+        uses com.example.PaymentProcessor;
+        <br>
+        <br>
+        provides com.example.PaymentProcessor
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;with com.example.StripeProcessor;
+      </p>
+      <p class="comment">
+        uses / provides ... with are used for Service Loader (plugin architecture).
+        This enables modular, pluggable applications.
+      </p>
+
+      <p class="code">
+        // Directory structure:
+        <br>
+        project/
+        <br>
+        &nbsp;&nbsp;└── src/
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── greetings.api/
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── module-info.java
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── com/example/api/Greeter.java
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── greetings.app/
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── module-info.java
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── com/example/app/Main.java
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── com/example/app/EnglishGreeter.java
+        <br>
+        <br>
+        // src/greetings.api/module-info.java:
+        <br>
+        module greetings.api {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;exports com.example.api;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // src/greetings.api/com/example/api/Greeter.java:
+        <br>
+        package com.example.api;
+        <br>
+        <br>
+        public interface Greeter {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String greet(String name);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // src/greetings.app/module-info.java:
+        <br>
+        module greetings.app {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;requires greetings.api;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // src/greetings.app/com/example/app/EnglishGreeter.java:
+        <br>
+        package com.example.app;
+        <br>
+        <br>
+        import com.example.api.Greeter;
+        <br>
+        <br>
+        public class EnglishGreeter implements Greeter {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String greet(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " + name + "!";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // src/greetings.app/com/example/app/Main.java:
+        <br>
+        package com.example.app;
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;EnglishGreeter greeter = new EnglishGreeter();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(greeter.greet("Java modules"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Output:
+        <br>
+        Hello, Java Modules!
+      </p>
+      <p class="comment">
+        In this example module greetings.api contains:
+        <br>
+        an interface Greeter
+        <br>
+        a module descriptor exporting the API
+        <br>
+        <br>
+        Module greetings.app depends on the API module:
+        <br>
+        uses the Greeter interface
+        <br>
+        implements it
+        <br>
+        runs a Main class
+      </p>
     </div>
 
     <div class="block">
