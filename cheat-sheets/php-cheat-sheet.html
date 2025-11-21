@@ -7215,7 +7215,213 @@
 
     <div class="block">
       <h2 class="title">Monitoring</h2>
-      memory_get_usage()
+
+      <p class="code">
+        echo memory_get_usage();
+        <br>
+        // e.g. 4023456
+      </p>
+      <p class="comment">
+        Returns the current memory usage in bytes.
+      </p>
+
+      <p class="code">
+        echo memory_get_peak_usage();
+      </p>
+      <p class="comment">
+        Returns the peak memory usage since the script started.
+        It's useful when profiling memory-heavy operations.
+      </p>
+
+      <p class="code">
+        $start = microtime(true);
+        <br>
+        <br>
+        // some work here
+        <br>
+        <br>
+        $end = microtime(true);
+        <br>
+        echo "Execution time: " . ($end - $start) . " seconds";
+      </p>
+      <p class="comment">
+        microtime() returns the current Unix timestamp with microseconds.
+      </p>
+
+      <p class="code">
+        $start = hrtime(true);
+        <br>
+        // work
+        <br>
+        $end = hrtime(true);
+        <br>
+        <br>
+        echo "Time: " . ($end - $start) . " ns";
+      </p>
+      <p class="comment">
+        hrtime() is a high-resolution timer available in newer PHP versions (nanoseconds precision).
+        It's better than microtime() for benchmarking.
+      </p>
+
+      <p class="code">
+        print_r(get_loaded_extensions());
+      </p>
+      <p class="comment">
+        Returns all loaded PHP extensions.
+      </p>
+
+      <p class="code">
+        if (extension_loaded('curl')) {
+          <br>
+          echo "cURL available";
+          <br>
+        }
+      </p>
+      <p class="comment">
+        Checks if an extension is loaded.
+      </p>
+
+      <p class="code">
+        echo ini_get("memory_limit");
+      </p>
+      <p class="comment">
+        Gets a php.ini configuration value.
+      </p>
+
+      <p class="code">
+        ini_set("memory_limit", "512M");
+      </p>
+      <p class="comment">
+        Changes a php.ini setting at runtime.
+      </p>
+
+      <p class="code">
+        echo php_uname();
+      </p>
+      <p class="comment">
+        Returns OS information.
+      </p>
+
+      <p class="code">
+        echo phpversion();
+      </p>
+      <p class="comment">
+        Returns current PHP version.
+      </p>
+
+      <p class="code">
+        print_r(sys_getloadavg());
+      </p>
+      <p class="comment">
+        Returns system load averages (1, 5, 15 minutes).
+      </p>
+
+      <p class="code">
+        echo disk_free_space("/");
+      </p>
+      <p class="comment">
+        Returns the free space on the disk.
+      </p>
+
+      <p class="code">
+        echo disk_total_space("/");
+      </p>
+      <p class="comment">
+        Returns the total space on the disk.
+      </p>
+
+      <p class="code">
+        print_r(debug_backtrace());
+      </p>
+      <p class="comment">
+        Shows a stack trace.
+      </p>
+
+      <p class="code">
+        debug_print_backtrace();
+      </p>
+      <p class="comment">
+        Prints the stack trace directly.
+      </p>
+
+      <p class="code">
+        var_dump(error_get_last());
+      </p>
+      <p class="comment">
+        Gets the last error message.
+      </p>
+
+      <p class="code">
+        error_reporting(E_ALL);
+      </p>
+      <p class="comment">
+        Gets or sets error reporting level.
+      </p>
+
+      <p class="code">
+        print_r(opcache_get_status());
+      </p>
+      <p class="comment">
+        Shows OPcache stats, such as:
+        <br>
+        memory usage
+        <br>
+        hits, misses
+        <br>
+        cached scripts
+      </p>
+
+      <p class="code">
+        print_r(opcache_get_configuration());
+      </p>
+      <p class="comment">
+        Shows OPcache config (from php.ini).
+      </p>
+
+      <p class="code">
+        print_r(getrusage());
+      </p>
+      <p class="comment">
+        Returns resource usage for the current process, such as:
+        <br>
+        CPU time
+        <br>
+        memory faults
+        <br>
+        context switches
+      </p>
+
+      <p class="code">
+        gc_mem_caches();
+      </p>
+      <p class="comment">
+        Clears the PHP memory manager cache.
+        It's useful for memory measurement tests.
+      </p>
+
+      <p class="code">
+        $startMemory = memory_get_usage();
+        <br>
+        $startTime   = microtime(true);
+        <br>
+        <br>
+        // Some expensive work
+        <br>
+        $array = range(1, 1000000);
+        <br>
+        <br>
+        $endMemory = memory_get_usage();
+        <br>
+        $endTime   = microtime(true);
+        <br>
+        <br>
+        echo "Memory used: " . ($endMemory - $startMemory) . " bytes\n";
+        <br>
+        echo "Time: " . ($endTime - $startTime) . " seconds\n";
+      </p>
+      <p class="comment">
+        This is an example of a simple performance monitor.
+      </p>
     </div>
 
     <div class="block">
