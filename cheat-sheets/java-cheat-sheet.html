@@ -10022,6 +10022,224 @@
 
     <div class="block">
       <h2 class="title">Date & time</h2>
+
+      <p class="comment">
+        Java has two different systems for date and time operations:
+        <br>
+        Old, legacy API (java.util.Date, java.util.Calendar)
+        <br>
+        Modern, recommended API (java.time.*, introduced in Java 8)
+        <br>
+        <br>
+        The modern API is the one you should always use, as it is clean, immutable, thread-safe, and much easier to work with.
+      </p>
+
+      <p class="code">
+        Date date = new Date();
+        <br>
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd");
+        <br>
+        System.out.println(f.format(date));
+      </p>
+      <p class="comment">
+        This is an example of the legacy API (old and not recommended).
+        <br>
+        java.util.Date
+        <br>
+        java.util.Calendar
+        <br>
+        java.text.SimpleDateFormat (not thread-safe)
+        <br>
+        These are still used in old codebases but should be avoided.
+        <br>
+        Instead use java.time (such as import java.time.LocalDate).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>LocalDate</code></td>
+            <td>Date (no time): 2025-01-01</td>
+          </tr>
+          <tr>
+            <td><code>LocalTime</code></td>
+            <td>Time (no date): 15:30:20</td>
+          </tr>
+          <tr>
+            <td><code>LocalDateTime</code></td>
+            <td>Date + time: 2025-01-01T10:00</td>
+          </tr>
+          <tr>
+            <td><code>ZonedDateTime</code></td>
+            <td>Date + time + timezone</td>
+          </tr>
+          <tr>
+            <td><code>Instant</code></td>
+            <td>Moment in time (timestamp, milliseconds since epoch)</td>
+          </tr>
+          <tr>
+            <td><code>Duration</code></td>
+            <td>Time-based amount (hours, minutes, seconds)</td>
+          </tr>
+          <tr>
+            <td><code>Period</code></td>
+            <td>Date-based amount (days, months, years)</td>
+          </tr>
+          <tr>
+            <td><code>DateTimeFormatter</code></td>
+            <td>Formatting &amp; parsing</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Classes of modern Java Date/Time API (java.time)</span>
+
+      <p class="code">
+        LocalDate date = LocalDate.now(); // 2025-04-02
+      </p>
+      <p class="comment">
+        Gets the local date.
+      </p>
+
+      <p class="code">
+        LocalTime time = LocalTime.now(); // 15:22:12.274318900
+      </p>
+      <p class="comment">
+        Gets the local time.
+      </p>
+
+      <p class="code">
+        LocalDateTime dateTime = LocalDateTime.now(); // 2024-11-05T18:46:47.274318900
+      </p>
+      <p class="comment">
+        Gets the local date and time.
+      </p>
+
+      <p class="code">
+        Instant timestamp = Instant.now(); // 2026-06-23T20:04:12.274318900Z
+      </p>
+      <p class="comment">
+        Gets the exact timestamp.
+        UTC time with a trailing Z, meaning Zulu time (UTC).
+        Instant is always in UTC, unlike LocalDateTime.
+      </p>
+
+      <p class="code">
+        ZonedDateTime zdt = ZonedDateTime.now(ZoneId.of("Europe/Berlin"));
+      </p>
+      <p class="comment">
+        Gets the date and time of a certain time zone.
+      </p>
+
+      <p class="code">
+        LocalDateTime ldt = LocalDateTime.now();
+        <br>
+        ZonedDateTime berlinTime = ldt.atZone(ZoneId.of("Europe/Berlin"));
+      </p>
+      <p class="comment">
+        Converts a LocalDateTime to ZonedDateTime.
+      </p>
+
+      <p class="code">
+        LocalDate date = LocalDate.now();
+        <br>
+        String formatted = date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+      </p>
+      <p class="comment">
+        Formats a date.
+      </p>
+
+      <p class="code">
+        String input = "2025-10-20";
+        <br>
+        LocalDate date = LocalDate.parse(input);
+      </p>
+      <p class="comment">
+        Parses strings into dates.
+      </p>
+
+      <p class="code">
+        DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        <br>
+        LocalDate date = LocalDate.parse("20/10/2025", f);
+      </p>
+      <p class="comment">
+        Formats string to custom date.
+      </p>
+
+      <p class="code">
+        LocalDate date = LocalDate.now().plusDays(5);
+        <br>
+        LocalTime time = LocalTime.now().minusHours(2);
+        <br>
+        LocalDateTime dt = LocalDateTime.now().plusMonths(1).minusMinutes(30);
+      </p>
+      <p class="comment">
+        Adds and subtracts time.
+      </p>
+
+      <p class="code">
+        Period p = Period.between(LocalDate.of(2020, 1, 1), LocalDate.now());
+        <br>
+        System.out.println(p.getYears());
+      </p>
+      <p class="comment">
+        Gets the period between dates (dates: years, months, days).
+      </p>
+
+      <p class="code">
+        Duration d = Duration.between(Instant.now(), Instant.now().plusSeconds(100));
+        <br>
+        System.out.println(d.getSeconds());
+      </p>
+      <p class="comment">
+        Gets the duration between time (time: seconds, hours).
+      </p>
+
+      <p class="code">
+        long millis = Instant.now().toEpochMilli();
+      </p>
+      <p class="comment">
+        Gets epoch millis.
+      </p>
+
+      <p class="code">
+        Instant instant = Instant.ofEpochMilli(1700000000000L);
+      </p>
+      <p class="comment">
+        Converts epoch millis to Instant.
+      </p>
+
+      <p class="code">
+        LocalDateTime dt = LocalDateTime.ofInstant(instant, ZoneId.systemDefault());
+      </p>
+      <p class="comment">
+        Converts Instant to LocalDateTime.
+      </p>
+
+      <p class="code">
+        // Date to Instant:
+        <br>
+        Instant instant = date.toInstant();
+        <br>
+        <br>
+        // Instant to Date:
+        <br>
+        Date date = Date.from(instant);
+        <br>
+        <br>
+        // Calendar to Instant:
+        <br>
+        Instant instant = calendar.toInstant();
+      </p>
+      <p class="comment">
+        Converts between old and new APIs.
+      </p>
     </div>
 
     <div class="block">
