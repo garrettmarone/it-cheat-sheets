@@ -9644,22 +9644,380 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Garbage Collection & Memory Management</h2>
-    </div>
-
-    <div class="block">
-      <h2 class="title">JVM Internals (Heap, Stack, etc.)</h2>
-    </div>
-
-    <div class="block">
       <h2 class="title">Unit testing</h2>
-      JUnit Basics
-      <br>
-      Assertions
-      <br>
-      Test Suites and Runners
-      <br>
-      Mocking with Mockito
+
+      <p class="code">
+        // Class to test:
+        <br>
+        public class Calculator {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int add(int a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Unit test:
+        <br>
+        import org.junit.jupiter.api.Test;
+        <br>
+        import static org.junit.jupiter.api.Assertions.*;
+        <br>
+        <br>
+        class CalculatorTest {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void testAdd() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Calculator calc = new Calculator();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertEquals(5, calc.add(2, 3));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is a basic JUnit 5 example.
+        JUnit is the most commonly used framework.
+      </p>
+
+      <p class="comment">
+        Common JUnit 5 annotations:
+        <br>
+        @Test - Marks a method as a test.
+        <br>
+        @BeforeEach - Runs before every test method. Used for setup.
+        <br>
+        @AfterEach - Runs after every test. Used for cleanup.
+        <br>
+        @BeforeAll - Runs once before all tests. Must be static.
+        <br>
+        @AfterAll - Runs once after all tests. Must be static.
+        <br>
+        @Disabled - Skips a test.
+      </p>
+
+      <p class="code">
+        class CalculatorTest {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private Calculator calc;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@BeforeEach
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void setup() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;calc = new Calculator();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void testAdd() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertEquals(7, calc.add(3, 4));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void testAddNegative() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertEquals(-1, calc.add(2, -3));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A test example using setup/teardown.
+      </p>
+
+      <p class="comment">
+        The most common assertions:
+        <br>
+        assertEquals(expected, actual);
+        <br>
+        assertNotEquals(unexpected, actual);
+        <br>
+        assertTrue(condition);
+        <br>
+        assertFalse(condition);
+        <br>
+        assertNull(value);
+        <br>
+        assertNotNull(value);
+        <br>
+        assertThrows(Exception.class, () -> { ... });
+      </p>
+
+      <p class="code">
+        @Test
+        <br>
+        void testDivideByZero() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;assertThrows(ArithmeticException.class, () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;int result = 10 / 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;});
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of testing exceptions.
+      </p>
+
+      <p class="code">
+        // Code to test:
+        <br>
+        public int safeDivide(int a, int b) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;if (b == 0) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;throw new IllegalArgumentException("Cannot divide by zero");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return a / b;
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Unit test:
+        <br>
+        @Test
+        <br>
+        void testSafeDivideThrows() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;IllegalArgumentException ex =
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertThrows(IllegalArgumentException.class, () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;safeDivide(10, 0);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;});
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;assertEquals("Cannot divide by zero", ex.getMessage());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Testing your own method for exceptions.
+      </p>
+
+      <p class="code">
+        @Mock
+        <br>
+        UserRepository repo;
+        <br>
+        <br>
+        @Test
+        <br>
+        void testFetchUser() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;when(repo.findName()).thenReturn("Alice");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;assertEquals("Alice", repo.findName());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        If a class depends on something external, you "mock" it.
+        The example above shows how to use Mockito, a popular library for mocking dependencies.
+      </p>
+
+      <p class="comment">
+        In Maven projects, test are usually organized like this:
+        <br>
+        src/main/java - real source code
+        <br>
+        src/test/java - unit tests
+        <br>
+        <br>
+        Naming conventions:
+        <br>
+        Class - Calculator
+        <br>
+        Test class - CalculatorTest
+      </p>
+
+      <p class="code">
+        // Class to test:
+        <br>
+        public class UserService {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public boolean isValidUsername(String name) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return name != null && name.length() >= 3;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Test:
+        <br>
+        class UserServiceTest {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private UserService service;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@BeforeEach
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void init() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;service = new UserService();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void validName() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertTrue(service.isValidUsername("Bob"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void tooShort() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertFalse(service.isValidUsername("Hi"));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Test
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;void nullName() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;assertFalse(service.isValidUsername(null));
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This is an example of testing a service.
+      </p>
+
+      <p class="code">
+        // Method to test that runs asynchronously:
+        <br>
+        public CompletableFuture<String> fetchData() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return CompletableFuture.supplyAsync(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;try {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thread.sleep(100); // simulate delay
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;} catch (InterruptedException ignored) {}
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;});
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // Test:
+        <br>
+        @Test
+        <br>
+        void testAsyncFetch() throws Exception {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;CompletableFuture<String> future = fetchData();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Block until result is ready (or timeout)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String result = future.get(1, TimeUnit.SECONDS);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;assertEquals("Hello", result);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        In this example we test a method that runs asynchronously.
+        .get() waits for completion and timeout prevents hanging forever.
+      </p>
+
+      <p class="code">
+        import org.junit.platform.suite.api.SelectClasses;
+        <br>
+        import org.junit.platform.suite.api.Suite;
+        <br>
+        <br>
+        @Suite
+        <br>
+        @SelectClasses({
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;UserServiceTest.class,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;OrderServiceTest.class,
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;PaymentServiceTest.class
+        &nbsp;&nbsp;<br>
+        })
+        <br>
+        public class AllServiceTests {
+        <br>
+        }
+      </p>
+      <p class="comment">
+        A Test Suite is a class used to group several test classes and run them as one.
+        This runs all tests inside the 3 test classes.
+        You can execute it from your IDE, Maven (mvn test), Gradle, CI pipeline.
+      </p>
+
+      <p class="code">
+        @Suite
+        <br>
+        @SelectPackages("com.example.tests")
+        <br>
+        public class AllTestsInPackage {
+        <br>
+        }
+      </p>
+      <p class="comment">
+        This selects packages instead of classes.
+        With this everything inside com.example.tests will run.
+      </p>
+
+      <p class="code">
+        @Suite
+        <br>
+        @SelectPackages("com.example")
+        <br>
+        @IncludeTags("slow")
+        <br>
+        @ExcludeTags("integration")
+        <br>
+        public class SlowUnitTests {
+        <br>
+        }
+      </p>
+      <p class="comment">
+        This is how to include/exclude tests based on tags.
+        It's useful when grouping by type.
+      </p>
     </div>
 
     <div class="block">
