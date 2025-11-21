@@ -7426,6 +7426,163 @@
 
     <div class="block">
       <h2 class="title">Match expressions</h2>
+
+      <p class="code">
+        $status = 404;
+        <br>
+        <br>
+        $message = match ($status) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;200 => "OK",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;301, 302 => "Redirect",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;404 => "Not found",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;500 => "Server error",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default => "Unknown status",
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        echo $message;
+        <br>
+        <br>
+        // Output:
+        <br>
+        Not found
+      </p>
+      <p class="comment">
+        A match expression (PHP 8+) compares a value against multiple conditions and returns a result.
+        <br>
+        It's similar to switch, but with important improvements:
+        <br>
+        It returns a value
+        <br>
+        It uses strict comparison (===)
+        <br>
+        No need for break
+        <br>
+        Each arm must produce a value
+        <br>
+        More concise and expressive
+        <br>
+        Supports multiple conditions per arm
+      </p>
+
+      <p class="code">
+        match ("5") {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;5 => "integer 5", // not matched
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"5" => "string 5", // matched
+        &nbsp;&nbsp;<br>
+        };
+      </p>
+      <p class="comment">
+        With switch, "5" would match 5 because it uses ==.
+        With match, we get "string 5".
+      </p>
+
+      <p class="code">
+        $role = "manager";
+        <br>
+        <br>
+        $access = match ($role) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"admin" => "full",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"editor" => "partial",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default => "none",
+        &nbsp;&nbsp;<br>
+        };
+      </p>
+      <p class="comment">
+        A match expression must cover all cases.
+        Either by listing all values or using default.
+      </p>
+
+      <p class="code">
+        $age = 25;
+        <br>
+        <br>
+        $category = match (true) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$age < 12 => "child",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$age < 20 => "teen",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$age < 65 => "adult",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default => "senior",
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        echo $category; // "adult"
+      </p>
+      <p class="comment">
+        You can also use match (true) to replicate if/elseif logic.
+      </p>
+
+      <p class="code">
+        $input = "y";
+        <br>
+        <br>
+        $result = match ($input) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"y", "yes", "1" => "Accepted",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"n", "no", "0" => "Declined",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default => "Unknown",
+        &nbsp;&nbsp;<br>
+        };
+      </p>
+      <p class="comment">
+        You can even match multiple values.
+      </p>
+
+      <p class="code">
+        $value = 3;
+        <br>
+        <br>
+        $result = match ($value) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;1 => strlen("abc"),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;2 => rand(1, 10),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;3 => strtoupper("hello"),
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;default => strtolower("WORLD"),
+        &nbsp;&nbsp;<br>
+        };
+      </p>
+      <p class="comment">
+        Each arm can return any expression.
+      </p>
+
+      <p class="code">
+        echo match (10) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;1 => "one"
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// missing default
+        &nbsp;&nbsp;<br>
+        };
+        <br>
+        <br>
+        // Error:
+        <br>
+        UnhandledMatchError
+      </p>
+      <p class="comment">
+        If there is no match and no default, PHP throws an exception.
+        This prevents silent bugs.
+      </p>
     </div>
 
     <div class="block">
