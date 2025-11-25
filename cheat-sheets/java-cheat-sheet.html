@@ -1,8 +1,7 @@
-<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Java cheat sheet - work in progress</title>
     <style>
       body {
@@ -15,18 +14,76 @@
         padding: 1vh 1vw;
       }
 
+      a {
+        color: white;
+      }
+
+      #table-of-contents {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+
+      #table-of-contents a {
+        margin: 5px 0;
+      }
+
       .block {
         padding: 0 10px;
         width: 25%;
         box-sizing: border-box;
       }
 
+      .chapter-block {
+        width: 100%;
+        margin-top: 50px;
+
+        &:nth-of-type(1) {
+          margin-top: 0px;
+        }
+      }
+
+      h1 {
+        width: 100%;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      h2.title {
+        cursor: pointer;
+        --after-content: "🔗";
+      }
+
+      h2.title::after {
+        content: var(--after-content);
+        color: gray;
+        margin-left: 10px;
+      }
+
       .code {
+        position: relative;
         background-color: rgba(255, 255, 255, 0.2);
         margin-bottom: 0;
         padding: 5px;
         overflow-x: auto;
         white-space: nowrap;
+        --after-content: "📋";
+        --scroll-offset: 0px;
+      }
+
+      .code::after {
+        display: none;
+        content: var(--after-content);
+        position: absolute;
+        top: 0;
+        right: var(--scroll-offset);
+        cursor: pointer;
+      }
+
+      .code:hover::after {
+        display: block;
       }
 
       .comment {
@@ -62,7 +119,78 @@
   </head>
 
   <body>
-    <div class="block">
+    <h1>Java cheat sheet - work in progress</h1>
+    
+    <div id="table-of-contents">
+      <h2>Table of contents</h2>
+      <a href="#variables">Variables</a>
+      <a href="#primitive-types">Primitive types</a>
+      <a href="#non-primitive-types">Non-Primitive types</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#strings">Strings</a>
+      <a href="#characters">Characters</a>
+      <a href="#arrays">Arrays</a>
+      <a href="#collections">Collections</a>
+      <a href="#arraylists">ArrayLists</a>
+      <a href="#linkedlists">LinkedLists</a>
+      <a href="#hashsets">HashSets</a>
+      <a href="#treesets">TreeSets</a>
+      <a href="#linkedhashsets">LinkedHashSets</a>
+      <a href="#priorityqueues">PriorityQueues</a>
+      <a href="#hashmaps">HashMaps</a>
+      <a href="#treemaps">TreeMaps</a>
+      <a href="#linkedhashmaps">LinkedHashMaps</a>
+      <a href="#stacks">Stacks</a>
+      <a href="#conditional-statements">Conditional statements</a>
+      <a href="#loops">Loops</a>
+      <a href="#classes-and-objects">Classes and objects</a>
+      <a href="#access-modifiers">Access modifiers</a>
+      <a href="#getters-and-setters">Getters and setters</a>
+      <a href="#inheritance">Inheritance</a>
+      <a href="#super-keyword">super keyword</a>
+      <a href="#constructor-overloading">Constructor overloading</a>
+      <a href="#method-overloading">Method overloading</a>
+      <a href="#method-overriding">Method overriding</a>
+      <a href="#abstract-classes">Abstract classes</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#anonymous-classes">Anonymous classes</a>
+      <a href="#inheritance-vs-association-vs-aggregation-vs-composition">Inheritance vs Association vs Aggregation vs Composition</a>
+      <a href="#final-keyword">final keyword</a>
+      <a href="#wrapper-classes-and-autoboxing">Wrapper classes and autoboxing</a>
+      <a href="#expressions-and-operators">Expressions and operators</a>
+      <a href="#user-input-output">User input/output</a>
+      <a href="#type-casting--widening--narrowing-">Type casting (widening, narrowing)</a>
+      <a href="#exception-handling">Exception handling</a>
+      <a href="#classic-i-o">Classic I/O</a>
+      <a href="#java-nio">Java NIO</a>
+      <a href="#serialization">Serialization</a>
+      <a href="#printf">Printf</a>
+      <a href="#varargs">Varargs</a>
+      <a href="#lambda-expressions">Lambda expressions</a>
+      <a href="#functional-interfaces">Functional interfaces</a>
+      <a href="#streams-api">Streams API</a>
+      <a href="#optional-class">Optional class</a>
+      <a href="#method-references">Method references</a>
+      <a href="#var--java-----">var (Java 10+)</a>
+      <a href="#concurrency---multithreading">Concurrency &amp; Multithreading</a>
+      <a href="#parallelism">Parallelism</a>
+      <a href="#generics">Generics</a>
+      <a href="#annotations">Annotations</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#enums">Enums</a>
+      <a href="#inner-nested-classes">Inner/nested classes</a>
+      <a href="#packages-and-imports">Packages and imports</a>
+      <a href="#java-modules--jpms-">Java modules (JPMS)</a>
+      <a href="#unit-testing">Unit testing</a>
+      <a href="#date---time">Date &amp; time</a>
+      <a href="#build-tools">Build tools</a>
+      <a href="#javadoc">JavaDoc</a>
+      <a href="#timers">Timers</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#shell-commands">Shell commands</a>
+    </div>
+
+    <div class="block" id="variables">
       <h2 class="title">Variables</h2>
 
       <p class="code">String name = "Hello World";</p>
@@ -72,7 +200,7 @@
       <p class="comment">Creates variable that cannot be reassigned.</p>
     </div>
 
-    <div class="block">
+    <div class="block" id="primitive-types">
       <h2 class="title">Primitive types</h2>
       <p class="comment">
         Primitive data types are the most basic types of data that are not objects.
@@ -125,7 +253,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="non-primitive-types">
       <h2 class="title">Non-Primitive types</h2>
       <p class="comment">
         Non-primitive types (also called reference types) are more complex than primitive types because they refer to objects rather than storing raw values.
@@ -241,7 +369,7 @@
       <p class="comment">
         Important Notes on Reference Types:
         <br>
-        <ul>
+        </p><ul>
           <li>Passing objects to methods: Objects are passed by reference, meaning changes inside a method affect the original object.</li>
           <li>
             <p class="code">
@@ -258,10 +386,10 @@
           </li>
           <li>Memory management: Java has garbage collection, which automatically removes unreferenced objects.</li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="numbers">
       <h2 class="title">Numbers</h2>
 
       <p class="code">
@@ -432,7 +560,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="strings">
       <h2 class="title">Strings</h2>
 
       <p class="code">
@@ -635,13 +763,13 @@
       </p>
       <p class="comment">
         Formats string.
-        <ul>
+        </p><ul>
           <li>%s = String</li>
           <li>%d = Integer</li>
           <li>%f = Float/Double</li>
           <li>%.2f = Float (2 decimal places)</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         String a = "Java";
@@ -781,7 +909,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="characters">
       <h2 class="title">Characters</h2>
 
       <p class="code">
@@ -843,7 +971,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="arrays">
       <h2 class="title">Arrays</h2>
 
       <p class="comment">
@@ -864,13 +992,13 @@
       </p>
       <p class="comment">
         Using this method an array is initialized with default values:
-        <ul>
+        </p><ul>
           <li>int - 0</li>
           <li>double - 0.0</li>
           <li>boolean - false</li>
           <li>String / Object - null</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         int[] numbers = {10, 20, 30, 40, 50};
@@ -1033,7 +1161,7 @@
         import java.util.ArrayList;
         <br>
         <br>
-        ArrayList&lt;Integer&gt; list = new ArrayList&LT;&GT;();
+        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();
         <br>
         list.add(10);
         <br>
@@ -1158,7 +1286,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="collections">
       <h2 class="title">Collections</h2>
 
       <p class="comment">
@@ -1238,7 +1366,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="arraylists">
       <h2 class="title">ArrayLists</h2>
 
       <p class="comment">
@@ -1445,11 +1573,11 @@
         Normally, ArrayList in Java is type-safe, it stores elements of a single type, like ArrayList&lt;String&gt; or ArrayList&lt;Integer&gt;.
         But if you want to store different types in the same list (like String, Integer, Boolean, etc.) you can do it these ways.
 
-        <ul>
+        </p><ul>
           <li>Method 1 is easy to implement and supports any data type (even custom objects) but you lose type safety, you'll need to cast if you want to treat elements as specific types.</li>
           <li>Method 2 is clean, organized, type-safe and structured.</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
@@ -1564,7 +1692,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="linkedlists">
       <h2 class="title">LinkedLists</h2>
 
       <p class="comment">
@@ -1670,7 +1798,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="hashsets">
       <h2 class="title">HashSets</h2>
 
       <p class="comment">
@@ -1804,7 +1932,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="treesets">
       <h2 class="title">TreeSets</h2>
 
       <p class="comment">
@@ -1819,12 +1947,12 @@
         <br>
         // Using it with strings
         <br>
-        TreeSet&lt;String&gt; names = new TreeSet&LT;&GT;();
+        TreeSet&lt;String&gt; names = new TreeSet&lt;&gt;();
         <br>
         <br>
         // Using it with integers
         <br>
-        TreeSet&lt;Integer&gt; numbers = new TreeSet&LT;&GT;();
+        TreeSet&lt;Integer&gt; numbers = new TreeSet&lt;&gt;();
       </p>
       <p class="comment">
         Creates a TreeSet.
@@ -1878,7 +2006,7 @@
       </p>
 
       <p class="code">
-        TreeSet&lt;String&gt; reverseOrder = new TreeSet&LT;&GT;(Collections.reverseOrder());
+        TreeSet&lt;String&gt; reverseOrder = new TreeSet&lt;&gt;(Collections.reverseOrder());
         <br>
         reverseOrder.add("Java");
         <br>
@@ -1894,25 +2022,25 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="linkedhashsets">
       <h2 class="title">LinkedHashSets</h2>
 
       <p class="comment">
         A LinkedHashSet is a collection that:
 
-        <ul>
+        </p><ul>
           <li>Only stores unique elements (like a HashSet)</li>
           <li>Maintains insertion order (unlike HashSet)</li>
           <li>Offers constant-time performance for basic operations (add, remove, contains)</li>
         </ul>
         It's implemented using a hash table with a linked list running through it.
-      </p>
+      <p></p>
 
       <p class="code">
         import java.util.LinkedHashSet;
         <br>
         <br>
-        LinkedHashSet&lt;String&gt; languages = new LinkedHashSet&LT;&GT;();
+        LinkedHashSet&lt;String&gt; languages = new LinkedHashSet&lt;&gt;();
       </p>
       <p class="comment">
         Creates a LinkedHashSet.
@@ -1992,7 +2120,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="priorityqueues">
       <h2 class="title">PriorityQueues</h2>
 
       <p class="comment">
@@ -2120,7 +2248,7 @@
       </p>
 
       <p class="code">
-        PriorityQueue&lt;Integer&gt; copy = new PriorityQueue&LT;&GT;(pq); // Clone it
+        PriorityQueue&lt;Integer&gt; copy = new PriorityQueue&lt;&gt;(pq); // Clone it
         <br>
         <br>
         while (!copy.isEmpty()) {
@@ -2134,7 +2262,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="hashmaps">
       <h2 class="title">HashMaps</h2>
 
       <p class="comment">
@@ -2268,7 +2396,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="treemaps">
       <h2 class="title">TreeMaps</h2>
 
       <p class="comment">
@@ -2295,7 +2423,7 @@
         map.put("Cherry", 3);
         <br>
         <br>
-        map.put("Date", 4); // Adds "Date" => 4
+        map.put("Date", 4); // Adds "Date" =&gt; 4
         <br>
         map.put("Apple", 10); // Updates value of "Apple" to 10
       </p>
@@ -2405,7 +2533,7 @@
       <p class="code">
         for (Map.Entry&lt;String, Integer&gt; entry : map.entrySet()) {
           &nbsp;&nbsp;<br>
-          &nbsp;&nbsp;System.out.println(entry.getKey() + " => " + entry.getValue());
+          &nbsp;&nbsp;System.out.println(entry.getKey() + " =&gt; " + entry.getValue());
           &nbsp;&nbsp;<br>
         }
       </p>
@@ -2414,7 +2542,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="linkedhashmaps">
       <h2 class="title">LinkedHashMaps</h2>
 
       <p class="comment">
@@ -2522,7 +2650,7 @@
       <p class="code">
         for (var entry : map.entrySet()) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;System.out.println(entry.getKey() + " => " + entry.getValue());
+        &nbsp;&nbsp;System.out.println(entry.getKey() + " =&gt; " + entry.getValue());
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -2544,7 +2672,7 @@
         If you do this iterating with entrySet() will follow access order instead of insertion order.
         <br>
         (16, 0.75f, true) is passed to the constructor of LinkedHashMap, and it means:
-        <ul>
+        </p><ul>
           <li>
             16 - Initial capacity - 
             This is how many buckets the map starts with internally.
@@ -2566,10 +2694,10 @@
             This is super useful if you're building something like an LRU cache, where you want to track the most recently accessed items.
           </li>
         </ul>
-      </p>
+      <p></p>
     </div>
 
-    <div class="block">
+    <div class="block" id="stacks">
       <h2 class="title">Stacks</h2>
 
       <p class="comment">
@@ -2588,12 +2716,12 @@
         <br>
         // Method 1
         <br>
-        Stack&lt;String&gt; stack = new Stack&LT;&GT;();
+        Stack&lt;String&gt; stack = new Stack&lt;&gt;();
         <br>
         <br>
         // Method 2
         <br>
-        Stack&lt;Integer&gt; numbers = new Stack&LT;&GT;();
+        Stack&lt;Integer&gt; numbers = new Stack&lt;&gt;();
       </p>
       <p class="comment">
         Creates a Stack.
@@ -2660,7 +2788,7 @@
       </p>
 
       <p class="code">
-        for (int i = stack.size() - 1; i >= 0; i--) {
+        for (int i = stack.size() - 1; i &gt;= 0; i--) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println(stack.get(i));
         &nbsp;&nbsp;<br>
@@ -2671,14 +2799,14 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="conditional-statements">
       <h2 class="title">Conditional statements</h2>
 
       <p class="code">
         int age = 18;
         <br>
         <br>
-        if (age >= 18) {
+        if (age &gt;= 18) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println("You're an adult.");
         &nbsp;&nbsp;<br>
@@ -2692,7 +2820,7 @@
         int age = 16;
         <br>
         <br>
-        if (age >= 18) {
+        if (age &gt;= 18) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println("Adult");
         &nbsp;&nbsp;<br>
@@ -2710,15 +2838,15 @@
         int score = 75;
         <br>
         <br>
-        if (score >= 90) {
+        if (score &gt;= 90) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println("Grade A");
         &nbsp;&nbsp;<br>
-        } else if (score >= 80) {
+        } else if (score &gt;= 80) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println("Grade B");
         &nbsp;&nbsp;<br>
-        } else if (score >= 70) {
+        } else if (score &gt;= 70) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;System.out.println("Grade C");
         &nbsp;&nbsp;<br>
@@ -2735,7 +2863,7 @@
       <p class="code">
         int age = 20;
         <br>
-        String result = (age >= 18) ? "Adult" : "Minor";
+        String result = (age &gt;= 18) ? "Adult" : "Minor";
         <br>
         System.out.println(result); // Adult        
       </p>
@@ -2784,11 +2912,11 @@
         <br>
         String result = switch (day) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case 1 -> "Monday";
+        &nbsp;&nbsp;case 1 -&gt; "Monday";
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case 2 -> "Tuesday";
+        &nbsp;&nbsp;case 2 -&gt; "Tuesday";
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case 3 -> {
+        &nbsp;&nbsp;case 3 -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Logging: mid-week");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -2796,9 +2924,9 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case 6, 7 -> "Weekend";
+        &nbsp;&nbsp;case 6, 7 -&gt; "Weekend";
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default -> "Unknown";
+        &nbsp;&nbsp;default -&gt; "Unknown";
         &nbsp;&nbsp;<br>
         };
         <br>
@@ -2811,7 +2939,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="loops">
       <h2 class="title">Loops</h2>
 
       <p class="code">
@@ -2904,7 +3032,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="classes-and-objects">
       <h2 class="title">Classes and objects</h2>
 
       <p class="code">
@@ -2957,7 +3085,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="access-modifiers">
       <h2 class="title">Access modifiers</h2>
 
       <p class="code">
@@ -3076,7 +3204,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="getters-and-setters">
       <h2 class="title">Getters and setters</h2>
 
       <p class="comment">
@@ -3112,7 +3240,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public void setName(String newName) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;if (newName != null && !newName.isEmpty()) {
+        &nbsp;&nbsp;&nbsp;&nbsp;if (newName != null &amp;&amp; !newName.isEmpty()) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.name = newName;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -3149,7 +3277,7 @@
       </ul>
     </div>
 
-    <div class="block">
+    <div class="block" id="inheritance">
       <h2 class="title">Inheritance</h2>
 
       <p class="comment">
@@ -3221,7 +3349,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="super-keyword">
       <h2 class="title">super keyword</h2>
 
       <p class="comment">
@@ -3314,7 +3442,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="constructor-overloading">
       <h2 class="title">Constructor overloading</h2>
 
       <p class="code">
@@ -3439,7 +3567,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="method-overloading">
       <h2 class="title">Method overloading</h2>
 
       <p class="code">
@@ -3540,7 +3668,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="method-overriding">
       <h2 class="title">Method overriding</h2>
 
       <p class="comment">
@@ -3607,7 +3735,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="abstract-classes">
       <h2 class="title">Abstract classes</h2>
 
       <p class="comment">
@@ -3670,7 +3798,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="interfaces">
       <h2 class="title">Interfaces</h2>
 
       <p class="comment">
@@ -3766,7 +3894,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="anonymous-classes">
       <h2 class="title">Anonymous classes</h2>
 
       <p class="comment">
@@ -3833,7 +3961,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="inheritance-vs-association-vs-aggregation-vs-composition">
       <h2 class="title">Inheritance vs Association vs Aggregation vs Composition</h2>
 
       <p class="code">
@@ -4021,7 +4149,7 @@
       </table>
     </div>
 
-    <div class="block">
+    <div class="block" id="final-keyword">
       <h2 class="title">final keyword</h2>
 
       <p class="comment">
@@ -4091,7 +4219,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="wrapper-classes-and-autoboxing">
       <h2 class="title">Wrapper classes and autoboxing</h2>
 
       <p class="comment">
@@ -4207,7 +4335,7 @@
         System.out.println(x); // 5          
       </p>
       <p class="comment">
-        An example of autoboxing & unboxing.
+        An example of autoboxing &amp; unboxing.
       </p>
 
       <p class="code">
@@ -4221,7 +4349,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="expressions-and-operators">
       <h2 class="title">Expressions and operators</h2>
 
       <table>
@@ -4587,7 +4715,7 @@
       </p>
 
       <p class="code">
-        int result = (a > b) ? a : b;
+        int result = (a &gt; b) ? a : b;
       </p>
       <p class="comment">
         The ternary operator is basically a short if-else expression.
@@ -4612,7 +4740,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="user-input-output">
       <h2 class="title">User input/output</h2>
       
       <p class="code">
@@ -4724,7 +4852,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="type-casting--widening--narrowing-">
       <h2 class="title">Type casting (widening, narrowing)</h2>
 
       <p class="comment">
@@ -4777,7 +4905,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="exception-handling">
       <h2 class="title">Exception handling</h2>
 
       <p class="code">
@@ -4957,7 +5085,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="classic-i-o">
       <h2 class="title">Classic I/O</h2>
 
       <p class="code">
@@ -5258,7 +5386,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="java-nio">
       <h2 class="title">Java NIO</h2>
 
       <p class="comment">
@@ -5508,7 +5636,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.sorted(Comparator.reverseOrder()) // Delete children before parent
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(path -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(path -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -5597,7 +5725,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="serialization">
       <h2 class="title">Serialization</h2>
 
       <p class="comment">
@@ -5699,7 +5827,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="printf">
       <h2 class="title">Printf</h2>
 
       <p class="code">
@@ -5870,7 +5998,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="varargs">
       <h2 class="title">Varargs</h2>
 
       <p class="code">
@@ -6019,7 +6147,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="lambda-expressions">
       <h2 class="title">Lambda expressions</h2>
 
       <p class="code">
@@ -6043,7 +6171,7 @@
         <br>
         // With lambda:
         <br>
-        names.forEach(name -> System.out.println(name));
+        names.forEach(name -&gt; System.out.println(name));
       </p>
       <p class="comment">
         A lambda expression is essentially a shorter way to write anonymous functions, that is, a block of code that you can pass around and execute later.
@@ -6057,11 +6185,11 @@
         <br>
         numbers.stream()
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.filter(n -> n % 2 == 0) // keep even numbers
+        &nbsp;&nbsp;.filter(n -&gt; n % 2 == 0) // keep even numbers
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.map(n -> n * n) // square them
+        &nbsp;&nbsp;.map(n -&gt; n * n) // square them
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.forEach(n -> System.out.println(n)); // print result
+        &nbsp;&nbsp;.forEach(n -&gt; System.out.println(n)); // print result
         &nbsp;&nbsp;<br>
         <br>
         // Output:
@@ -6108,7 +6236,7 @@
       <span>Syntax alternatives</span>
 
       <p class="code">
-        Predicate&lt;Integer&gt; isEven = n -> n % 2 == 0;
+        Predicate&lt;Integer&gt; isEven = n -&gt; n % 2 == 0;
         <br>
         System.out.println(isEven.test(4)); // true
       </p>
@@ -6126,7 +6254,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;int base = 10; // effectively final (not changed later)
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> System.out.println("Base value: " + base);
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -&gt; System.out.println("Base value: " + base);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;r.run();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6148,7 +6276,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;int base = 10;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> System.out.println("Base value: " + base);
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -&gt; System.out.println("Base value: " + base);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;base = 20; // causes compile-time error!
@@ -6187,7 +6315,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;AtomicInteger counter = new AtomicInteger(0);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable r = () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;counter.incrementAndGet();
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6210,7 +6338,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="functional-interfaces">
       <h2 class="title">Functional interfaces</h2>
 
       <p class="comment">
@@ -6237,7 +6365,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;// Using a lambda expression to implement the interface
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Greeting greet = (name) -> System.out.println("Hello, " + name + "!");
+        &nbsp;&nbsp;&nbsp;&nbsp;Greeting greet = (name) -&gt; System.out.println("Hello, " + name + "!");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;greet.sayHello("Java");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6325,13 +6453,13 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Predicate&lt;Integer&gt; isEven = n -> n % 2 == 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;Predicate&lt;Integer&gt; isEven = n -&gt; n % 2 == 0;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Function&lt;String, Integer&gt; length = s -> s.length();
+        &nbsp;&nbsp;&nbsp;&nbsp;Function&lt;String, Integer&gt; length = s -&gt; s.length();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Consumer&lt;String&gt; printer = s -> System.out.println("Hello, " + s);
+        &nbsp;&nbsp;&nbsp;&nbsp;Consumer&lt;String&gt; printer = s -&gt; System.out.println("Hello, " + s);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Supplier&lt;Double&gt; randomValue = () -> Math.random();
+        &nbsp;&nbsp;&nbsp;&nbsp;Supplier&lt;Double&gt; randomValue = () -&gt; Math.random();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(isEven.test(4)); // true
@@ -6351,7 +6479,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="streams-api">
       <h2 class="title">Streams API</h2>
 
       <p class="comment">
@@ -6428,7 +6556,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;List&lt;String&gt; result = names.stream()
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.filter(name -> name.startsWith("C")) // keep names that start with "C"
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.filter(name -&gt; name.startsWith("C")) // keep names that start with "C"
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.map(String::toUpperCase) // convert to uppercase
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6452,7 +6580,7 @@
         <br>
         List&lt;Integer&gt; squares = numbers.stream()
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.map(n -> n * n)
+        &nbsp;&nbsp;.map(n -&gt; n * n)
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.collect(Collectors.toList());
       </p>
@@ -6463,7 +6591,7 @@
       <p class="code">
         long count = numbers.stream()
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.filter(n -> n > 3)
+        &nbsp;&nbsp;.filter(n -&gt; n &gt; 3)
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.count();
       </p>
@@ -6474,14 +6602,14 @@
       <p class="code">
         int sum = numbers.stream()
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.reduce(0, (a, b) -> a + b); // or .reduce(Integer::sum)
+        &nbsp;&nbsp;.reduce(0, (a, b) -&gt; a + b); // or .reduce(Integer::sum)
       </p>
       <p class="comment">
         Returns sum of elements.
       </p>
 
       <p class="code">
-        Map&lt;Integer, List&lt;String&gt;> groupedByLength = names.stream()
+        Map&lt;Integer, List&lt;String&gt;&gt; groupedByLength = names.stream()
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;.collect(Collectors.groupingBy(String::length));
       </p>
@@ -6533,7 +6661,7 @@
       <span>Stream vs Collection</span>
     </div>
 
-    <div class="block">
+    <div class="block" id="optional-class">
       <h2 class="title">Optional class</h2>
 
       <p class="comment">
@@ -6587,7 +6715,7 @@
       <p class="code">
         String result = Optional.ofNullable(null)
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.orElseGet(() -> "Computed Default");
+        &nbsp;&nbsp;.orElseGet(() -&gt; "Computed Default");
       </p>
       <p class="comment">
         Like orElse(), but takes a Supplier (a lambda that runs only if needed).
@@ -6596,7 +6724,7 @@
       <p class="code">
         String value = Optional.ofNullable(null)
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;.orElseThrow(() -> new IllegalArgumentException("Value missing!"));
+        &nbsp;&nbsp;.orElseThrow(() -&gt; new IllegalArgumentException("Value missing!"));
       </p>
       <p class="comment">
         Throws an exception if the value is missing.
@@ -6616,7 +6744,7 @@
       <p class="code">
         Optional&lt;String&gt; name = Optional.of("Java");
         <br>
-        Optional&lt;String&gt; upper = name.flatMap(n -> Optional.of(n.toUpperCase()));
+        Optional&lt;String&gt; upper = name.flatMap(n -&gt; Optional.of(n.toUpperCase()));
       </p>
       <p class="comment">
         flatMap() is used when the function itself returns an Optional.
@@ -6625,7 +6753,7 @@
       <p class="code">
         Optional&lt;String&gt; name = Optional.of("Java");
         <br>
-        name = name.filter(n -> n.startsWith("J"));
+        name = name.filter(n -&gt; n.startsWith("J"));
         <br>
         System.out.println(name.isPresent()); // true
       </p>
@@ -6636,7 +6764,7 @@
       <p class="code">
         // Without Optional:
         <br>
-        if (person != null && person.getAddress() != null) {
+        if (person != null &amp;&amp; person.getAddress() != null) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;return person.getAddress().getCity();
         &nbsp;&nbsp;<br>
@@ -6663,7 +6791,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="method-references">
       <h2 class="title">Method references</h2>
 
       <p class="comment">
@@ -6674,7 +6802,7 @@
       <p class="code">
         // Without method reference:
         <br>
-        list.forEach(name -> System.out.println(name));
+        list.forEach(name -&gt; System.out.println(name));
         <br>
         <br>
         // With method reference:
@@ -6696,7 +6824,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;List&lt;Integer&gt; numbers = Arrays.asList(5, 2, 8, 1);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;numbers.sort(Integer::compare); // instead of (a, b) -> Integer.compare(a, b)
+        &nbsp;&nbsp;&nbsp;&nbsp;numbers.sort(Integer::compare); // instead of (a, b) -&gt; Integer.compare(a, b)
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(numbers);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6711,7 +6839,7 @@
         <br>
         ClassName::staticMethodName
         <br>
-        In the above example Integer::compare replaces the lambda (a, b) -> Integer.compare(a, b).
+        In the above example Integer::compare replaces the lambda (a, b) -&gt; Integer.compare(a, b).
       </p>
 
       <p class="code">
@@ -6727,7 +6855,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;Printer printer = new Printer();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;names.forEach(printer::printName); // instead of name -> printer.printName(name)
+        &nbsp;&nbsp;&nbsp;&nbsp;names.forEach(printer::printName); // instead of name -&gt; printer.printName(name)
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -6756,7 +6884,7 @@
         List&lt;String&gt; names = Arrays.asList("java", "python", "c++");
         <br>
         <br>
-        // Instead of (s1, s2) -> s1.compareToIgnoreCase(s2)
+        // Instead of (s1, s2) -&gt; s1.compareToIgnoreCase(s2)
         <br>
         names.sort(String::compareToIgnoreCase);
         <br>
@@ -6801,7 +6929,7 @@
         <br>
         ClassName::new
         <br>
-        In the example above StringBuilder::new replaces a lambda like () -> new StringBuilder();
+        In the example above StringBuilder::new replaces a lambda like () -&gt; new StringBuilder();
       </p>
 
       <p class="code">
@@ -6841,7 +6969,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="var--java-----">
       <h2 class="title">var (Java 10+)</h2>
 
       <p class="code">
@@ -6932,7 +7060,7 @@
       <p class="code">
         for (var entry : map.entrySet()) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;System.out.println(entry.getKey() + " -> " + entry.getValue());
+        &nbsp;&nbsp;System.out.println(entry.getKey() + " -&gt; " + entry.getValue());
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -6948,8 +7076,8 @@
       </p>
     </div>
 
-    <div class="block">
-      <h2 class="title">Concurrency & Multithreading</h2>
+    <div class="block" id="concurrency---multithreading">
+      <h2 class="title">Concurrency &amp; Multithreading</h2>
 
       <p class="comment">
         In Java multithreading is the most common way to achieve concurrency.
@@ -7035,7 +7163,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -> System.out.println("Running in thread: " + Thread.currentThread().getName()));
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -&gt; System.out.println("Running in thread: " + Thread.currentThread().getName()));
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;t1.start();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7094,7 +7222,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Thread started...");
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7130,7 +7258,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) throws InterruptedException {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread worker = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread worker = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Worker thread running...");
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7168,7 +7296,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) throws InterruptedException {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7210,7 +7338,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) throws InterruptedException {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread t1 = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7277,7 +7405,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) throws InterruptedException {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread worker = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread worker = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (running) { 
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7328,7 +7456,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int taskId = i;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executor.submit(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executor.submit(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Running task " + taskId + " on " + Thread.currentThread().getName());
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7361,7 +7489,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;ExecutorService executor = Executors.newSingleThreadExecutor();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Callable&lt;Integer&gt task = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Callable&lt;Integer&gt; task = () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Calculating...");
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7404,7 +7532,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;for (int i = 1; i &lt;= 3; i++) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(Thread.currentThread().getName() + " finished task");
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7445,7 +7573,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int id = i;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7491,7 +7619,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public static void main(String[] args) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable task = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable task = () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7547,7 +7675,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;Object lock = new Object();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread waiter = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread waiter = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synchronized (lock) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7570,7 +7698,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;});
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Thread notifier = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Thread notifier = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7627,7 +7755,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;Object lock = new Object();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable waiter = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable waiter = () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synchronized (lock) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7655,7 +7783,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;new Thread(waiter, "Thread B").start();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7703,7 +7831,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;for (String file : files) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thread downloadThread = new Thread(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thread downloadThread = new Thread(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Downloading " + file + "...");
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7741,7 +7869,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="parallelism">
       <h2 class="title">Parallelism</h2>
 
       <p class="comment">
@@ -7759,7 +7887,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;ExecutorService executor = Executors.newFixedThreadPool(3); // 3 threads
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;Runnable task = () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;Runnable task = () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;String name = Thread.currentThread().getName();
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7774,7 +7902,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;};
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i < 5; i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i &lt; 5; i++) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executor.submit(task);
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7812,7 +7940,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;numbers.parallelStream()
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(n -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.forEach(n -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Processing " + n + " on " + Thread.currentThread().getName());
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -7860,11 +7988,11 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;protected Long compute() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;if (end - start <= THRESHOLD) {
+        &nbsp;&nbsp;&nbsp;&nbsp;if (end - start &lt;= THRESHOLD) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;long sum = 0;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = start; i < end; i++) sum += numbers[i];
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = start; i &lt; end; i++) sum += numbers[i];
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return sum;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -8024,7 +8152,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="generics">
       <h2 class="title">Generics</h2>
 
       <p class="comment">
@@ -8381,7 +8509,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="annotations">
       <h2 class="title">Annotations</h2>
 
       <p class="code">
@@ -8475,7 +8603,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RunNow annotation = method.getAnnotation(RunNow.class);
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i < annotation.times(); i++) {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i &lt; annotation.times(); i++) {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method.invoke(service); // call annotated method
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -8701,7 +8829,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="reflection">
       <h2 class="title">Reflection</h2>
 
       <p class="comment">
@@ -8874,7 +9002,7 @@
           <tr>
             <td><code>Field</code></td>
             <td><code>get()</code> / <code>set()</code></td>
-            <td>Gets or sets a field&rsquo;s value</td>
+            <td>Gets or sets a field’s value</td>
           </tr>
           <tr>
             <td><code>Method</code></td>
@@ -8891,7 +9019,7 @@
       <span>Common reflection methods</span>
     </div>
 
-    <div class="block">
+    <div class="block" id="enums">
       <h2 class="title">Enums</h2>
 
       <p class="comment">
@@ -9050,11 +9178,11 @@
       <p class="code">
         switch (today) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case MONDAY -> System.out.println("Back to work!");
+        &nbsp;&nbsp;case MONDAY -&gt; System.out.println("Back to work!");
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;case FRIDAY -> System.out.println("Almost weekend!");
+        &nbsp;&nbsp;case FRIDAY -&gt; System.out.println("Almost weekend!");
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default -> System.out.println("Just another day.");
+        &nbsp;&nbsp;default -&gt; System.out.println("Just another day.");
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -9088,7 +9216,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="inner-nested-classes">
       <h2 class="title">Inner/nested classes</h2>
 
       <p class="comment">
@@ -9302,7 +9430,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="packages-and-imports">
       <h2 class="title">Packages and imports</h2>
 
       <p class="comment">
@@ -9440,7 +9568,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="java-modules--jpms-">
       <h2 class="title">Java modules (JPMS)</h2>
 
       <p class="comment">
@@ -9643,7 +9771,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="unit-testing">
       <h2 class="title">Unit testing</h2>
 
       <p class="code">
@@ -9757,7 +9885,7 @@
         <br>
         assertNotNull(value);
         <br>
-        assertThrows(Exception.class, () -> { ... });
+        assertThrows(Exception.class, () -&gt; { ... });
       </p>
 
       <p class="code">
@@ -9765,7 +9893,7 @@
         <br>
         void testDivideByZero() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;assertThrows(ArithmeticException.class, () -> {
+        &nbsp;&nbsp;assertThrows(ArithmeticException.class, () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;int result = 10 / 0;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -9801,7 +9929,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;IllegalArgumentException ex =
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;assertThrows(IllegalArgumentException.class, () -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;assertThrows(IllegalArgumentException.class, () -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;safeDivide(10, 0);
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -9860,7 +9988,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public boolean isValidUsername(String name) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return name != null && name.length() >= 3;
+        &nbsp;&nbsp;&nbsp;&nbsp;return name != null &amp;&amp; name.length() &gt;= 3;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -9919,9 +10047,9 @@
       <p class="code">
         // Method to test that runs asynchronously:
         <br>
-        public CompletableFuture<String> fetchData() {
+        public CompletableFuture&lt;string&gt; fetchData() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;return CompletableFuture.supplyAsync(() -> {
+        &nbsp;&nbsp;return CompletableFuture.supplyAsync(() -&gt; {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;try {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -9942,7 +10070,7 @@
         <br>
         void testAsyncFetch() throws Exception {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;CompletableFuture<String> future = fetchData();
+        &nbsp;&nbsp;CompletableFuture&lt;string&gt; future = fetchData();
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;// Block until result is ready (or timeout)
@@ -10020,8 +10148,8 @@
       </p>
     </div>
 
-    <div class="block">
-      <h2 class="title">Date & time</h2>
+    <div class="block" id="date---time">
+      <h2 class="title">Date &amp; time</h2>
 
       <p class="comment">
         Java has two different systems for date and time operations:
@@ -10242,7 +10370,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="build-tools">
       <h2 class="title">Build tools</h2>
       
       <p class="comment">
@@ -10372,23 +10500,23 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="javadoc">
       <h2 class="title">JavaDoc</h2>
     </div>
 
-    <div class="block">
+    <div class="block" id="timers">
       <h2 class="title">Timers</h2>
       TimerTask
     </div>
 
-    <div class="block">
+    <div class="block" id="monitoring">
       <h2 class="title">Monitoring</h2>
       runtime.totalMemory()
       <br>
       runtime.freeMemory();
     </div>
 
-    <div class="block">
+    <div class="block" id="shell-commands">
       <h2 class="title">Shell commands</h2>
     </div>
     
@@ -10422,5 +10550,95 @@
         GNU General Public License v3.0 or later
       </p>
     </div>
+
+    <script>
+      // Click-to-copy click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('code')) return;
+
+        const boxWidth = event.target.offsetWidth;
+        const clickedPositionX = event.layerX;
+        if (clickedPositionX < boxWidth - 20) return;
+        
+        const clickedPositionY = event.layerY;
+        if (clickedPositionY > 20) return;
+
+        let processedInnerText = event.target.innerText;
+        // Remove all non-breaking space character
+        processedInnerText = processedInnerText.replaceAll(' ', ' ');
+        // Remove trailing white space characters
+        processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
+
+        navigator.clipboard.writeText(processedInnerText);
+
+        event.target.style.setProperty('--after-content', '"code copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"📋"');
+        }, 3000);
+      });
+
+      // Click-to-copy icon reposition on scroll
+      document.querySelectorAll('p.code').forEach(function(item) {
+        item.addEventListener('scroll', function(event) {
+          event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
+        });
+      });
+
+      // Anchors click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('title')) return;
+
+        const blockId = event.target.closest('.block').id;
+
+        const currentUrlWithoutAnchor = window.location.href.replace(/#.*$/, "");
+
+        const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
+
+        navigator.clipboard.writeText(newUrlWithAnchor);
+
+        event.target.style.setProperty('--after-content', '"link copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"🔗"');
+        }, 3000);
+      });
+
+      // Anchors highlight
+      if (window.location.hash) {
+        const targetElement = document.querySelector(`${window.location.hash}`);
+        
+        setTimeout(function() {
+          targetElement?.style.setProperty('background-color', 'rgb(55,55,55)');
+        }, 500);
+
+        setTimeout(function() {
+          targetElement?.style.removeProperty('background-color');
+        }, 5000);
+      }
+
+      // Table-of-contents link click
+      document.querySelectorAll('#table-of-contents a')?.forEach(function(item) {
+        item.addEventListener('click', function(event) {
+          event.preventDefault();
+
+          const href = event.target.getAttribute('href');
+          if (!href) return;
+
+          const targetElement = document.querySelector(href);
+          if (!targetElement) return;
+
+          document.querySelector(href).scrollIntoView({ behavior: "smooth", block: "start" });
+
+          setTimeout(function() {
+            targetElement.style.setProperty('background-color', 'rgb(55,55,55)');
+          }, 1000);
+
+          setTimeout(function() {
+            targetElement.style.removeProperty('background-color');
+          }, 5000);
+        });
+      });
+    </script>
   </body>
 </html>
