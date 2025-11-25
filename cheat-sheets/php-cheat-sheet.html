@@ -7814,7 +7814,7 @@
 
     <div class="block">
       <h2 class="title">Output buffering control</h2>
-      
+
       <p class="comment">
         Normally, PHP sends output to the browser immediately when it is echoed or printed.
         But with output buffering, PHP stores the output in an internal buffer instead.
@@ -7879,7 +7879,7 @@
       </p>
       <p class="comment">
         ob_get_clean() returns buffer contents and clears it.
-        It's basically euivalent to this example.
+        It's the equivalent to this example.
       </p>
 
       <p class="code">
@@ -8018,7 +8018,228 @@
     <div class="block">
       <h2 class="title">Testing</h2>
 
-      PHPUnit
+      <p class="code">
+        composer require --dev phpunit/phpunit
+      </p>
+      <p class="comment">
+        PHPUnit is the main testing framework for PHP.
+        This is how you can install it.
+      </p>
+
+      <p class="code">
+        // tests/MathTest.php
+        <br>
+        use PHPUnit\Framework\TestCase;
+        <br>
+        <br>
+        class MathTest extends TestCase {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public function testAdd() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$this->assertEquals(4, 2 + 2);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Basic test example.
+        <br>
+        You can run it with:
+        <br>
+        vendor/bin/phpunit
+      </p>
+
+      <p class="code">
+        public function testSum() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Arrange
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$a = 5;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$b = 7;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Act
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$res = $a + $b;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;// Assert
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$this->assertSame(12, $res);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        A typical test class has:
+        <br>
+        Arrange - prepare data or object.
+        <br>
+        Act - call the code to test.
+        <br>
+        Assert - verify output.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Assertion</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>assertEquals($expected, $actual)</code></td>
+            <td>Value equality</td>
+          </tr>
+          <tr>
+            <td><code>assertSame($expected, $actual)</code></td>
+            <td>Strict equality (===)</td>
+          </tr>
+          <tr>
+            <td><code>assertTrue()</code> / <code>assertFalse()</code></td>
+            <td>Boolean check</td>
+          </tr>
+          <tr>
+            <td><code>assertNull()</code></td>
+            <td>Checks null</td>
+          </tr>
+          <tr>
+            <td><code>assertCount()</code></td>
+            <td>Count elements</td>
+          </tr>
+          <tr>
+            <td><code>assertInstanceOf()</code></td>
+            <td>Object type check</td>
+          </tr>
+          <tr>
+            <td><code>assertArrayHasKey()</code></td>
+            <td>Array key existence</td>
+          </tr>
+          <tr>
+            <td><code>assertStringContainsString()</code></td>
+            <td>Check substring</td>
+          </tr>
+          <tr>
+            <td><code>expectException()</code></td>
+            <td>Assert an exception happens</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common PHPUnit assertions</span>
+
+      <p class="code">
+        public function testException() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$this->expectException(InvalidArgumentException::class);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;throw new InvalidArgumentException();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This example shows testing for an exception.
+      </p>
+
+      <p class="code">
+        public function testLoggerWasCalled() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$logger = $this->createMock(Logger::class);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$logger->expects($this->once())
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;->method('log')
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;->with('test message');
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$service = new MyService($logger);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$service->doSomething();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Mocks help test code that depends on something external.
+        This example shows how to use PHPUnit's mocking system.
+        <br>
+        This way we:
+        <br>
+        Avoid calling a real database / API / filesystem
+        <br>
+        Control the behavior of dependencies
+        <br>
+        Ensure correct interaction (method calls, arguments)
+      </p>
+
+      <p class="code">
+        public function testUserIsSaved() {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$repo = new UserRepository($pdo);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$user = new User("Alice");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$repo->save($user);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$loaded = $repo->find("Alice");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;$this->assertEquals($user->getName(), $loaded->getName());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Integration tests check how components interact.
+        This example tests a repository with a real database.
+        Integration tests are slower but provide more confidence.
+      </p>
+
+      <p class="code">
+        $response = $client->request('GET', '/api/user/1');
+        <br>
+        $this->assertEquals(200, $response->getStatusCode());
+      </p>
+      <p class="comment">
+        In this example we test a REST API using Symfony HttpClient.
+      </p>
+
+      <p class="code">
+        composer require --dev phpstan/phpstan
+        <br>
+        vendor/bin/phpstan analyse src
+      </p>
+      <p class="comment">
+        Static analysis tools such as PHPStan don't run the code, but they scan it for errors.
+        <br>
+        They catch many bugs before runtime, as they can detect:
+        <br>
+        Type mismatches
+        <br>
+        Undefined variables
+        <br>
+        Incorrect method calls
+        <br>
+        Missing return types
+      </p>
+
+      <p class="code">
+        vendor/bin/phpunit --coverage-html coverage/
+      </p>
+      <p class="comment">
+        PHPUnit supports code coverage with Xdebug, which is very useful for bigger projects.
+        <br>
+        This generates an HTML report showing:
+        <br>
+        Which lines are executed
+        <br>
+        Untested code
+        <br>
+        Test coverage per file/class
+      </p>
     </div>
 
     <div style="width: 100%; text-align: center; margin-top: 50px;">
