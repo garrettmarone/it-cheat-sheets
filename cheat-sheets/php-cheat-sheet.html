@@ -4539,6 +4539,51 @@
         <br>
         1 if left &gt; right
       </p>
+
+      <p class="code">
+        // Old way:
+        <br>
+        $title = ' PHP 8.5 Released ';
+        <br>
+        $slug = strtolower(
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;str_replace('.', '',
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;str_replace(' ', '-',
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trim($title)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;)
+        &nbsp;&nbsp;<br>
+        );
+        <br>
+        <br>
+        var_dump($slug); // string(15) "php-85-released"
+        <br>
+        <br>
+        // New way:
+        <br>
+        $title = ' PHP 8.5 Released ';
+        <br>
+        $slug = $title
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;|> trim(...)
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;|> (fn($str) => str_replace(' ', '-', $str))
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;|> (fn($str) => str_replace('.', '', $str))
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;|> strtolower(...);
+        <br>
+        <br>
+        var_dump($slug); // string(15) "php-85-released"
+      </p>
+      <p class="comment">
+        The pipe operator (PHP 8.5+) allows chaining function calls together without dealing with intermediary variables.
+        This enables replacing many "nested calls" with a chain that can be read forwards, rather than inside-out.
+      </p>
     </div>
 
     <div class="block">
@@ -6793,6 +6838,27 @@
       <p class="comment">
         #[Override] (PHP 8.3+) ensures a method must override a parent method.
       </p>
+
+      <p class="code">
+        #[\NoDiscard]
+        <br>
+        function getPhpVersion(): string {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return 'PHP 8.5';
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        getPhpVersion();
+        <br>
+        // Warning:
+        <br>
+        The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)
+      </p>
+      <p class="comment">
+        By adding the #[\NoDiscard] attribute to a function, PHP will check whether the returned value is consumed and emit a warning if it is not. This allows improving the safety of APIs where the returned value is important, but it's easy to forget using the return value by accident.
+        The associated (void) cast can be used to indicate that a value is intentionally unused.
+      </p>
     </div>
 
     <div class="block">
@@ -7586,15 +7652,164 @@
     </div>
 
     <div class="block">
-      <h2 class="title">Structured metadata</h2>
-    </div>
+      <h2 class="title">Parsing URLs</h2>
 
-    <div class="block">
-      <h2 class="title">Union types</h2>
-    </div>
+      <p class="code">
+        $url = "https://example.com:8080/path/to/page?query=123#section";
+        <br>
+        <br>
+        $parts = parse_url($url);
+        <br>
+        <br>
+        print_r($parts);
+        <br>
+        <br>
+        // Output:
+        <br>
+        Array
+        <br>
+        (
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[scheme] => https
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[host] => example.com
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[port] => 8080
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[path] => /path/to/page
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[query] => query=123
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[fragment] => section
+        &nbsp;&nbsp;<br>
+        )
+      </p>
+      <p class="comment">
+        This function breaks a URL into components.
+      </p>
 
-    <div class="block">
-      <h2 class="title">Pipe operator</h2>
+      <p class="code">
+        $host = parse_url($url, PHP_URL_HOST);
+        <br>
+        echo $host; // example.com
+      </p>
+      <p class="comment">
+        It's possible to extract only one component.
+        <br>
+        Available constants:
+        <br>
+        PHP_URL_SCHEME
+        <br>
+        PHP_URL_HOST
+        <br>
+        PHP_URL_PATH
+        <br>
+        PHP_URL_QUERY
+        <br>
+        PHP_URL_PORT
+        <br>
+        PHP_URL_FRAGMENT
+        <br>
+        PHP_URL_USER, PHP_URL_PASS
+      </p>
+
+      <p class="code">
+        parse_str("page=1&sort=asc", $output);
+        <br>
+        print_r($output);
+        <br>
+        <br>
+        // Output:
+        <br>
+        Array
+        <br>
+        (
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[page] => 1
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;[sort] => asc
+        &nbsp;&nbsp;<br>
+        )
+      </p>
+      <p class="comment">
+        The query string (?key=value&...) is not parsed into an array automatically, but PHP has a dedicated function for it.
+      </p>
+
+      <p class="code">
+        $params = [
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"search" => "php books",
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;"page"   => 3
+        &nbsp;&nbsp;<br>
+        ];
+        <br>
+        <br>
+        echo http_build_query($params);
+        <br>
+        <br>
+        // Output:
+        <br>
+        search=php+books&page=3
+      </p>
+      <p class="comment">
+        http_build_query() builds query strings.
+      </p>
+
+      <p class="code">
+        $url = "https://example.com/page?x=1";
+        <br>
+        <br>
+        $parts = parse_url($url);
+        <br>
+        <br>
+        // Parse query into array
+        <br>
+        parse_str($parts['query'] ?? "", $query);
+        <br>
+        <br>
+        // Modify
+        <br>
+        $query['x'] = 42;
+        <br>
+        $query['y'] = 100;
+        <br>
+        <br>
+        // Rebuild query
+        <br>
+        $parts['query'] = http_build_query($query);
+        <br>
+        <br>
+        // Rebuild final URL
+        <br>
+        $newUrl = build_url($parts);
+        <br>
+        <br>
+        echo $newUrl;
+        <br>
+        <br>
+        // Output:
+        <br>
+        https://example.com/page?x=42&y=100
+      </p>
+      <p class="comment">
+        This is an example of modifying URLs.
+      </p>
+
+      <p class="code">
+        use Uri\Rfc3986\Uri;
+        <br>
+        <br>
+        $uri = new Uri('https://php.net/releases/8.5/en.php');
+        <br>
+        <br>
+        var_dump($uri->getHost());
+        <br>
+        // string(7) "php.net"
+      </p>
+      <p class="comment">
+        The new always-available URI extension (PHP 8.5+) provides APIs to securely parse and modify URIs and URLs according to the RFC 3986 and the WHATWG URL standards.
+      </p>
     </div>
 
     <div class="block">
@@ -7627,7 +7842,7 @@
         <br />
         <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
         <br />
-        <a target="_blank" href="https://www.php.net/manual/en/index.php">https://www.php.net/manual/en/index.php</a>
+        <a target="_blank" href="https://www.php.net/">https://www.php.net/</a>
         <br />
       </p>
     </div>
