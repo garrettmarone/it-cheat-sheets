@@ -7814,6 +7814,205 @@
 
     <div class="block">
       <h2 class="title">Output buffering control</h2>
+      
+      <p class="comment">
+        Normally, PHP sends output to the browser immediately when it is echoed or printed.
+        But with output buffering, PHP stores the output in an internal buffer instead.
+        <br>
+        You can then:
+        <br>
+        modify it
+        <br>
+        clean or discard it
+        <br>
+        send it early or late
+        <br>
+        capture it as a string
+      </p>
+
+      <p class="comment">
+        This feature is useful for:
+        <br>
+        Sending headers even after producing output
+        <br>
+        Capturing HTML from a template file and return it as a string
+        <br>
+        Compressing or modify output (minify HTML, rewrite URLs, etc.)
+        <br>
+        Implementing a custom templating engine
+        <br>
+        Wraping output with a layout template
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "Hello ";
+        <br>
+        echo "World!";
+        <br>
+        $output = ob_get_clean();
+        <br>
+        echo strtoupper($output); // HELLO WORLD!
+      </p>
+      <p class="comment">
+        ob_start() starts output buffering.
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "Hello";
+        <br>
+        $data = ob_get_contents(); // "Hello"
+        <br>
+        ob_end_clean(); // clear buffer
+      </p>
+      <p class="comment">
+        ob_get_contents() returns the current buffer contents without clearing it.
+      </p>
+
+      <p class="code">
+        $data = ob_get_contents();
+        <br>
+        ob_end_clean();
+      </p>
+      <p class="comment">
+        ob_get_clean() returns buffer contents and clears it.
+        It's basically euivalent to this example.
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "SECRET";
+        <br>
+        ob_end_clean(); // Browser receives nothing
+      </p>
+      <p class="comment">
+        ob_end_clean() clears buffer without outputting anything.
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "Hello";
+        <br>
+        ob_end_flush(); // sends "Hello"
+      </p>
+      <p class="comment">
+        ob_end_flush() sends buffer contents to the browser, then closes it.
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "Loading...";
+        <br>
+        ob_flush();
+        <br>
+        flush(); // push to browser immediately
+      </p>
+      <p class="comment">
+        ob_flush() flushes (sends) buffer but keeps buffering active.
+        It's usually paired with flush() to force actual output at server level.
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "Hello";
+        <br>
+        ob_clean(); // clears
+        <br>
+        echo "World"; // only "World" remains
+        <br>
+        ob_end_flush(); // outputs "World"
+      </p>
+      <p class="comment">
+        ob_clean() clears buffer without closing it.
+      </p>
+
+      <p class="code">
+        function minify($content) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return str_replace(" ", "", $content);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        ob_start("minify");
+        <br>
+        echo "Hello   World"; // spaces removed
+        <br>
+        ob_end_flush();
+        <br>
+        <br>
+        // Output:
+        <br>
+        HelloWorld
+      </p>
+      <p class="comment">
+        You can pass a callback to ob_start() to automatically filter output.
+        <br>
+        Useful for:
+        <br>
+        HTML minifiers
+        <br>
+        Debug wrappers
+        <br>
+        Logging systems
+        <br>
+        Templating engines
+      </p>
+
+      <p class="code">
+        ob_start();
+        <br>
+        echo "A";
+        <br>
+        <br>
+        ob_start();
+        <br>
+        echo "B";
+        <br>
+        $inner = ob_get_clean(); // "B"
+        <br>
+        <br>
+        echo "-$inner-"; // "A-B-"
+        <br>
+        ob_end_flush();
+      </p>
+      <p class="comment">
+        You can nest output buffers.
+      </p>
+
+      <p class="code">
+        function render($file, $data = []) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;extract($data);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;ob_start();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;include $file;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return ob_get_clean();
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // template.php
+        <br>
+        &lt;h1&gt;Hello &lt;?= $name ?&gt;&lt;/h1&gt;
+        <br>
+        <br>
+        // usage
+        <br>
+        echo render("template.php", ["name" => "Alice"]);
+      </p>
+      <p class="comment">
+        This example displays template rendering with buffering.
+      </p>
     </div>
 
     <div class="block">
