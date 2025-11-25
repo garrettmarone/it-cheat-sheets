@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PHP cheat sheet - work in progress</title>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP cheat sheet</title>
     <style>
       body {
         display: flex;
@@ -15,18 +13,76 @@
         padding: 1vh 1vw;
       }
 
+      a {
+        color: white;
+      }
+
+      #table-of-contents {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+
+      #table-of-contents a {
+        margin: 5px 0;
+      }
+
       .block {
         padding: 0 10px;
         width: 25%;
         box-sizing: border-box;
       }
 
+      .chapter-block {
+        width: 100%;
+        margin-top: 50px;
+
+        &:nth-of-type(1) {
+          margin-top: 0px;
+        }
+      }
+
+      h1 {
+        width: 100%;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      h2.title {
+        cursor: pointer;
+        --after-content: "🔗";
+      }
+
+      h2.title::after {
+        content: var(--after-content);
+        color: gray;
+        margin-left: 10px;
+      }
+
       .code {
+        position: relative;
         background-color: rgba(255, 255, 255, 0.2);
         margin-bottom: 0;
         padding: 5px;
         overflow-x: auto;
         white-space: nowrap;
+        --after-content: "📋";
+        --scroll-offset: 0px;
+      }
+
+      .code::after {
+        display: none;
+        content: var(--after-content);
+        position: absolute;
+        top: 0;
+        right: var(--scroll-offset);
+        cursor: pointer;
+      }
+
+      .code:hover::after {
+        display: block;
       }
 
       .comment {
@@ -62,14 +118,67 @@
   </head>
 
   <body>
-    <div class="block">
+    <h1>PHP cheat sheet</h1>
+    
+    <div id="table-of-contents">
+      <h2>Table of contents</h2>
+      <a href="#basic-syntax-and-tags">Basic syntax and tags</a>
+      <a href="#variables">Variables</a>
+      <a href="#primitive-types">Primitive types</a>
+      <a href="#non-primitive-types">Non-primitive types</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#strings">Strings</a>
+      <a href="#arrays">Arrays</a>
+      <a href="#superglobals">Superglobals</a>
+      <a href="#constants">Constants</a>
+      <a href="#functions">Functions</a>
+      <a href="#conditional-statements">Conditional statements</a>
+      <a href="#loops">Loops</a>
+      <a href="#classes-and-objects">Classes and objects</a>
+      <a href="#inheritance">Inheritance</a>
+      <a href="#access-modifiers">Access modifiers</a>
+      <a href="#static-keyword">static keyword</a>
+      <a href="#final-keyword">final keyword</a>
+      <a href="#abstract-classes-and-methods">Abstract classes and methods</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#traits">Traits</a>
+      <a href="#namespaces">Namespaces</a>
+      <a href="#scope">Scope</a>
+      <a href="#handling-http-requests">Handling HTTP requests</a>
+      <a href="#working-with-files">Working with files</a>
+      <a href="#errors">Errors</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#storing-sessions-in-database">Storing sessions in database</a>
+      <a href="#cookies">Cookies</a>
+      <a href="#database-connection">Database connection</a>
+      <a href="#expressions-and-operators">Expressions and operators</a>
+      <a href="#debugging">Debugging</a>
+      <a href="#xdebug">Xdebug</a>
+      <a href="#shell-commands">Shell commands</a>
+      <a href="#date---time">Date &amp; time</a>
+      <a href="#iterators">Iterators</a>
+      <a href="#generators">Generators</a>
+      <a href="#composer---autoloading">Composer &amp; autoloading</a>
+      <a href="#type-declarations">Type declarations</a>
+      <a href="#anonymous-functions---closures">Anonymous functions / closures</a>
+      <a href="#attributes">Attributes</a>
+      <a href="#working-with-apis">Working with APIs</a>
+      <a href="#security">Security</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#match-expressions">Match expressions</a>
+      <a href="#parsing-urls">Parsing URLs</a>
+      <a href="#output-buffering-control">Output buffering control</a>
+      <a href="#testing">Testing</a>
+    </div>
+    
+    <div class="block" id="basic-syntax-and-tags">
       <h2 class="title">Basic syntax and tags</h2>
       
       <p class="code">
         &lt;?php
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;// PHP code here
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         ?&gt;
       </p>
       <p class="comment">
@@ -78,12 +187,12 @@
       
       <p class="code">
         echo "Hello World!";
-        <br />
+        <br>
         print "Hello again!";
-        <br />
-        <br />
+        <br>
+        <br>
         // echo is slightly faster, and can output multiple strings.
-        <br />
+        <br>
         echo "One ", "Two";
       </p>
       <p class="comment">
@@ -100,11 +209,11 @@
       
       <p class="code">
         // Single line
-        <br />
+        <br>
         # Also single line
-        <br />
+        <br>
         /* Multi-line
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;comment */
       </p>
       <p class="comment">
@@ -113,7 +222,7 @@
       
       <p class="code">
         $a = 5;
-        <br />
+        <br>
         $b = 10;
       </p>
       <p class="comment">
@@ -122,12 +231,12 @@
       
       <p class="code">
         // Variables are case-sensitive
-        <br />
+        <br>
         $name != $Name
-        <br />
-        <br />
+        <br>
+        <br>
         // Functions, keywords, and class names are not
-        <br />
+        <br>
         ECHO "Hello"; // valid
       </p>
       <p class="comment">
@@ -136,15 +245,15 @@
       
       <p class="code">
         &lt;html&gt;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &nbsp;&nbsp;&lt;body&gt;
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Welcome&lt;/h1&gt;
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&lt;?php echo "Today is " . date("l"); ?&gt;&lt;/p&gt;
-        &nbsp;&nbsp;&nbsp;&nbsp;<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&lt;/body&gt;
-        &nbsp;&nbsp;<br />
+        &nbsp;&nbsp;<br>
         &lt;/html&gt;
       </p>
       <p class="comment">
@@ -152,12 +261,12 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="variables">
       <h2 class="title">Variables</h2>
 
       <p class="code">
         $name = "Alice";
-        <br />
+        <br>
         $age = 25;
       </p>
       <p class="comment">
@@ -166,25 +275,25 @@
 
       <p class="code">
         $1name = "No"; // starts with number
-        <br />
+        <br>
         $name-with-hyphen = "No"; // invalid character        
       </p>
       <p class="comment">
         Valid variable names:
-        <ul>
+        </p><ul>
           <li>Must start with a letter or underscore</li>
           <li>Cannot start with a number</li>
           <li>Only contain letters, numbers, and underscores</li>
         </ul>
-      </p>
+      <p></p>
 
       <p class="code">
         $Name = "Alice";
-        <br />
+        <br>
         $name = "Bob";
-        <br />
+        <br>
         echo $Name; // Alice
-        <br />
+        <br>
         echo $name; // Bob        
       </p>
       <p class="comment">
@@ -193,7 +302,7 @@
 
       <p class="code">
         $var = 5; // Integer
-        <br />
+        <br>
         $var = "text"; // Now it's a string
       </p>
       <p class="comment">
@@ -202,9 +311,9 @@
 
       <p class="code">
         $foo = "bar";
-        <br />
+        <br>
         $$foo = "Hello!";
-        <br />
+        <br>
         echo $bar; // Outputs: Hello!
       </p>
       <p class="comment">
@@ -212,7 +321,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="primitive-types">
       <h2 class="title">Primitive types</h2>
 
       <p class="comment">
@@ -258,7 +367,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="non-primitive-types">
       <h2 class="title">Non-primitive types</h2>
 
       <p class="comment">
@@ -278,9 +387,9 @@
         <br>
         $user = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"name" => "Alice",
+        &nbsp;&nbsp;"name" =&gt; "Alice",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"age" => 30
+        &nbsp;&nbsp;"age" =&gt; 30
         &nbsp;&nbsp;<br>
         ];
         <br>
@@ -288,7 +397,7 @@
       </p>
       <p class="comment">
         Array: a collection of values stored under keys (numeric or associative).
-        By default, arrays in PHP are passed by value, not by reference, but you can explicitly pass an array by reference using the reference operator (&), such as "function modifyArray(&$arr)".
+        By default, arrays in PHP are passed by value, not by reference, but you can explicitly pass an array by reference using the reference operator (&amp;), such as "function modifyArray(&amp;$arr)".
       </p>
 
       <p class="code">
@@ -298,7 +407,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function greet() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, $this->name";
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, $this-&gt;name";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -307,7 +416,7 @@
         <br>
         $user = new User();
         <br>
-        echo $user->greet(); // Hello, Alice        
+        echo $user-&gt;greet(); // Hello, Alice        
       </p>
       <p class="comment">
         Object: an instance of a class, representing custom structured data and behavior.
@@ -358,7 +467,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="numbers">
       <h2 class="title">Numbers</h2>
 
       <p class="code">
@@ -506,7 +615,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="strings">
       <h2 class="title">Strings</h2>
 
       <p class="code">
@@ -749,7 +858,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="arrays">
       <h2 class="title">Arrays</h2>
 
       <p class="comment">
@@ -775,9 +884,9 @@
       <p class="code">
         $user = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"name" => "Alice",
+        &nbsp;&nbsp;"name" =&gt; "Alice",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"age" => 25
+        &nbsp;&nbsp;"age" =&gt; 25
         &nbsp;&nbsp;<br>
         ];
       </p>
@@ -788,9 +897,9 @@
       <p class="code">
         $users = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;["name" => "Alice", "age" => 25],
+        &nbsp;&nbsp;["name" =&gt; "Alice", "age" =&gt; 25],
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;["name" => "Bob", "age" => 30]
+        &nbsp;&nbsp;["name" =&gt; "Bob", "age" =&gt; 30]
         &nbsp;&nbsp;<br>
         ];
       </p>
@@ -837,7 +946,7 @@
         <br>
         // Associative
         <br>
-        foreach ($user as $key => $value) {
+        foreach ($user as $key =&gt; $value) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo "$key: $value";
         &nbsp;&nbsp;<br>
@@ -848,7 +957,7 @@
         <br>
         foreach ($users as $user) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;foreach ($user as $key => $value) {
+        &nbsp;&nbsp;foreach ($user as $key =&gt; $value) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;echo "$key: $value\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -920,7 +1029,7 @@
       </p>
 
       <p class="code">
-        $user = ["name" => "Alice"];
+        $user = ["name" =&gt; "Alice"];
         <br>
         if (array_key_exists("name", $user)) {
         &nbsp;&nbsp;<br>
@@ -995,7 +1104,7 @@
       <p class="code">
         $numbers = [1, 2, 3];
         <br>
-        $squared = array_map(fn($n) => $n * $n, $numbers); // [1, 4, 9]
+        $squared = array_map(fn($n) =&gt; $n * $n, $numbers); // [1, 4, 9]
       </p>
       <p class="comment">
         Applies a function to each element.
@@ -1004,7 +1113,7 @@
       <p class="code">
         $numbers = [1, 2, 3];
         <br>
-        $filtered = array_filter($numbers, fn($n) => $n > 1); // [2, 3]
+        $filtered = array_filter($numbers, fn($n) =&gt; $n &gt; 1); // [2, 3]
       </p>
       <p class="comment">
         Filters an array using a callback.
@@ -1013,7 +1122,7 @@
       <p class="code">
         $numbers = [1, 2, 3];
         <br>
-        $sum = array_reduce($numbers, fn($carry, $n) => $carry + $n, 0); // 6
+        $sum = array_reduce($numbers, fn($carry, $n) =&gt; $carry + $n, 0); // 6
       </p>
       <p class="comment">
         Reduces to a single value.
@@ -1050,7 +1159,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="superglobals">
       <h2 class="title">Superglobals</h2>
 
       <p class="comment">
@@ -1090,7 +1199,7 @@
         // Form POST input
         <br>
         $_POST['email'];      
-      <p class="comment">
+      </p><p class="comment">
         Example of $_POST.
       </p>
 
@@ -1113,7 +1222,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="constants">
       <h2 class="title">Constants</h2>
 
       <p class="comment">
@@ -1171,7 +1280,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="functions">
       <h2 class="title">Functions</h2>
 
       <p class="code">
@@ -1265,7 +1374,7 @@
       </p>
 
       <p class="code">
-        $square = fn($n) => $n * $n;
+        $square = fn($n) =&gt; $n * $n;
         <br>
         echo $square(4); // 16        
       </p>
@@ -1334,7 +1443,7 @@
       </p>
 
       <p class="code">
-        function addOne(&$num) {
+        function addOne(&amp;$num) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;$num += 1;
         &nbsp;&nbsp;<br>
@@ -1349,11 +1458,11 @@
       </p>
       <p class="comment">
         You can pass variables by reference so that the function modifies the original variable.
-        Without "&", PHP passes by value (a copy), and the original would remain unchanged.
+        Without "&amp;", PHP passes by value (a copy), and the original would remain unchanged.
       </p>
 
       <p class="code">
-        function &getElement(&$array, $index) {
+        function &amp;getElement(&amp;$array, $index) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;return $array[$index];
         &nbsp;&nbsp;<br>
@@ -1362,7 +1471,7 @@
         <br>
         $arr = [1, 2, 3];
         <br>
-        $ref = &getElement($arr, 1);
+        $ref = &amp;getElement($arr, 1);
         <br>
         $ref = 99;
         <br>
@@ -1375,9 +1484,9 @@
       </p>
 
       <p class="code">
-        function incrementAll(&...$nums) {
+        function incrementAll(&amp;...$nums) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;foreach ($nums as &$n) {
+        &nbsp;&nbsp;foreach ($nums as &amp;$n) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;$n++;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -1397,7 +1506,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="conditional-statements">
       <h2 class="title">Conditional statements</h2>
 
       <p class="code">
@@ -1502,7 +1611,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="loops">
       <h2 class="title">Loops</h2>
       
       <p class="code">
@@ -1567,9 +1676,9 @@
         <br>
         // With keys
         <br>
-        $person = ["name" => "Alice", "age" => 30];
+        $person = ["name" =&gt; "Alice", "age" =&gt; 30];
         <br>
-        foreach ($person as $key => $value) {
+        foreach ($person as $key =&gt; $value) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo "$key: $value\n";
         &nbsp;&nbsp;<br>
@@ -1614,7 +1723,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="classes-and-objects">
       <h2 class="title">Classes and objects</h2>
 
       <p class="code">
@@ -1641,14 +1750,14 @@
       <p class="code">
         $myCar = new Car(); // Create object
         <br>
-        $myCar->color = "Red";
+        $myCar-&gt;color = "Red";
         <br>
-        $myCar->brand = "Toyota";
+        $myCar-&gt;brand = "Toyota";
         <br>
         <br>
-        echo $myCar->brand; // Outputs: Toyota
+        echo $myCar-&gt;brand; // Outputs: Toyota
         <br>
-        $myCar->drive(); // Outputs: The car is driving.
+        $myCar-&gt;drive(); // Outputs: The car is driving.
       </p>
       <p class="comment">
         An object is an instance of a class, a real, usable version of the blueprint.
@@ -1662,7 +1771,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function __construct($username) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->username = $username;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;username = $username;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1671,7 +1780,7 @@
         <br>
         $user = new User("john_doe");
         <br>
-        echo $user->username; // Output: john_doe
+        echo $user-&gt;username; // Output: john_doe
       </p>
       <p class="comment">
         A constructor (__construct()) is a special method that runs automatically when an object is created.
@@ -1680,7 +1789,7 @@
       <p class="code">
         public function greet() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "Hello, I am " . $this->name;
+        &nbsp;&nbsp;echo "Hello, I am " . $this-&gt;name;
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -1689,7 +1798,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="inheritance">
       <h2 class="title">Inheritance</h2>
       
       <p class="code">
@@ -1700,14 +1809,14 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function __construct($name) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->name = $name;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;name = $name;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function speak() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name makes a sound.\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this-&gt;name makes a sound.\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1718,7 +1827,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function speak() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name says: Woof!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this-&gt;name says: Woof!\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1727,7 +1836,7 @@
         <br>
         $dog = new Dog("Buddy");
         <br>
-        $dog->speak(); // Buddy says: Woof!
+        $dog-&gt;speak(); // Buddy says: Woof!
       </p>
       <p class="comment">
         Inheritance (using the "extends" keyword) allows a class to inherit properties and methods from another class.
@@ -1740,7 +1849,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;parent::speak(); // Calls Animal's speak()
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name barks!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this-&gt;name barks!\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1751,7 +1860,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="access-modifiers">
       <h2 class="title">Access modifiers</h2>
 
       <p class="code">
@@ -1759,28 +1868,28 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public $name = "Generic Animal"; // Accessible anywhere
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;protected $type = "Mammal"; // Accessible in class & subclasses
+        &nbsp;&nbsp;protected $type = "Mammal"; // Accessible in class &amp; subclasses
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;private $secret = "Hidden info"; // Accessible only within this class
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function showPublic() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "Name: {$this->name}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Name: {$this-&gt;name}\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;protected function showProtected() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "Type: {$this->type}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Type: {$this-&gt;type}\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;private function showPrivate() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "Secret: {$this->secret}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "Secret: {$this-&gt;secret}\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1789,11 +1898,11 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;// Can access all inside the class
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPublic();
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showPublic();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showProtected();
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showProtected();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPrivate();
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showPrivate();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1804,22 +1913,22 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function bark() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->name} barks!\n"; // public - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this-&gt;name} barks!\n"; // public - accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->type} dog.\n"; // protected - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this-&gt;type} dog.\n"; // protected - accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this->secret}"; // Error: private - NOT accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$this-&gt;secret}"; // Error: private - NOT accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function revealFromChild() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPublic(); // public method - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showPublic(); // public method - accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showProtected(); // protected method - accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showProtected(); // protected method - accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->showPrivate(); // Error: private method - NOT accessible
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;showPrivate(); // Error: private method - NOT accessible
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -1828,20 +1937,20 @@
         <br>
         $dog = new Dog();
         <br>
-        $dog->showPublic(); // public method
+        $dog-&gt;showPublic(); // public method
         <br>
-        $dog->revealAll(); // public method accessing all internally
+        $dog-&gt;revealAll(); // public method accessing all internally
         <br>
-        $dog->bark(); // public - accessible
+        $dog-&gt;bark(); // public - accessible
         <br>
-        $dog->revealFromChild(); // public - accessible
+        $dog-&gt;revealFromChild(); // public - accessible
         <br>
         <br>
-        echo $dog->type; // Error: protected property
+        echo $dog-&gt;type; // Error: protected property
         <br>
-        echo $dog->secret; // Error: private property
+        echo $dog-&gt;secret; // Error: private property
         <br>
-        $dog->showPrivate(); // Error: private method
+        $dog-&gt;showPrivate(); // Error: private method
       </p>
       <p class="comment">
         Access modifiers are used to control visibility of class members:
@@ -1854,7 +1963,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="static-keyword">
       <h2 class="title">static keyword</h2>
 
       <p class="comment">
@@ -1887,9 +1996,9 @@
         $obj2 = new Counter();
         <br>
         <br>
-        $obj1->increment();
+        $obj1-&gt;increment();
         <br>
-        $obj2->increment();
+        $obj2-&gt;increment();
         <br>
         <br>
         echo Counter::$count; // Output: 2
@@ -1994,7 +2103,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="final-keyword">
       <h2 class="title">final keyword</h2>
 
       <p class="comment">
@@ -2050,7 +2159,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="abstract-classes-and-methods">
       <h2 class="title">Abstract classes and methods</h2>
 
       <p class="comment">
@@ -2071,7 +2180,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function __construct($name) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->name = $name;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;name = $name;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -2085,7 +2194,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function sleep() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name is sleeping.\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this-&gt;name is sleeping.\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -2106,7 +2215,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function makeSound() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this->name says: Woof!\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "$this-&gt;name says: Woof!\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -2115,9 +2224,9 @@
         <br>
         $dog = new Dog("Buddy");
         <br>
-        $dog->makeSound(); // Buddy says: Woof!
+        $dog-&gt;makeSound(); // Buddy says: Woof!
         <br>
-        $dog->sleep(); // Buddy is sleeping.
+        $dog-&gt;sleep(); // Buddy is sleeping.
       </p>
       <p class="comment">
         An abstract method:
@@ -2130,7 +2239,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="interfaces">
       <h2 class="title">Interfaces</h2>
 
       <p class="comment">
@@ -2165,7 +2274,7 @@
         <br>
         $logger = new FileLogger();
         <br>
-        $logger->log("System started."); // Output: Logging to file: System started.
+        $logger-&gt;log("System started."); // Output: Logging to file: System started.
       </p>
       <p class="comment">
         If the class fails to implement any method from the interface, PHP will throw a fatal error.
@@ -2210,7 +2319,7 @@
       <p class="code">
         function process(Logger $logger) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$logger->log("Processing...");
+        &nbsp;&nbsp;$logger-&gt;log("Processing...");
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -2220,7 +2329,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="traits">
       <h2 class="title">Traits</h2>
 
       <p class="comment">
@@ -2265,7 +2374,7 @@
         <br>
         $app = new App();
         <br>
-        $app->log("Application started."); // Output: [LOG]: Application started.
+        $app-&gt;log("Application started."); // Output: [LOG]: Application started.
       </p>
       <p class="comment">
         Basic trait example.
@@ -2303,9 +2412,9 @@
         <br>
         $app = new App();
         <br>
-        $app->log("Hello");
+        $app-&gt;log("Hello");
         <br>
-        $app->notify("You have a message.");
+        $app-&gt;notify("You have a message.");
       </p>
       <p class="comment">
         Example of using multiple traits.
@@ -2349,16 +2458,16 @@
         <br>
         $s = new Speaker();
         <br>
-        $s->talk(); // B says hi
+        $s-&gt;talk(); // B says hi
         <br>
-        $s->talkFromA(); // A says hi
+        $s-&gt;talkFromA(); // A says hi
       </p>
       <p class="comment">
         If two traits have methods with the same name, you must resolve the conflict using "insteadof" and "as".
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="namespaces">
       <h2 class="title">Namespaces</h2>
 
       <p class="comment">
@@ -2464,7 +2573,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="scope">
       <h2 class="title">Scope</h2>
 
       <p class="code">
@@ -2564,11 +2673,11 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function show() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->a;
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this-&gt;a;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->b;
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this-&gt;b;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo $this->c;
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $this-&gt;c;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -2577,11 +2686,11 @@
         <br>
         $ex = new Example();
         <br>
-        echo $ex->a; // Output: public
+        echo $ex-&gt;a; // Output: public
         <br>
-        echo $ex->b; // Error
+        echo $ex-&gt;b; // Error
         <br>
-        echo $ex->c; // Error
+        echo $ex-&gt;c; // Error
       </p>
       <p class="comment">
         Class member scope (object-oriented PHP).
@@ -2609,7 +2718,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="handling-http-requests">
       <h2 class="title">Handling HTTP requests</h2>
 
       <table>
@@ -2780,7 +2889,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="working-with-files">
       <h2 class="title">Working with files</h2>
 
       <table>
@@ -3068,7 +3177,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="errors">
       <h2 class="title">Errors</h2>
 
       <table>
@@ -3157,7 +3266,7 @@
         &nbsp;&nbsp;<br>
         } catch (Exception $e) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "Caught: " . $e->getMessage();
+        &nbsp;&nbsp;echo "Caught: " . $e-&gt;getMessage();
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -3181,7 +3290,7 @@
         <br>
         function myExceptionHandler($exception) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "Custom Exception: " . $exception->getMessage();
+        &nbsp;&nbsp;echo "Custom Exception: " . $exception-&gt;getMessage();
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -3196,7 +3305,7 @@
         &nbsp;&nbsp;<br>
         } catch (Throwable $t) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "Caught: " . $t->getMessage();
+        &nbsp;&nbsp;echo "Caught: " . $t-&gt;getMessage();
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -3215,7 +3324,7 @@
       </ul>
     </div>
 
-    <div class="block">
+    <div class="block" id="sessions">
       <h2 class="title">Sessions</h2>
 
       <p>
@@ -3347,17 +3456,17 @@
       <p class="code">
         session_set_cookie_params([
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'lifetime' => 0,
+        &nbsp;&nbsp;'lifetime' =&gt; 0,
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'path' => '/',
+        &nbsp;&nbsp;'path' =&gt; '/',
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'domain' => 'yourdomain.com',
+        &nbsp;&nbsp;'domain' =&gt; 'yourdomain.com',
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'secure' => true, // Only over HTTPS
+        &nbsp;&nbsp;'secure' =&gt; true, // Only over HTTPS
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'httponly' => true, // Prevent JS access
+        &nbsp;&nbsp;'httponly' =&gt; true, // Prevent JS access
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'samesite' => 'Strict' // Prevent CSRF
+        &nbsp;&nbsp;'samesite' =&gt; 'Strict' // Prevent CSRF
         &nbsp;&nbsp;<br>
         ]);
       </p>
@@ -3375,7 +3484,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="storing-sessions-in-database">
       <h2 class="title">Storing sessions in database</h2>
 
       <p class="code">
@@ -3409,7 +3518,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function __construct($pdo) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->pdo = $pdo;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;pdo = $pdo;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -3430,11 +3539,11 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function read($id) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("SELECT data FROM sessions WHERE id = :id");
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this-&gt;pdo-&gt;prepare("SELECT data FROM sessions WHERE id = :id");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$stmt->execute(['id' => $id]);
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt-&gt;execute(['id' =&gt; $id]);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$row = $stmt->fetchColumn();
+        &nbsp;&nbsp;&nbsp;&nbsp;$row = $stmt-&gt;fetchColumn();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;return $row ? $row : '';
@@ -3447,7 +3556,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;$timestamp = time();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this-&gt;pdo-&gt;prepare("
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPLACE INTO sessions (id, data, timestamp)
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -3455,13 +3564,13 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute([
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt-&gt;execute([
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'id' => $id,
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'id' =&gt; $id,
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'data' => $data,
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'data' =&gt; $data,
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'timestamp' => $timestamp
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'timestamp' =&gt; $timestamp
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;]);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -3470,9 +3579,9 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function destroy($id) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("DELETE FROM sessions WHERE id = :id");
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this-&gt;pdo-&gt;prepare("DELETE FROM sessions WHERE id = :id");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute(['id' => $id]);
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt-&gt;execute(['id' =&gt; $id]);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -3481,9 +3590,9 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;$old = time() - $maxlifetime;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this->pdo->prepare("DELETE FROM sessions WHERE timestamp < :old");
+        &nbsp;&nbsp;&nbsp;&nbsp;$stmt = $this-&gt;pdo-&gt;prepare("DELETE FROM sessions WHERE timestamp &lt; :old");
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt->execute(['old' => $old]);
+        &nbsp;&nbsp;&nbsp;&nbsp;return $stmt-&gt;execute(['old' =&gt; $old]);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -3545,7 +3654,7 @@
       </ul>
     </div>
 
-    <div class="block">
+    <div class="block" id="cookies">
       <h2 class="title">Cookies</h2>
 
       <p class="comment">
@@ -3665,17 +3774,17 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;[
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"expires" => time() + 3600,
+        &nbsp;&nbsp;&nbsp;&nbsp;"expires" =&gt; time() + 3600,
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"path" => "/",
+        &nbsp;&nbsp;&nbsp;&nbsp;"path" =&gt; "/",
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"domain" => "example.com",
+        &nbsp;&nbsp;&nbsp;&nbsp;"domain" =&gt; "example.com",
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"secure" => true,    // Only over HTTPS
+        &nbsp;&nbsp;&nbsp;&nbsp;"secure" =&gt; true,    // Only over HTTPS
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"httponly" => true,  // Not accessible via JS
+        &nbsp;&nbsp;&nbsp;&nbsp;"httponly" =&gt; true,  // Not accessible via JS
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"samesite" => "Strict"
+        &nbsp;&nbsp;&nbsp;&nbsp;"samesite" =&gt; "Strict"
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;]
         &nbsp;&nbsp;<br>
@@ -3746,7 +3855,7 @@
       <span>Cookies vs sessions</span>
     </div>
 
-    <div class="block">
+    <div class="block" id="database-connection">
       <h2 class="title">Database connection</h2>
 
       <table>
@@ -3757,7 +3866,7 @@
             <th>Recommended</th>
           </tr>
         </thead>
-        <tbody >
+        <tbody>
           <tr>
             <td><strong>MySQLi</strong></td>
             <td>MySQL Improved, works only with MySQL</td>
@@ -3791,16 +3900,16 @@
         <br>
         // Check connection
         <br>
-        if ($conn->connect_error) {
+        if ($conn-&gt;connect_error) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;die("Connection failed: " . $conn->connect_error);
+        &nbsp;&nbsp;die("Connection failed: " . $conn-&gt;connect_error);
         &nbsp;&nbsp;<br>
         }
         <br>
         <br>
         echo "Connected successfully!";
         <br>
-        $conn->close();
+        $conn-&gt;close();
         ?&gt;
       </p>
       <p class="comment">
@@ -3821,13 +3930,13 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;$pdo = new PDO($dsn, $user, $pass);
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        &nbsp;&nbsp;$pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo "Connected successfully!";
         &nbsp;&nbsp;<br>
         } catch (PDOException $e) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "Connection failed: " . $e->getMessage();
+        &nbsp;&nbsp;echo "Connection failed: " . $e-&gt;getMessage();
         &nbsp;&nbsp;<br>
         }
         ?&gt;
@@ -3837,10 +3946,10 @@
       </p>
 
       <p class="code">
-        $result = $conn->query("SELECT * FROM users");
+        $result = $conn-&gt;query("SELECT * FROM users");
         <br>
         <br>
-        while ($row = $result->fetch_assoc()) {
+        while ($row = $result-&gt;fetch_assoc()) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo $row["username"] . "&lt;br&gt;";
         &nbsp;&nbsp;<br>
@@ -3851,9 +3960,9 @@
       </p>
 
       <p class="code">
-        $stmt = $pdo->query("SELECT * FROM users");
+        $stmt = $pdo-&gt;query("SELECT * FROM users");
         <br>
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        while ($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo $row["username"] . "&lt;br&gt;";
         &nbsp;&nbsp;<br>
@@ -3864,18 +3973,18 @@
       </p>
 
       <p class="code">
-        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt = $conn-&gt;prepare("SELECT * FROM users WHERE email = ?");
         <br>
-        $stmt->bind_param("s", $email);
+        $stmt-&gt;bind_param("s", $email);
         <br>
         $email = "user@example.com";
         <br>
-        $stmt->execute();
+        $stmt-&gt;execute();
         <br>
-        $result = $stmt->get_result();
+        $result = $stmt-&gt;get_result();
         <br>
         <br>
-        while ($row = $result->fetch_assoc()) {
+        while ($row = $result-&gt;fetch_assoc()) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo $row["username"];
         &nbsp;&nbsp;<br>
@@ -3886,11 +3995,11 @@
       </p>
 
       <p class="code">
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
+        $stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE email = :email");
         <br>
-        $stmt->execute(['email' => 'user@example.com']);
+        $stmt-&gt;execute(['email' =&gt; 'user@example.com']);
         <br>
-        $user = $stmt->fetch();
+        $user = $stmt-&gt;fetch();
         <br>
         echo $user['username'];
       </p>
@@ -3900,7 +4009,7 @@
       </p>
 
       <p class="code">
-        $conn->close();
+        $conn-&gt;close();
       </p>
       <p class="comment">
         Closing the connection with MySQLi.
@@ -3914,7 +4023,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="expressions-and-operators">
       <h2 class="title">Expressions and operators</h2>
       
       <p class="code">
@@ -3924,7 +4033,7 @@
         <br>
         $y = $x + 5; // arithmetic expression
         <br>
-        echo $x > $y; // comparison expression
+        echo $x &gt; $y; // comparison expression
       </p>
       <p class="comment">
         An expression is anything that has a value.
@@ -4178,7 +4287,7 @@
       <p class="code">
         $age = 25;
         <br>
-        if ($age &gt; 18 && $age &lt; 65) {
+        if ($age &gt; 18 &amp;&amp; $age &lt; 65) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo "Working age";
         &nbsp;&nbsp;<br>
@@ -4300,18 +4409,18 @@
       <span>Array operators</span>
       
       <p class="code">
-        $a = ["a" => 1, "b" => 2];
+        $a = ["a" =&gt; 1, "b" =&gt; 2];
         <br>
-        $b = ["c" => 3, "b" => 2];
+        $b = ["c" =&gt; 3, "b" =&gt; 2];
         <br>
-        print_r($a + $b); // ["a"=>1, "b"=>2, "c"=>3]
+        print_r($a + $b); // ["a"=&gt;1, "b"=&gt;2, "c"=&gt;3]
       </p>
       <p class="comment">
         Example of an array operator.
       </p>
       
       <p class="code">
-        $result = ($age >= 18) ? "Adult" : "Minor";
+        $result = ($age &gt;= 18) ? "Adult" : "Minor";
         <br>
         <br>
         // PHP 7+ also allows:
@@ -4338,7 +4447,7 @@
       <p class="code">
         $a = 10;
         <br>
-        $b = &$a;// $b is a reference to $a
+        $b = &amp;$a;// $b is a reference to $a
         <br>
         $b = 20;
         <br>
@@ -4346,13 +4455,13 @@
         echo $a; // 20 (because $b and $a reference the same value)
       </p>
       <p class="comment">
-        The reference operator (&) creates an alias for a variable, meaning both variables point to the same memory location.
+        The reference operator (&amp;) creates an alias for a variable, meaning both variables point to the same memory location.
         Both $a and $b now refer to the same variable in memory.
         If one changes, the other updates automatically.
       </p>
       
       <p class="code">
-        function addOne(&$num) {
+        function addOne(&amp;$num) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;$num++;
         &nbsp;&nbsp;<br>
@@ -4367,11 +4476,11 @@
       </p>
       <p class="comment">
         Example of passing by reference (in functions).
-        Without &, $x would remain 5 because parameters are passed by value by default.
+        Without &amp;, $x would remain 5 because parameters are passed by value by default.
       </p>
       
       <p class="code">
-        function &getCounter() {
+        function &amp;getCounter() {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;static $count = 0;
         &nbsp;&nbsp;<br>
@@ -4380,7 +4489,7 @@
         }
         <br>
         <br>
-        $ref = &getCounter();
+        $ref = &amp;getCounter();
         <br>
         $ref++;
         <br>
@@ -4397,7 +4506,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function greet() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this->name;
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this-&gt;name;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -4406,27 +4515,27 @@
         <br>
         $user = new User();
         <br>
-        echo $user->name; // John
+        echo $user-&gt;name; // John
         <br>
-        echo $user->greet(); // Hello, John
+        echo $user-&gt;greet(); // Hello, John
       </p>
       <p class="comment">
-        Object operator (->).
+        Object operator (-&gt;).
         Used to access properties and methods of an object.
       </p>
       
       <p class="code">
         // Without it:
         <br>
-        echo $user->profile->address; // Error if $user->profile is null
+        echo $user-&gt;profile-&gt;address; // Error if $user-&gt;profile is null
         <br>
         <br>
-        // With ?->:
+        // With ?-&gt;:
         <br>
-        echo $user?->profile?->address; // Returns null safely if any part is null
+        echo $user?-&gt;profile?-&gt;address; // Returns null safely if any part is null
       </p>
       <p class="comment">
-        Nullsafe operator (?->) (PHP 8+).
+        Nullsafe operator (?-&gt;) (PHP 8+).
         Prevents fatal errors when chaining properties/methods on a possibly null object.
       </p>
       
@@ -4477,7 +4586,7 @@
         <br>
         // You can even chain it immediately:
         <br>
-        echo (new User())->greet();
+        echo (new User())-&gt;greet();
       </p>
       <p class="comment">
         Object instantiation operator (new).
@@ -4526,7 +4635,7 @@
         <br>
         // Often used in sorting functions:
         <br>
-        usort($numbers, fn($a, $b) => $a &lt;=&gt; $b);
+        usort($numbers, fn($a, $b) =&gt; $a &lt;=&gt; $b);
       </p>
       <p class="comment">
         Combined comparison operator (&lt;=&gt;), a.k.a. spaceship operator
@@ -4569,13 +4678,13 @@
         <br>
         $slug = $title
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;|> trim(...)
+        &nbsp;&nbsp;|&gt; trim(...)
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;|> (fn($str) => str_replace(' ', '-', $str))
+        &nbsp;&nbsp;|&gt; (fn($str) =&gt; str_replace(' ', '-', $str))
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;|> (fn($str) => str_replace('.', '', $str))
+        &nbsp;&nbsp;|&gt; (fn($str) =&gt; str_replace('.', '', $str))
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;|> strtolower(...);
+        &nbsp;&nbsp;|&gt; strtolower(...);
         <br>
         <br>
         var_dump($slug); // string(15) "php-85-released"
@@ -4586,7 +4695,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="debugging">
       <h2 class="title">Debugging</h2>
 
       <p class="code">
@@ -4644,7 +4753,7 @@
           </tr>
           <tr>
             <td><code>gettype($var)</code></td>
-            <td>Returns the variable&rsquo;s type</td>
+            <td>Returns the variable’s type</td>
           </tr>
           <tr>
             <td><code>debug_backtrace()</code></td>
@@ -4655,7 +4764,7 @@
       <span>Common debugging functions</span>
 
       <p class="code">
-        $user = ['name' => 'Alice', 'age' => 30];
+        $user = ['name' =&gt; 'Alice', 'age' =&gt; 30];
         <br>
         <br>
         var_dump($user);
@@ -4664,11 +4773,11 @@
         <br>
         array(2) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;["name"]=>
+        &nbsp;&nbsp;["name"]=&gt;
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;string(5) "Alice"
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;["age"]=>
+        &nbsp;&nbsp;["age"]=&gt;
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;int(30)
         &nbsp;&nbsp;<br>
@@ -4683,9 +4792,9 @@
         <br>
         (
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[name] => Alice
+        &nbsp;&nbsp;[name] =&gt; Alice
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[age] => 30
+        &nbsp;&nbsp;[age] =&gt; 30
         &nbsp;&nbsp;<br>
         )
       </p>
@@ -4760,7 +4869,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="xdebug">
       <h2 class="title">Xdebug</h2>
 
       <p class="comment">
@@ -4852,7 +4961,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="shell-commands">
       <h2 class="title">Shell commands</h2>
 
       <p class="code">
@@ -4906,11 +5015,11 @@
       <p class="code">
         $descriptorSpec = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;0 => ["pipe", "r"],  // stdin
+        &nbsp;&nbsp;0 =&gt; ["pipe", "r"],  // stdin
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;1 => ["pipe", "w"],  // stdout
+        &nbsp;&nbsp;1 =&gt; ["pipe", "w"],  // stdout
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;2 => ["pipe", "w"],  // stderr
+        &nbsp;&nbsp;2 =&gt; ["pipe", "w"],  // stderr
         &nbsp;&nbsp;<br>
         ];
         <br>
@@ -5011,8 +5120,8 @@
       </p>
     </div>
 
-    <div class="block">
-      <h2 class="title">Date & time</h2>
+    <div class="block" id="date---time">
+      <h2 class="title">Date &amp; time</h2>
 
       <p class="code">
         echo time();
@@ -5053,7 +5162,7 @@
           </tr>
           <tr>
             <td><code>m</code></td>
-            <td>Month (01&ndash;12)</td>
+            <td>Month (01–12)</td>
             <td>11</td>
           </tr>
           <tr>
@@ -5146,7 +5255,7 @@
       <p class="code">
         $date = new DateTime();
         <br>
-        echo $date->format('Y-m-d H:i:s');
+        echo $date-&gt;format('Y-m-d H:i:s');
       </p>
       <p class="comment">
         The DateTime class is the recommended way to handle date and time in PHP, especially for anything complex.
@@ -5155,16 +5264,16 @@
       <p class="code">
         $date = new DateTime('2025-12-25 14:00:00');
         <br>
-        echo $date->format('l, F j Y g:i A');
+        echo $date-&gt;format('l, F j Y g:i A');
       </p>
       <p class="comment">
         Creates a specific date.
       </p>
 
       <p class="code">
-        $date->modify('+2 days');
+        $date-&gt;modify('+2 days');
         <br>
-        echo $date->format('Y-m-d'); // adds two days
+        echo $date-&gt;format('Y-m-d'); // adds two days
       </p>
       <p class="comment">
         Modifies a date.
@@ -5195,7 +5304,7 @@
       <p class="code">
         $date = new DateTime('now', new DateTimeZone('America/New_York'));
         <br>
-        echo $date->format('Y-m-d H:i:s');
+        echo $date-&gt;format('Y-m-d H:i:s');
       </p>
       <p class="comment">
         Changes timezone per DateTime object.
@@ -5214,9 +5323,9 @@
         $d2 = new DateTime('2025-11-03');
         <br>
         <br>
-        $interval = $d1->diff($d2);
+        $interval = $d1-&gt;diff($d2);
         <br>
-        echo $interval->format('%m months, %d days');
+        echo $interval-&gt;format('%m months, %d days');
         <br>
         // Output: 10 months, 2 days
       </p>
@@ -5227,9 +5336,9 @@
       <p class="code">
         $date = new DateTime('2025-11-03');
         <br>
-        $date->add(new DateInterval('P1M')); // Add 1 month
+        $date-&gt;add(new DateInterval('P1M')); // Add 1 month
         <br>
-        echo $date->format('Y-m-d'); // 2025-12-03
+        echo $date-&gt;format('Y-m-d'); // 2025-12-03
       </p>
       <p class="comment">
         You can use modify() or add() / sub() with DateInterval to add or subtract time.
@@ -5271,7 +5380,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="iterators">
       <h2 class="title">Iterators</h2>
 
       <p class="comment">
@@ -5292,22 +5401,22 @@
       <p class="comment">
         When you write:
         <br>
-        foreach ($nums as $key => $value)
+        foreach ($nums as $key =&gt; $value)
         <br>
         <br>
         PHP internally executes this flow:
         <br>
-        $nums->rewind()
+        $nums-&gt;rewind()
         <br>
-        While $nums->valid() is true:
+        While $nums-&gt;valid() is true:
         <br>
-        $key = $nums->key()
+        $key = $nums-&gt;key()
         <br>
-        $value = $nums->current()
+        $value = $nums-&gt;current()
         <br>
         loop body executes
         <br>
-        $nums->next()
+        $nums-&gt;next()
         <br>
         This pattern makes iterators extremely flexible for custom data structures.
       </p>
@@ -5322,35 +5431,35 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function current() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $this->numbers[$this->index];
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this-&gt;numbers[$this-&gt;index];
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function key() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $this->index;
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this-&gt;index;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function next() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->index++;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;index++;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function rewind() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->index = 0;
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;index = 0;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function valid() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return isset($this->numbers[$this->index]);
+        &nbsp;&nbsp;&nbsp;&nbsp;return isset($this-&gt;numbers[$this-&gt;index]);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -5360,7 +5469,7 @@
         $nums = new Numbers();
         <br>
         <br>
-        foreach ($nums as $key => $num) {
+        foreach ($nums as $key =&gt; $num) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;echo "Key: $key, Value: $num\n";
         &nbsp;&nbsp;<br>
@@ -5405,9 +5514,9 @@
         <br>
         foreach ($dir as $file) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;if (!$file->isDot()) {
+        &nbsp;&nbsp;if (!$file-&gt;isDot()) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo $file->getFilename() . "\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo $file-&gt;getFilename() . "\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -5423,7 +5532,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function accept() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return $this->current()->getExtension() === 'php';
+        &nbsp;&nbsp;&nbsp;&nbsp;return $this-&gt;current()-&gt;getExtension() === 'php';
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -5437,7 +5546,7 @@
         <br>
         foreach ($phpFiles as $file) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo $file->getFilename() . "\n";
+        &nbsp;&nbsp;echo $file-&gt;getFilename() . "\n";
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -5454,7 +5563,7 @@
         <br>
         foreach ($it as $file) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo $file->getPathname() . "\n";
+        &nbsp;&nbsp;echo $file-&gt;getPathname() . "\n";
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -5471,7 +5580,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function getIterator() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;return new ArrayIterator($this->members);
+        &nbsp;&nbsp;&nbsp;&nbsp;return new ArrayIterator($this-&gt;members);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -5503,7 +5612,7 @@
       </ul>
     </div>
 
-    <div class="block">
+    <div class="block" id="generators">
       <h2 class="title">Generators</h2>
 
       <p class="comment">
@@ -5570,7 +5679,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;$nums = [];
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;for ($i = 1; $i <= 5; $i++) {
+        &nbsp;&nbsp;for ($i = 1; $i &lt;= 5; $i++) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;$nums[] = $i;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -5585,7 +5694,7 @@
         <br>
         function getNumbers() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;for ($i = 1; $i <= 5; $i++) {
+        &nbsp;&nbsp;for ($i = 1; $i &lt;= 5; $i++) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;yield $i;
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -5602,29 +5711,29 @@
       <p class="code">
         function animals() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;yield 'a' => 'Ant';
+        &nbsp;&nbsp;yield 'a' =&gt; 'Ant';
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;yield 'b' => 'Bat';
+        &nbsp;&nbsp;yield 'b' =&gt; 'Bat';
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;yield 'c' => 'Cat';
+        &nbsp;&nbsp;yield 'c' =&gt; 'Cat';
         &nbsp;&nbsp;<br>
         }
         <br>
         <br>
-        foreach (animals() as $key => $value) {
+        foreach (animals() as $key =&gt; $value) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo "$key => $value\n";
+        &nbsp;&nbsp;echo "$key =&gt; $value\n";
         &nbsp;&nbsp;<br>
         }
         <br>
         <br>
         // Output:
         <br>
-        a => Ant
+        a =&gt; Ant
         <br>
-        b => Bat
+        b =&gt; Bat
         <br>
-        c => Cat
+        c =&gt; Cat
       </p>
       <p class="comment">
         You can assign both a key and a value.
@@ -5687,7 +5796,7 @@
         &nbsp;&nbsp;<br>
         }
         <br>
-        echo "Final sum: " . $gen->getReturn() . "\n";
+        echo "Final sum: " . $gen-&gt;getReturn() . "\n";
         <br>
         <br>
         // Output:
@@ -5716,9 +5825,9 @@
         <br>
         $gen = greeter();
         <br>
-        echo $gen->current() . "\n"; // "What's your name?"
+        echo $gen-&gt;current() . "\n"; // "What's your name?"
         <br>
-        echo $gen->send('Alice') . "\n"; // "Hello, Alice!"
+        echo $gen-&gt;send('Alice') . "\n"; // "Hello, Alice!"
       </p>
       <p class="comment">
         Generators can even receive data.
@@ -5776,8 +5885,8 @@
       </p>
     </div>
 
-    <div class="block">
-      <h2 class="title">Composer & autoloading</h2>
+    <div class="block" id="composer---autoloading">
+      <h2 class="title">Composer &amp; autoloading</h2>
 
       <p class="comment">
         Composer is PHP's dependency manager, similar to:
@@ -6139,10 +6248,10 @@
         <br>
         $log = new Logger('app');
         <br>
-        $log->pushHandler(new StreamHandler('app.log', Logger::INFO));
+        $log-&gt;pushHandler(new StreamHandler('app.log', Logger::INFO));
         <br>
         <br>
-        $log->info('Application started.');
+        $log-&gt;info('Application started.');
         <br>
         <br>
         // Creates a log file app.log with a line like:
@@ -6154,7 +6263,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="type-declarations">
       <h2 class="title">Type declarations</h2>
 
       <p class="code">
@@ -6329,11 +6438,11 @@
         }
         <br>
         <br>
-        function process(Logger&Storable $obj) {
+        function process(Logger&amp;Storable $obj) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$obj->log("Processing...");
+        &nbsp;&nbsp;$obj-&gt;log("Processing...");
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$obj->save();
+        &nbsp;&nbsp;$obj-&gt;save();
         &nbsp;&nbsp;<br>
         }
         <br>
@@ -6428,9 +6537,9 @@
         <br>
         $user = new User();
         <br>
-        $user->name = "Alice"; // OK
+        $user-&gt;name = "Alice"; // OK
         <br>
-        $user->age = "25"; // TypeError
+        $user-&gt;age = "25"; // TypeError
       </p>
       <p class="comment">
         You can also type class properties (PHP 7.4+).
@@ -6438,7 +6547,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="anonymous-functions---closures">
       <h2 class="title">Anonymous functions / closures</h2>
 
       <p class="code">
@@ -6482,7 +6591,7 @@
         $count = 0;
         <br>
         <br>
-        $increment = function() use (&$count) {
+        $increment = function() use (&amp;$count) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;$count++;
         &nbsp;&nbsp;<br>
@@ -6497,7 +6606,7 @@
         echo $count; // 2
       </p>
       <p class="comment">
-        To allow the closure to modify the variable, use the reference operator (&).
+        To allow the closure to modify the variable, use the reference operator (&amp;).
         In this example the closure has access to the real variable therefore it can update it.
       </p>
 
@@ -6529,7 +6638,7 @@
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;return function() {
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this->name;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "Hello, " . $this-&gt;name;
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;};
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -6540,7 +6649,7 @@
         <br>
         $user = new User();
         <br>
-        $greeter = $user->getGreeter();
+        $greeter = $user-&gt;getGreeter();
         <br>
         echo $greeter(); // Hello, Alice
       </p>
@@ -6556,7 +6665,7 @@
         <br>
         $closure = function() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;return $this->x;
+        &nbsp;&nbsp;return $this-&gt;x;
         &nbsp;&nbsp;<br>
         };
         <br>
@@ -6566,9 +6675,9 @@
         $b = new B();
         <br>
         <br>
-        $boundToA = $closure->bindTo($a, A::class);
+        $boundToA = $closure-&gt;bindTo($a, A::class);
         <br>
-        $boundToB = $closure->bindTo($b, B::class);
+        $boundToB = $closure-&gt;bindTo($b, B::class);
         <br>
         <br>
         echo $boundToA(); // From A
@@ -6595,7 +6704,7 @@
         <br>
         $numbers = [1, 2, 3];
         <br>
-        $result = array_map(fn($n) => $n * 2, $numbers);
+        $result = array_map(fn($n) =&gt; $n * 2, $numbers);
       </p>
       <p class="comment">
         Arrow functions are short closures with automatic variable capturing.
@@ -6649,7 +6758,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="attributes">
       <h2 class="title">Attributes</h2>
       
       <p class="comment">
@@ -6708,16 +6817,16 @@
       <p class="code">
         $func = new ReflectionFunction('about');
         <br>
-        $attributes = $func->getAttributes();
+        $attributes = $func-&gt;getAttributes();
         <br>
         <br>
         foreach ($attributes as $attr) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$instance = $attr->newInstance();
+        &nbsp;&nbsp;$instance = $attr-&gt;newInstance();
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;echo $instance->path; // /about
+        &nbsp;&nbsp;echo $instance-&gt;path; // /about
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;print_r($instance->methods); // ["GET"]
+        &nbsp;&nbsp;print_r($instance-&gt;methods); // ["GET"]
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -6807,13 +6916,13 @@
         $ref = new ReflectionClass(UserController::class);
         <br>
         <br>
-        foreach ($ref->getMethods() as $method) {
+        foreach ($ref-&gt;getMethods() as $method) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;foreach ($method->getAttributes(Route::class) as $attr) {
+        &nbsp;&nbsp;foreach ($method-&gt;getAttributes(Route::class) as $attr) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$route = $attr->newInstance();
+        &nbsp;&nbsp;&nbsp;&nbsp;$route = $attr-&gt;newInstance();
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$route->method} -> {$route->path}\n";
+        &nbsp;&nbsp;&nbsp;&nbsp;echo "{$route-&gt;method} -&gt; {$route-&gt;path}\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -6861,7 +6970,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="working-with-apis">
       <h2 class="title">Working with APIs</h2>
 
       <p class="code">
@@ -6884,13 +6993,13 @@
         <br>
         $options = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"http" => [
+        &nbsp;&nbsp;"http" =&gt; [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"method"  => "POST",
+        &nbsp;&nbsp;&nbsp;&nbsp;"method"  =&gt; "POST",
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"header"  => "Content-Type: application/json",
+        &nbsp;&nbsp;&nbsp;&nbsp;"header"  =&gt; "Content-Type: application/json",
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"content" => json_encode(["user" => "admin", "pass" => "1234"])
+        &nbsp;&nbsp;&nbsp;&nbsp;"content" =&gt; json_encode(["user" =&gt; "admin", "pass" =&gt; "1234"])
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;]
         &nbsp;&nbsp;<br>
@@ -6934,21 +7043,21 @@
         <br>
         curl_setopt_array($curl, [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;CURLOPT_RETURNTRANSFER => true,
+        &nbsp;&nbsp;CURLOPT_RETURNTRANSFER =&gt; true,
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;CURLOPT_POST => true,
+        &nbsp;&nbsp;CURLOPT_POST =&gt; true,
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;CURLOPT_HTTPHEADER => [
+        &nbsp;&nbsp;CURLOPT_HTTPHEADER =&gt; [
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;"Content-Type: application/json"
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;],
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;CURLOPT_POSTFIELDS => json_encode([
+        &nbsp;&nbsp;CURLOPT_POSTFIELDS =&gt; json_encode([
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"name" => "John",
+        &nbsp;&nbsp;&nbsp;&nbsp;"name" =&gt; "John",
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;"email" => "john@example.com"
+        &nbsp;&nbsp;&nbsp;&nbsp;"email" =&gt; "john@example.com"
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;])
         &nbsp;&nbsp;<br>
@@ -7038,19 +7147,19 @@
         <br>
         $client = new Client();
         <br>
-        $response = $client->get("https://api.example.com/data");
+        $response = $client-&gt;get("https://api.example.com/data");
         <br>
         <br>
-        $data = json_decode($response->getBody(), true);
+        $data = json_decode($response-&gt;getBody(), true);
         <br>
         print_r($data);
         <br>
         <br>
         // POST request:
         <br>
-        $response = $client->post("https://api.example.com/login", [
+        $response = $client-&gt;post("https://api.example.com/login", [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'json' => ['user' => 'admin', 'pass' => '1234']
+        &nbsp;&nbsp;'json' =&gt; ['user' =&gt; 'admin', 'pass' =&gt; '1234']
         &nbsp;&nbsp;<br>
         ]);
       </p>
@@ -7059,7 +7168,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="security">
       <h2 class="title">Security</h2>
 
       <p class="code">
@@ -7070,7 +7179,7 @@
         <br>
         // Must be an integer between 1 and 10
         <br>
-        filter_var($id, FILTER_VALIDATE_INT, array("options" => array("min_range"=>1, "max_range"=>10)));
+        filter_var($id, FILTER_VALIDATE_INT, array("options" =&gt; array("min_range"=&gt;1, "max_range"=&gt;10)));
         <br>
         <br>
         // Cleans value
@@ -7093,9 +7202,9 @@
         <br>
         // Safe:
         <br>
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+        $stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE id = ?");
         <br>
-        $stmt->execute([$id]);
+        $stmt-&gt;execute([$id]);
       </p>
       <p class="comment">
         SQL injection protection.
@@ -7174,11 +7283,11 @@
       <p class="code">
         session_set_cookie_params([
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'httponly' => true,
+        &nbsp;&nbsp;'httponly' =&gt; true,
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'secure'   => true,   // HTTPS only
+        &nbsp;&nbsp;'secure'   =&gt; true,   // HTTPS only
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;'samesite' => 'Strict'
+        &nbsp;&nbsp;'samesite' =&gt; 'Strict'
         &nbsp;&nbsp;<br>
         ]);
       </p>
@@ -7194,7 +7303,7 @@
         $f = $_FILES['file'];
         <br>
         <br>
-        if ($f['size'] > 1000000) die("Too large");
+        if ($f['size'] &gt; 1000000) die("Too large");
         <br>
         <br>
         $ext = pathinfo($f['name'], PATHINFO_EXTENSION);
@@ -7279,7 +7388,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="monitoring">
       <h2 class="title">Monitoring</h2>
 
       <p class="code">
@@ -7490,7 +7599,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="match-expressions">
       <h2 class="title">Match expressions</h2>
 
       <p class="code">
@@ -7499,15 +7608,15 @@
         <br>
         $message = match ($status) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;200 => "OK",
+        &nbsp;&nbsp;200 =&gt; "OK",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;301, 302 => "Redirect",
+        &nbsp;&nbsp;301, 302 =&gt; "Redirect",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;404 => "Not found",
+        &nbsp;&nbsp;404 =&gt; "Not found",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;500 => "Server error",
+        &nbsp;&nbsp;500 =&gt; "Server error",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default => "Unknown status",
+        &nbsp;&nbsp;default =&gt; "Unknown status",
         &nbsp;&nbsp;<br>
         };
         <br>
@@ -7540,9 +7649,9 @@
       <p class="code">
         match ("5") {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;5 => "integer 5", // not matched
+        &nbsp;&nbsp;5 =&gt; "integer 5", // not matched
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"5" => "string 5", // matched
+        &nbsp;&nbsp;"5" =&gt; "string 5", // matched
         &nbsp;&nbsp;<br>
         };
       </p>
@@ -7557,11 +7666,11 @@
         <br>
         $access = match ($role) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"admin" => "full",
+        &nbsp;&nbsp;"admin" =&gt; "full",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"editor" => "partial",
+        &nbsp;&nbsp;"editor" =&gt; "partial",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default => "none",
+        &nbsp;&nbsp;default =&gt; "none",
         &nbsp;&nbsp;<br>
         };
       </p>
@@ -7576,13 +7685,13 @@
         <br>
         $category = match (true) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$age < 12 => "child",
+        &nbsp;&nbsp;$age &lt; 12 =&gt; "child",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$age < 20 => "teen",
+        &nbsp;&nbsp;$age &lt; 20 =&gt; "teen",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$age < 65 => "adult",
+        &nbsp;&nbsp;$age &lt; 65 =&gt; "adult",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default => "senior",
+        &nbsp;&nbsp;default =&gt; "senior",
         &nbsp;&nbsp;<br>
         };
         <br>
@@ -7599,11 +7708,11 @@
         <br>
         $result = match ($input) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"y", "yes", "1" => "Accepted",
+        &nbsp;&nbsp;"y", "yes", "1" =&gt; "Accepted",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"n", "no", "0" => "Declined",
+        &nbsp;&nbsp;"n", "no", "0" =&gt; "Declined",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default => "Unknown",
+        &nbsp;&nbsp;default =&gt; "Unknown",
         &nbsp;&nbsp;<br>
         };
       </p>
@@ -7617,13 +7726,13 @@
         <br>
         $result = match ($value) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;1 => strlen("abc"),
+        &nbsp;&nbsp;1 =&gt; strlen("abc"),
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;2 => rand(1, 10),
+        &nbsp;&nbsp;2 =&gt; rand(1, 10),
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;3 => strtoupper("hello"),
+        &nbsp;&nbsp;3 =&gt; strtoupper("hello"),
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;default => strtolower("WORLD"),
+        &nbsp;&nbsp;default =&gt; strtolower("WORLD"),
         &nbsp;&nbsp;<br>
         };
       </p>
@@ -7634,7 +7743,7 @@
       <p class="code">
         echo match (10) {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;1 => "one"
+        &nbsp;&nbsp;1 =&gt; "one"
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;// missing default
         &nbsp;&nbsp;<br>
@@ -7651,7 +7760,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="parsing-urls">
       <h2 class="title">Parsing URLs</h2>
 
       <p class="code">
@@ -7670,17 +7779,17 @@
         <br>
         (
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[scheme] => https
+        &nbsp;&nbsp;[scheme] =&gt; https
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[host] => example.com
+        &nbsp;&nbsp;[host] =&gt; example.com
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[port] => 8080
+        &nbsp;&nbsp;[port] =&gt; 8080
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[path] => /path/to/page
+        &nbsp;&nbsp;[path] =&gt; /path/to/page
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[query] => query=123
+        &nbsp;&nbsp;[query] =&gt; query=123
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[fragment] => section
+        &nbsp;&nbsp;[fragment] =&gt; section
         &nbsp;&nbsp;<br>
         )
       </p>
@@ -7714,7 +7823,7 @@
       </p>
 
       <p class="code">
-        parse_str("page=1&sort=asc", $output);
+        parse_str("page=1&amp;sort=asc", $output);
         <br>
         print_r($output);
         <br>
@@ -7725,22 +7834,22 @@
         <br>
         (
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[page] => 1
+        &nbsp;&nbsp;[page] =&gt; 1
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;[sort] => asc
+        &nbsp;&nbsp;[sort] =&gt; asc
         &nbsp;&nbsp;<br>
         )
       </p>
       <p class="comment">
-        The query string (?key=value&...) is not parsed into an array automatically, but PHP has a dedicated function for it.
+        The query string (?key=value&amp;...) is not parsed into an array automatically, but PHP has a dedicated function for it.
       </p>
 
       <p class="code">
         $params = [
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"search" => "php books",
+        &nbsp;&nbsp;"search" =&gt; "php books",
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;"page"   => 3
+        &nbsp;&nbsp;"page"   =&gt; 3
         &nbsp;&nbsp;<br>
         ];
         <br>
@@ -7750,7 +7859,7 @@
         <br>
         // Output:
         <br>
-        search=php+books&page=3
+        search=php+books&amp;page=3
       </p>
       <p class="comment">
         http_build_query() builds query strings.
@@ -7790,7 +7899,7 @@
         <br>
         // Output:
         <br>
-        https://example.com/page?x=42&y=100
+        https://example.com/page?x=42&amp;y=100
       </p>
       <p class="comment">
         This is an example of modifying URLs.
@@ -7803,7 +7912,7 @@
         $uri = new Uri('https://php.net/releases/8.5/en.php');
         <br>
         <br>
-        var_dump($uri->getHost());
+        var_dump($uri-&gt;getHost());
         <br>
         // string(7) "php.net"
       </p>
@@ -7812,7 +7921,7 @@
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="output-buffering-control">
       <h2 class="title">Output buffering control</h2>
 
       <p class="comment">
@@ -8008,14 +8117,14 @@
         <br>
         // usage
         <br>
-        echo render("template.php", ["name" => "Alice"]);
+        echo render("template.php", ["name" =&gt; "Alice"]);
       </p>
       <p class="comment">
         This example displays template rendering with buffering.
       </p>
     </div>
 
-    <div class="block">
+    <div class="block" id="testing">
       <h2 class="title">Testing</h2>
 
       <p class="code">
@@ -8036,7 +8145,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;public function testAdd() {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;$this->assertEquals(4, 2 + 2);
+        &nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;assertEquals(4, 2 + 2);
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
@@ -8067,7 +8176,7 @@
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;// Assert
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$this->assertSame(12, $res);
+        &nbsp;&nbsp;$this-&gt;assertSame(12, $res);
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -8132,7 +8241,7 @@
       <p class="code">
         public function testException() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$this->expectException(InvalidArgumentException::class);
+        &nbsp;&nbsp;$this-&gt;expectException(InvalidArgumentException::class);
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;throw new InvalidArgumentException();
         &nbsp;&nbsp;<br>
@@ -8145,19 +8254,19 @@
       <p class="code">
         public function testLoggerWasCalled() {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$logger = $this->createMock(Logger::class);
+        &nbsp;&nbsp;$logger = $this-&gt;createMock(Logger::class);
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$logger->expects($this->once())
+        &nbsp;&nbsp;$logger-&gt;expects($this-&gt;once())
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;->method('log')
+        &nbsp;&nbsp;&nbsp;&nbsp;-&gt;method('log')
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;->with('test message');
+        &nbsp;&nbsp;&nbsp;&nbsp;-&gt;with('test message');
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;$service = new MyService($logger);
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$service->doSomething();
+        &nbsp;&nbsp;$service-&gt;doSomething();
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -8182,13 +8291,13 @@
         &nbsp;&nbsp;$user = new User("Alice");
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$repo->save($user);
+        &nbsp;&nbsp;$repo-&gt;save($user);
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$loaded = $repo->find("Alice");
+        &nbsp;&nbsp;$loaded = $repo-&gt;find("Alice");
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;$this->assertEquals($user->getName(), $loaded->getName());
+        &nbsp;&nbsp;$this-&gt;assertEquals($user-&gt;getName(), $loaded-&gt;getName());
         &nbsp;&nbsp;<br>
         }
       </p>
@@ -8199,9 +8308,9 @@
       </p>
 
       <p class="code">
-        $response = $client->request('GET', '/api/user/1');
+        $response = $client-&gt;request('GET', '/api/user/1');
         <br>
-        $this->assertEquals(200, $response->getStatusCode());
+        $this-&gt;assertEquals(200, $response-&gt;getStatusCode());
       </p>
       <p class="comment">
         In this example we test a REST API using Symfony HttpClient.
@@ -8245,7 +8354,7 @@
     <div style="width: 100%; text-align: center; margin-top: 50px;">
       <p>
         This document's home with other cheat sheets you might be interested in:
-        <br />
+        <br>
         <a target="_blank" href="https://gitlab.com/davidvarga/it-cheat-sheets">https://gitlab.com/davidvarga/it-cheat-sheets</a>
       </p>
     </div>
@@ -8253,26 +8362,116 @@
     <div style="width: 100%; text-align: center;">
       <p>
         Sources:
-        <br />
+        <br>
         <a target="_blank" href="https://www.wikipedia.org/">https://www.wikipedia.org/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://stackoverflow.com/">https://stackoverflow.com/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://dev.to/">https://dev.to/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://www.w3schools.com/">https://www.w3schools.com/</a>
-        <br />
+        <br>
         <a target="_blank" href="https://www.php.net/">https://www.php.net/</a>
-        <br />
+        <br>
       </p>
     </div>
 
     <div style="width: 100%; text-align: center;">
       <p>
         License:
-        <br />
+        <br>
         GNU General Public License v3.0 or later
       </p>
     </div>
-  </body>
-</html>
+
+    <script>
+      // Click-to-copy click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('code')) return;
+
+        const boxWidth = event.target.offsetWidth;
+        const clickedPositionX = event.layerX;
+        if (clickedPositionX < boxWidth - 20) return;
+        
+        const clickedPositionY = event.layerY;
+        if (clickedPositionY > 20) return;
+
+        let processedInnerText = event.target.innerText;
+        // Remove all non-breaking space character
+        processedInnerText = processedInnerText.replaceAll(' ', ' ');
+        // Remove trailing white space characters
+        processedInnerText = processedInnerText.replace(/[ \t]+$/gm, '');
+
+        navigator.clipboard.writeText(processedInnerText);
+
+        event.target.style.setProperty('--after-content', '"code copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"📋"');
+        }, 3000);
+      });
+
+      // Click-to-copy icon reposition on scroll
+      document.querySelectorAll('p.code').forEach(function(item) {
+        item.addEventListener('scroll', function(event) {
+          event.target.style.setProperty('--scroll-offset', `-${event.target.scrollLeft}px`);
+        });
+      });
+
+      // Anchors click
+      document.body.addEventListener('click', function(event) {
+        if (!event.target.classList.contains('title')) return;
+
+        const blockId = event.target.closest('.block').id;
+
+        const currentUrlWithoutAnchor = window.location.href.replace(/#.*$/, "");
+
+        const newUrlWithAnchor = `${currentUrlWithoutAnchor}#${blockId}`;
+
+        navigator.clipboard.writeText(newUrlWithAnchor);
+
+        event.target.style.setProperty('--after-content', '"link copied"');
+
+        setTimeout(function() {
+          event.target.style.setProperty('--after-content', '"🔗"');
+        }, 3000);
+      });
+
+      // Anchors highlight
+      if (window.location.hash) {
+        const targetElement = document.querySelector(`${window.location.hash}`);
+        
+        setTimeout(function() {
+          targetElement?.style.setProperty('background-color', 'rgb(55,55,55)');
+        }, 500);
+
+        setTimeout(function() {
+          targetElement?.style.removeProperty('background-color');
+        }, 5000);
+      }
+
+      // Table-of-contents link click
+      document.querySelectorAll('#table-of-contents a')?.forEach(function(item) {
+        item.addEventListener('click', function(event) {
+          event.preventDefault();
+
+          const href = event.target.getAttribute('href');
+          if (!href) return;
+
+          const targetElement = document.querySelector(href);
+          if (!targetElement) return;
+
+          document.querySelector(href).scrollIntoView({ behavior: "smooth", block: "start" });
+
+          setTimeout(function() {
+            targetElement.style.setProperty('background-color', 'rgb(55,55,55)');
+          }, 1000);
+
+          setTimeout(function() {
+            targetElement.style.removeProperty('background-color');
+          }, 5000);
+        });
+      });
+    </script>
+  
+</body></html>
