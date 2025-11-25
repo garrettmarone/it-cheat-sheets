@@ -10244,9 +10244,132 @@
 
     <div class="block">
       <h2 class="title">Build tools</h2>
-      Maven
-      <br>
-      Gradle
+      
+      <p class="comment">
+        Build tools are programs that automate tasks needed to build, run, test, package, and deploy Java applications.
+        In modern Java development, Maven and Gradle are the two major build tools.
+        <br>
+        They handle things such as:
+        <br>
+        Compiling .java → .class
+        <br>
+        Managing dependencies (external libraries like Gson, JUnit, etc.)
+        <br>
+        Running tests
+        <br>
+        Packaging your app (JAR, WAR, EAR)
+        <br>
+        Running your application
+        <br>
+        Creating documentation
+        <br>
+        Automating workflows (CI/CD)
+      </p>
+
+      <p class="code">
+        &lt;project&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;groupId&gt;com.example&lt;/groupId&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;artifactId&gt;demo-app&lt;/artifactId&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;version&gt;1.0&lt;/version&gt;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;dependencies&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;dependency&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;groupId&gt;com.google.code.gson&lt;/groupId&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;artifactId&gt;gson&lt;/artifactId&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;version&gt;2.10&lt;/version&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;/dependency&gt;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&lt;/dependencies&gt;
+        &nbsp;&nbsp;<br>
+        &lt;/project&gt;
+      </p>
+      <p class="comment">
+        This is an example of a Maven pom.xml.
+        Apache Maven is the most widely used build tool with an XML-based configuration.
+        <br>
+        Its key features are:
+        <br>
+        Uses XML (pom.xml) for configuration
+        <br>
+        Strong convention-over-configuration
+        <br>
+        Has a large plugin ecosystem
+        <br>
+        Great dependency management
+        <br>
+        Builds follow a fixed lifecycle: clean, compile, test, package, install, deploy
+        <br>
+        <br>
+        Common Maven commands:
+        <br>
+        mvn compile
+        <br>
+        mvn test
+        <br>
+        mvn package
+        <br>
+        mvn clean install
+      </p>
+
+      <p class="code">
+        plugins {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;id 'java'
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        repositories {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;mavenCentral()
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        dependencies {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;implementation 'com.google.code.gson:gson:2.10'
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        An example of a Gradle build file (Groovy).
+        Gradle is more modern, faster and flexible build tool.
+        It uses Groovy or Kotlin scripts.
+        <br>
+        Its key features are:
+        <br>
+        Uses Groovy or Kotlin DSL instead of XML
+        <br>
+        Faster builds with incremental compilation
+        <br>
+        Highly customizable
+        <br>
+        Great for large or complex projects
+        <br>
+        <br>
+        Common Gradle commands:
+        <br>
+        gradle build
+        <br>
+        gradle clean
+        <br>
+        gradle test
+        <br>
+        gradle run (if application plugin is applied)
+      </p>
     </div>
 
     <div class="block">
