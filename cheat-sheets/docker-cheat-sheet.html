@@ -51,6 +51,12 @@
         --after-content: "🔗";
       }
 
+      h1 {
+        width: 100%;
+        text-align: center;
+        margin: 20px 0;
+      }
+
       h2.title::after {
         content: var(--after-content);
         color: gray;
@@ -114,6 +120,8 @@
   </head>
 
   <body>
+    <h1>Docker cheat sheet</h1>
+
     <div id="table-of-contents">
       <h2>Table of contents</h2>
       <a href="#basics">Basics</a>
