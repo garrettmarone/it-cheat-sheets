@@ -442,7 +442,7 @@
       </p>
 
       <p class="code">
-        function loopItems(iterable $items) {
+        function loopItems($items) {
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;foreach ($items as $item) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -2252,18 +2252,18 @@
       <p class="code">
         interface Logger {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function log(string $message);
+        &nbsp;&nbsp;public function log($message);
         &nbsp;&nbsp;<br>
         }
       </p>
       <p class="comment">
-        This says: "Any class that implements Logger must have a log() method that takes a string."
+        This says: "Any class that implements Logger must have a log() method that takes a parameter."
       </p>
 
       <p class="code">
         class FileLogger implements Logger {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function log(string $message) {
+        &nbsp;&nbsp;public function log($message) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;echo "Logging to file: $message\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
@@ -2283,28 +2283,28 @@
       <p class="code">
         interface Logger {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function log(string $message);
+        &nbsp;&nbsp;public function log($message);
         &nbsp;&nbsp;<br>
         }
         <br>
         <br>
         interface Notifier {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function notify(string $message);
+        &nbsp;&nbsp;public function notify($message);
         &nbsp;&nbsp;<br>
         }
         <br>
         <br>
         class SystemService implements Logger, Notifier {
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function log(string $message) {
+        &nbsp;&nbsp;public function log($message) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;echo "Log: $message\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;}
         &nbsp;&nbsp;<br>
         &nbsp;&nbsp;<br>
-        &nbsp;&nbsp;public function notify(string $message) {
+        &nbsp;&nbsp;public function notify($message) {
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
         &nbsp;&nbsp;&nbsp;&nbsp;echo "Notify: $message\n";
         &nbsp;&nbsp;&nbsp;&nbsp;<br>
