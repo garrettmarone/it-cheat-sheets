@@ -184,7 +184,7 @@
       <a href="#unit-testing">Unit testing</a>
       <a href="#date---time">Date &amp; time</a>
       <a href="#build-tools">Build tools</a>
-      <a href="#javadoc">JavaDoc</a>
+      <a href="#javadoc">Javadoc</a>
       <a href="#timers">Timers</a>
       <a href="#monitoring">Monitoring</a>
       <a href="#shell-commands">Shell commands</a>
@@ -10501,7 +10501,166 @@
     </div>
 
     <div class="block" id="javadoc">
-      <h2 class="title">JavaDoc</h2>
+      <h2 class="title">Javadoc</h2>
+
+      <p class="comment">
+        Javadoc is a documentation tool built into the JDK. It allows you to write comments directly in your code, and then generate clean HTML documentation from those comments.
+        It's the official way to document Java code, classes, methods, fields, interfaces, etc.
+      </p>
+
+      <p class="code">
+        /**
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* This is a Javadoc comment.
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;*/
+      </p>
+      <p class="comment">
+        This is how a Javadoc comment looks like.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tag</th>
+            <th>What it documents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>@param</code></td>
+            <td>Describes a method parameter</td>
+          </tr>
+          <tr>
+            <td><code>@return</code></td>
+            <td>Describes return value</td>
+          </tr>
+          <tr>
+            <td><code>@throws</code> or <code>@exception</code></td>
+            <td>What exceptions can be thrown</td>
+          </tr>
+          <tr>
+            <td><code>@author</code></td>
+            <td>Declares author</td>
+          </tr>
+          <tr>
+            <td><code>@version</code></td>
+            <td>Version info</td>
+          </tr>
+          <tr>
+            <td><code>@deprecated</code></td>
+            <td>Marks code as deprecated</td>
+          </tr>
+          <tr>
+            <td><code>@see</code></td>
+            <td>Adds a link to related code</td>
+          </tr>
+          <tr>
+            <td><code>@since</code></td>
+            <td>Since which version</td>
+          </tr>
+          <tr>
+            <td><code>@link</code></td>
+            <td>Inline link inside text</td>
+          </tr>
+        </tbody>
+      </table>
+      <span>Common Javadoc tags</span>
+
+      <p class="code">
+        /**
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* A simple utility class for mathematical operations.
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* 
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* @author John
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* @version 1.0
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* @since 2024
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;*/
+        &nbsp;&nbsp;<br>
+        public class MathUtils {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;/**
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* Adds two integers.
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;*
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @param a the first number
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @param b the second number
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @return the sum of a and b
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;*/
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int add(int a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;/**
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* Divides two integers.
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;*
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @param a numerator
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @param b denominator (must not be zero)
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @return the result of division
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;* @throws IllegalArgumentException if b is zero
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;*/
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int divide(int a, int b) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (b == 0) throw new IllegalArgumentException("b cannot be zero");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a / b;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Example of documenting a class.
+      </p>
+
+      <p class="code">
+        /**
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;* Uses {@link MathUtils#add(int, int)} to perform addition.
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;*/
+      </p>
+      <p class="comment">
+        You can reference methods, classes, fields inside text.
+        This example produces a hyperlink in the output documentation.
+      </p>
+
+      <p class="code">
+        javadoc MathUtils.java
+      </p>
+      <p class="comment">
+        If your file is MathUtils.java running this command will HTML files in the directory.
+      </p>
+
+      <p class="code">
+        javadoc -d docs -sourcepath src com.example.myapp
+      </p>
+      <p class="comment">
+        This generates documentation into a folder called docs.
+      </p>
     </div>
 
     <div class="block" id="timers">
