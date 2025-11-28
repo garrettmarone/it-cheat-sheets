@@ -10834,6 +10834,188 @@
 
     <div class="block" id="shell-commands">
       <h2 class="title">Shell commands</h2>
+
+      <p class="code">
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Process process = Runtime.getRuntime().exec("ls -l");
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;process.waitFor();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;BufferedReader reader = new BufferedReader(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;new InputStreamReader(process.getInputStream())
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String line;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;while ((line = reader.readLine()) != null) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(line);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        } catch (Exception e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        exec() is simple but less flexible than ProcessBuilder.
+        It does not handle arguments well unless you pass them as arrays.
+      </p>
+
+      <p class="code">
+        ProcessBuilder pb = new ProcessBuilder("ls", "-l");
+        <br>
+        pb.redirectErrorStream(true); // Merges stderr + stdout
+        <br>
+        <br>
+        try {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;Process process = pb.start();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;BufferedReader reader = new BufferedReader(
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;new InputStreamReader(process.getInputStream())
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;);
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;String line;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;while ((line = reader.readLine()) != null) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(line);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;process.waitFor();
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        } catch (Exception e) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;e.printStackTrace();
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        ProcessBuilder gives more control: environment variables, working directory, redirecting output, etc.
+      </p>
+
+      <p class="code">
+        // Linux/macOS:
+        <br>
+        new ProcessBuilder("bash", "-c", "echo Hello world");
+        <br>
+        <br>
+        // Windows:
+        <br>
+        new ProcessBuilder("cmd.exe", "/c", "echo Hello world");
+      </p>
+      <p class="comment">
+        Running commands on Windows requires different parameters than on Linux/macOS.
+      </p>
+
+      <p class="code">
+        ProcessBuilder pb = new ProcessBuilder("ls");
+        <br>
+        Process process = pb.start();
+        <br>
+        <br>
+        BufferedReader stdOut =
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;new BufferedReader(new InputStreamReader(process.getInputStream()));
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        BufferedReader stdErr =
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;new BufferedReader(new InputStreamReader(process.getErrorStream()));
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        String line;
+        <br>
+        <br>
+        // stdout
+        <br>
+        while ((line = stdOut.readLine()) != null) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println("OUTPUT: " + line);
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // stderr
+        <br>
+        while ((line = stdErr.readLine()) != null) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.err.println("ERROR: " + line);
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        This example shows how to capture output and errors separately.
+        It's useful when external programs fail.
+      </p>
+
+      <p class="code">
+        int exitCode = process.waitFor();
+        <br>
+        System.out.println("Exit code: " + exitCode);
+      </p>
+      <p class="comment">
+        This example shows how to check for exit code.
+        <br>
+        0 - success
+        <br>
+        Nonzero - failure
+      </p>
+
+      <p class="code">
+        new ProcessBuilder("bash", "script.sh").start();
+      </p>
+      <p class="comment">
+        Runs a bash script.
+      </p>
+
+      <p class="code">
+        new ProcessBuilder("powershell.exe", "-File", "script.ps1").start();
+      </p>
+      <p class="comment">
+        Runs a PowerShell script.
+      </p>
+
+      <p class="code">
+        new ProcessBuilder("cmd.exe", "/c", "script.bat").start();
+      </p>
+      <p class="comment">
+        Runs a batch file.
+      </p>
+
+      <p class="code">
+        ProcessBuilder pb = new ProcessBuilder("ls");
+        <br>
+        pb.directory(new File("/home/user/projects"));
+      </p>
+      <p class="comment">
+        Sets the working directory.
+      </p>
+
+      <p class="code">
+        ProcessBuilder pb = new ProcessBuilder("printenv");
+        <br>
+        pb.environment().put("MY_VAR", "123");
+      </p>
+      <p class="comment">
+        This example shows how to pass environment variables.
+      </p>
     </div>
     
     <div style="width: 100%; text-align: center; margin-top: 50px;">
