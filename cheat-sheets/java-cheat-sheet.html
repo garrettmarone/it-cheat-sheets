@@ -10665,7 +10665,99 @@
 
     <div class="block" id="timers">
       <h2 class="title">Timers</h2>
-      TimerTask
+
+      <p class="code">
+        import java.util.Timer;
+        <br>
+        import java.util.TimerTask;
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Timer timer = new Timer();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;TimerTask task = new TimerTask() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@Override
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public void run() {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Tick: " + System.currentTimeMillis());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;};
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;timer.scheduleAtFixedRate(task, 0, 1000); // start immediately, repeat every 1 second
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Timer and TimerTask (classic timer) are used to schedule tasks for one-time or repeated execution.
+        In this example we run a task every 1 second.
+        <br>
+        <br>
+        The downsides of using Timer and TimerTask is that it uses a single thread, therefore long tasks block the timer, it's not ideal for modern apps, and it doesn't handle concurrency well.
+        <br>
+        <br>
+        Common methods:
+        <br>
+        schedule(task, delay)
+        <br>
+        schedule(task, delay, period)
+        <br>
+        scheduleAtFixedRate(task, delay, period)
+        <br>
+        cancel() — stops the timer
+      </p>
+
+      <p class="code">
+        import java.util.concurrent.*;
+        <br>
+        <br>
+        public class Main {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static void main(String[] args) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;ScheduledExecutorService scheduler =
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Executors.newScheduledThreadPool(1);
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;scheduler.scheduleAtFixedRate(() -> {
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Running task at " + System.currentTimeMillis());
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}, 0, 2, TimeUnit.SECONDS);
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        ScheduledExecutorService (recommended modern timer) is part of the java.util.concurrent package.
+        In this example we run a task every 2 seconds.
+        <br>
+        <br>
+        The advantages of ScheduledExecutorService is that it uses thread pools, can run multiple tasks without blocking, provides more predictable timing and better error handling.
+        <br>
+        <br>
+        Common methods:
+        <br>
+        schedule(Runnable, delay, unit)
+        <br>
+        scheduleAtFixedRate(...) - Runs at regular intervals even if tasks take time.
+        <br>
+        scheduleWithFixedDelay(...) - Runs after the previous task finishes + delay.
+        <br>
+        shutdown()
+      </p>
     </div>
 
     <div class="block" id="monitoring">
@@ -10673,6 +10765,10 @@
       runtime.totalMemory()
       <br>
       runtime.freeMemory();
+      <br>
+      currentTimeMillis()
+      <br>
+      nanoTime()
     </div>
 
     <div class="block" id="shell-commands">
