@@ -10762,13 +10762,74 @@
 
     <div class="block" id="monitoring">
       <h2 class="title">Monitoring</h2>
-      runtime.totalMemory()
-      <br>
-      runtime.freeMemory();
-      <br>
-      currentTimeMillis()
-      <br>
-      nanoTime()
+      
+      <p class="code">
+        Runtime runtime = Runtime.getRuntime();
+      </p>
+      <p class="comment">
+        The Runtime class gives you access to the JVM environment.
+        This is how to obtain it.
+      </p>
+      
+      <p class="code">
+        runtime.totalMemory(); // 16252928
+      </p>
+      <p class="comment">
+        Returns the total memory (in bytes) that the JVM has currently allocated.
+        This it the amount of memory currently reserved from the OS.
+      </p>
+      
+      <p class="code">
+        runtime.freeMemory(); // 8021696
+      </p>
+      <p class="comment">
+        Returns the amount of unused memory (in bytes) inside the allocated space.
+      </p>
+      
+      <p class="code">
+        runtime.maxMemory(); // 259522560
+      </p>
+      <p class="comment">
+        Returns the maximum memory the JVM is allowed to use.
+      </p>
+      
+      <p class="code">
+        long start = System.currentTimeMillis();
+        <br>
+        <br>
+        // Code to measure
+        <br>
+        Thread.sleep(200);
+        <br>
+        <br>
+        long end = System.currentTimeMillis();
+        <br>
+        System.out.println("Elapsed: " + (end - start) + " ms");
+      </p>
+      <p class="comment">
+        System.currentTimeMillis() measures milliseconds since Unix epoch (January 1, 1970 00:00:00 UTC).
+        It's good for logging timestamps, measuring long-duration tasks (>= 1 ms), displaying time to the user.
+        It's not precise for profiling, because the resolution is system-dependent and might tick every ~1-10 ms.
+      </p>
+      
+      <p class="code">
+        long start = System.nanoTime();
+        <br>
+        <br>
+        // Code to measure
+        <br>
+        for (int i = 0; i < 1_000_000; i++);
+        <br>
+        <br>
+        long end = System.nanoTime();
+        <br>
+        System.out.println("Elapsed: " + (end - start) + " ns");
+      </p>
+      <p class="comment">
+        System.nanoTime() measures a monotonic time source (only useful for measuring elapsed time) and nanosecond precision (but not always nanosecond accuracy).
+        It's good for benchmarking, profiling short operations and high-precision interval timing.
+        It cannot be used as a timestamp as it does not represent a real date.
+      </p>
     </div>
 
     <div class="block" id="shell-commands">
