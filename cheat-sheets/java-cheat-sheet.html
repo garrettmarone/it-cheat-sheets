@@ -270,7 +270,7 @@
         String name = new String("Hello"); // Explicit object creation
       </p>
       <p class="comment">
-        Strings are sequences of characters and are objects in Java (not primitive like char).
+        Strings are sequences of characters and are immutable objects in Java.
       </p>
 
       <p class="code">
@@ -472,9 +472,9 @@
       </p>
 
       <p class="code">
-        char x = '10';
+        char x = '1';
         <br>
-        int y = x - '0'; // 10
+        int y = x - '0'; // 1
       </p>
       <p class="comment">
         Converts char to int.
@@ -820,9 +820,9 @@
         String str2 = "";
         <br>
         <br>
-        str1.isEmpty(); // true
+        str1.isEmpty(); // false
         <br>
-        str2.isEmpty(); // false
+        str2.isEmpty(); // true
       </p>
       <p class="comment">
         Checks if a string is empty.
@@ -1054,7 +1054,7 @@
       </p>
       <p class="comment">
         Loops through arrays.
-        Using enhanced for loop is simpler and avoids index errors but cannot modify elements directly.
+        Using enhanced for loop is simpler and avoids index errors but cannot modify elements directly, unless the element is mutable.
       </p>
 
       <p class="code">
@@ -1411,6 +1411,7 @@
       </p>
       <p class="comment">
         This initializes an ArrayList from a known set of items.
+        new ArrayList&lt;&gt;(List.of(...)) creates a mutable copy.
       </p>
 
       <p class="code">
@@ -3002,7 +3003,18 @@
       </p>
       <p class="comment">
         An enhanced for-each loop is great for iterating through arrays or collections (like ArrayList) in a simpler, cleaner way.
-        It has no index management and read-only access (can't modify elements directly).
+        It has no index management and read-only access (can't modify elements directly, unless the element is mutable).
+      </p>
+
+      <p class="code">
+        for (var p : people) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;p.age++;
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You cannot reassign the enhanced-for loop variable, but you can do this.
       </p>
 
       <p class="code">
@@ -4030,8 +4042,9 @@
       <p class="comment">
         Association ("uses-a" relationship) is when one object uses or is connected to another.
         It represents the idea that "object A is associated with object B", without implying ownership.
+        It means that two classes are related, usually with one holding a reference to the other.
         It can be unidirectional, when only one class knows about the other, or bidirectional, when both classes know about each other.
-        It's important that no object stores reference to another, because if it does, the relationship stops being association and becomes aggregation (or composition if the object creates and owns the other object).
+        In simple words association is when two objects simply know each other or use each other.
       </p>
 
       <p class="code">
@@ -4060,10 +4073,10 @@
         }
       </p>
       <p class="comment">
-        Aggregation ("has-a" relationship, weak ownership) is when one class has a reference to another class.
-        The referenced object can exist independently of the owner.
+        Aggregation ("has-a" relationship, weak ownership) is a special form of association where one class has a reference to another and the referenced object represents a part of the whole but can exist independently of the owner.
         In this example you can create and share an Engine among multiple Car objects.
         If a Car is destroyed, the Engine can still exist.
+        In simple words aggregation is when one object contains another as a meaningful component (a "part"), but that part can exist on its own.
       </p>
 
       <p class="code">
@@ -4096,6 +4109,7 @@
         The composed object cannot exist independently.
         In this example if the Human object is destroyed, the Heart goes with it.
         It's a stronger coupling than aggregation.
+        With simple words, composition is the same "part of" idea as aggregation, but the part cannot exist independently.
       </p>
       
       <table>
@@ -4730,6 +4744,17 @@
       </p>
       <p class="comment">
         The instanceof operator checks if an object is an instance of a specific class.
+      </p>
+
+      <p class="code">
+        if (obj instanceof String s) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;System.out.println(s.toUpperCase());
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can also do pattern matching for instanceof (Java 16+).
       </p>
 
       <p class="code">
