@@ -155,6 +155,7 @@
       <a href="#interfaces">Interfaces</a>
       <a href="#anonymous-classes">Anonymous classes</a>
       <a href="#sealed-classes">Sealed classes</a>
+      <a href="#records">Records</a>
       <a href="#inheritance-vs-association-vs-aggregation-vs-composition">Inheritance vs Association vs Aggregation vs Composition</a>
       <a href="#final-keyword">final keyword</a>
       <a href="#wrapper-classes-and-autoboxing">Wrapper classes and autoboxing</a>
@@ -4052,6 +4053,167 @@
       <p class="comment">
         They improve pattern matching (Java 21+), because the compiler knows all possible subclasses, switch can exhaustively check them.
         In this example No default needed, because Java knows the hierarchy is complete.
+      </p>
+    </div>
+
+    <div class="block" id="records">
+      <h2 class="title">Records</h2>
+
+      <p class="comment">
+        A record is a special kind of Java class designed to hold immutable data.
+        Java provides the constructor, getters, equals(), hashCode(), and toString() automatically.
+        Think of a record as a concise, built-in way to create data carrier classes (sometimes called "DTOs", "value objects", etc.)
+      </p>
+
+      <p class="code">
+        // Without records (old Java):
+        <br>
+        public class Person {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private final String name;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;private final int age;
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Person(String name, int age) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.age = age;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String name() { return name; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public int age() { return age; }
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override public boolean equals(Object o) {...}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override public int hashCode() {...}
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;@Override public String toString() {...}
+        &nbsp;&nbsp;<br>
+        }
+        <br>
+        <br>
+        // With records:
+        <br>
+        public record Person(String name, int age) {}
+      </p>
+      <p class="comment">
+        The "old" way requires a ton of boilerplate, while with records Java generates everything else ready to use.
+      </p>
+
+      <p class="code">
+        // When you write:
+        <br>
+        public record Person(String name, int age) {}
+        <br>
+        <br>
+        // Java provides:
+        <br>
+        <br>
+        // A canonical constructor:
+        <br>
+        public Person(String name, int age) { ... }
+        <br>
+        <br>
+        // Read-only accessors (not getters, but accessor methods with the same name as the fields):
+        <br>
+        String name()
+        <br>
+        int age()
+        <br>
+        <br>
+        // equals() and hashCode() (based on all components)
+        <br>
+        <br>
+        // toString() Outputs: Person[name=Alice, age=30]
+        <br>
+        <br>
+        // final fields (records are immutable by default)
+      </p>
+      <p class="comment">
+        What records automatically provide.
+      </p>
+
+      <p class="code">
+        public record Point(int x, int y) implements Drawable {}
+      </p>
+      <p class="comment">
+        You can implement interfaces with records, but you cannot add mutable fields, setter methods or extend another class (records implicitly extend java.lang.Record).
+      </p>
+
+      <p class="code">
+        public record Person(String name, int age) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public String greet() {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return "Hello, I'm " + name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can add your own logic.
+      </p>
+
+      <p class="code">
+        public record Person(String name, int age) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Person {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (age &lt; 0) throw new IllegalArgumentException("Age cannot be negative");
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You may override the canonical constructor to add validation.
+        Java automatically assigns the fields unless you fully rewrite the constructor.
+        In this example we used a compact constructor.
+      </p>
+
+      <p class="code">
+        public record Person(String name, int age) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public Person(String name, int age) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;if (age &lt; 0) throw new IllegalArgumentException();
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;this.age = age;
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;}
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        You can also use explicit (canonical) constructors.
+      </p>
+
+      <p class="code">
+        public record Config(String key, String value) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;public static final String VERSION = "1.0";
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        Records can have static fields, static methods, nested types.
+      </p>
+
+      <p class="code">
+        var p2 = new Person(p.name(), p.age() + 1);
+      </p>
+      <p class="comment">
+        Records are immutable, so no setters, ever.
+        If you need a modified value, you can do this.
       </p>
     </div>
 
