@@ -154,6 +154,7 @@
       <a href="#abstract-classes">Abstract classes</a>
       <a href="#interfaces">Interfaces</a>
       <a href="#anonymous-classes">Anonymous classes</a>
+      <a href="#sealed-classes">Sealed classes</a>
       <a href="#inheritance-vs-association-vs-aggregation-vs-composition">Inheritance vs Association vs Aggregation vs Composition</a>
       <a href="#final-keyword">final keyword</a>
       <a href="#wrapper-classes-and-autoboxing">Wrapper classes and autoboxing</a>
@@ -3970,6 +3971,87 @@
       </p>
       <p class="comment">
         Example of extending a class with an anonymous class.
+      </p>
+    </div>
+
+    <div class="block" id="sealed-classes">
+      <h2 class="title">Sealed classes</h2>
+
+      <p class="comment">
+        A sealed class (introduced in Java 17) restricts which other classes can extend or implement it.
+        In other words, a sealed class allows to explicitly control its subclasses, by providing:
+        <br>
+        stronger encapsulation
+        <br>
+        safer, more predictable inheritance
+        <br>
+        clearer class hierarchies
+        <br>
+        better support for pattern matching (Java 21+)
+      </p>
+
+      <p class="code">
+        // Before sealed classes, if you wrote:
+        <br>
+        class Shape {}
+        <br>
+        <br>
+        // Anyone could do:
+        <br>
+        class WeirdShape extends Shape {}
+      </p>
+      <p class="comment">
+        This makes it hard to reason about all possible subclasses, especially when doing pattern matching or designing APIs.
+        Sealed classes stop that.
+      </p>
+
+      <p class="code">
+        public sealed class Shape permits Circle, Rectangle, Triangle {}
+      </p>
+      <p class="comment">
+        A sealed class must specify which classes are allowed to extend it, using the permits clause.
+        In this example only Circle, Rectangle, and Triangle may extend Shape.
+        Any other attempt will cause a compile-time error.
+      </p>
+
+      <p class="code">
+        // final: No one can extend it
+        <br>
+        public final class Circle extends Shape {}
+        <br>
+        <br>
+        // sealed: It can still restrict its own subclasses
+        <br>
+        public sealed class Rectangle extends Shape permits Square {}
+        <br>
+        <br>
+        // non-sealed: It becomes "open" again, meaning that anyone can extend it
+        <br>
+        public non-sealed class Triangle extends Shape {}
+      </p>
+      <p class="comment">
+        Every subclass of a sealed class must specify one of three modifiers.
+        This gives a fine-grained control.
+      </p>
+
+      <p class="code">
+        String describe(Shape s) {
+        &nbsp;&nbsp;<br>
+        &nbsp;&nbsp;return switch (s) {
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;case Circle c -> "Circle";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;case Square sq -> "Square";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;case Triangle t -> "Triangle";
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;};
+        &nbsp;&nbsp;<br>
+        }
+      </p>
+      <p class="comment">
+        They improve pattern matching (Java 21+), because the compiler knows all possible subclasses, switch can exhaustively check them.
+        In this example No default needed, because Java knows the hierarchy is complete.
       </p>
     </div>
 
@@ -10739,7 +10821,7 @@
         <br>
         scheduleAtFixedRate(task, delay, period)
         <br>
-        cancel() — stops the timer
+        cancel() - stops the timer
       </p>
 
       <p class="code">
