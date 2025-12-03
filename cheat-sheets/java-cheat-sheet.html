@@ -196,17 +196,18 @@
       <h2 class="title">Variables</h2>
 
       <p class="code">String name = "Hello World";</p>
-      <p class="comment">Creates variable that can be reassigned.</p>
+      <p class="comment">Declares a variable that can be reassigned later and initializes it with a value.</p>
       
       <p class="code">final String name = "Hello World";</p>
-      <p class="comment">Creates variable that cannot be reassigned.</p>
+      <p class="comment">Declares a variable that cannot be reassigned and initializes it with a value.</p>
     </div>
 
     <div class="block" id="primitive-types">
       <h2 class="title">Primitive types</h2>
       <p class="comment">
         Primitive data types are the most basic types of data that are not objects.
-        They are stored directly in memory for efficiency.
+        They hold simple, fixed-size values (such as numbers and booleans).
+        They are not objects and do not use references.
       </p>
 
       <p class="code">byte smallNumber = 100;</p>
@@ -232,12 +233,16 @@
 
       <p class="code">float price = 10.99f;</p>
       <p class="comment">
-        Less precise, used for saving memory. Needs an f suffix. 6-7 decimal digits precision.
+        A 32-bit IEEE-754 floating-point number.
+        It has about 6-7 significant decimal digits of precision, but the exact precision depends on the size of the number.
+        Requires the f suffix when writing literals.
       </p>
 
       <p class="code">double pi = 3.141592653589793;</p>
       <p class="comment">
-        More precise, preferred for decimal calculations. 15-16 decimal digits precision.
+        A 64-bit IEEE-754 floating-point number.
+        It has about 15-16 significant decimal digits of precision, but precision also depends on the magnitude of the value.
+        This is the standard type for floating-point calculations.
       </p>
 
       <p class="code">
@@ -246,7 +251,8 @@
         char unicodeChar = '\u00A9'; // '©'
       </p>
       <p class="comment">
-        Stores a single character using Unicode.
+        char stores a single UTF-16 code unit.
+        Most common characters fit in one char, but some Unicode characters require two char values (a surrogate pair).
       </p>
 
       <p class="code">boolean isJavaFun = true;</p>
@@ -258,10 +264,9 @@
     <div class="block" id="non-primitive-types">
       <h2 class="title">Non-Primitive types</h2>
       <p class="comment">
-        Non-primitive types (also called reference types) are more complex than primitive types because they refer to objects rather than storing raw values.
-        Unlike primitive types, non-primitive types store references (memory addresses) to objects.
-        They can be null (meaning they don't reference any object).
-        Non-primitive types are created using classes.
+        Non-primitive types (reference types) hold references to objects rather than raw values.
+        Objects that fill those references are created at runtime, for example via new class instantiation, array creation, string literals, anonymous classes, lambda expressions, method returns, or other runtime mechanisms.
+        Reference values may be null when they don't refer to an object.
       </p>
 
       <p class="code">
@@ -269,10 +274,11 @@
         <br>
         OR
         <br>
-        String name = new String("Hello"); // Explicit object creation
+        Point p1 = new Point(10, 20); // Explicit object creation
       </p>
       <p class="comment">
-        Strings are sequences of characters and are immutable objects in Java.
+        Strings are sequences of characters and immutable objects in Java.
+        Object creation typically uses the new keyword, as shown in the Point example.
       </p>
 
       <p class="code">
@@ -363,8 +369,8 @@
         }
       </p>
       <p class="comment">
-        Collections are dynamic data structures that store objects.
-        Unlike arrays, collections can grow or shrink dynamically.
+        Collections are data structures that store objects.
+        Many collection types, such as ArrayList, can grow or shrink dynamically, while others may be immutable or fixed-size depending on how they are created.
         Common types: ArrayList, LinkedList, HashSet, HashMap.
       </p>
 
@@ -372,7 +378,7 @@
         Important Notes on Reference Types:
         <br>
         </p><ul>
-          <li>Passing objects to methods: Objects are passed by reference, meaning changes inside a method affect the original object.</li>
+          <li>Passing objects to methods: Java passes object references by value. The method receives a copy of the reference, allowing it to modify the object but not the caller's reference.</li>
           <li>
             <p class="code">
               String a = new String("Hello");
@@ -398,7 +404,7 @@
         Math.abs(-10);
       </p>
       <p class="comment">
-        Returns 10
+        Returns the absolute value (always non-negative), so in this example; 10
       </p>
 
       <p class="code">
@@ -454,14 +460,21 @@
         Math.random();
       </p>
       <p class="comment">
-        Returns a random value between 0.0 and 1.0
+        Returns a random value between 0.0 and 1.0 (inclusive of 0.0, exclusive of 1.0.).
       </p>
 
       <p class="code">
+        // Older way (commonly seen)
+        <br>
         (int) (Math.random() * 10);
+        <br>
+        <br>
+        // Modern way (recommended)
+        <br>
+        ThreadLocalRandom.current().nextInt(10);
       </p>
       <p class="comment">
-        Returns a random integer (0-9)
+        Returns a random integer (0-9).
       </p>
 
       <p class="code">
@@ -569,7 +582,7 @@
         String str1 = "Hello, World!";
       </p>
       <p class="comment">
-        String literals are stored in the String Pool, which optimizes memory usage by reusing existing string values.
+        String literals are automatically pooled (identical literals share the same instance), which optimizes memory usage by reusing existing string values.
       </p>
 
       <p class="code">
@@ -3397,7 +3410,9 @@
       </p>
       <p class="comment">
         You can use "super(...)" to call a constructor of the parent class.
-        This must be the first line in the subclass constructor.
+        This had to be the first statement in the subclass constructor up through Java 23.
+        Flexible constructor bodies were introduced as a preview feature in Java 22 (and re-previewed in Java 23 and Java 24) that can be enabled.
+        Starting with Java 25, the feature is final, and you no longer need "super(...)" to be the first statement, as long as earlier statements do not use the uninitialized instance.
       </p>
 
       <p class="code">
